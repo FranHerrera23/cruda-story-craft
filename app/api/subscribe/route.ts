@@ -24,6 +24,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ALLOWED_HOSTS = new Set<string>([
   'thecruda.com',
   'www.thecruda.com',
+  'franherrera.me',
   'localhost',
 ])
 

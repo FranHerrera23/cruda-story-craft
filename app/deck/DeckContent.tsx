@@ -1101,7 +1101,7 @@ export default function DeckContent() {
                   <p className="card-name">CONFIDENTIAL · PERSONAL NARRATIVE</p>
                   <h3 className="card-headline">The story behind the decisions, in his own words.</h3>
                   <p className="card-subcopy">
-                    We helped a business owner revisit two decisions from his first company. In two first-person pieces, he chose what to tell about each one and what he had learned since.
+                    During a 60-day narrative strategy sprint, we worked with him on editorial strategy and first-person writing. We met twice in person at the offices in JLT, Dubai. He chose which decisions from his first company to revisit and what he wanted to say about them now.
                   </p>
                 </div>
                 <div className="card-footer-divider"></div>

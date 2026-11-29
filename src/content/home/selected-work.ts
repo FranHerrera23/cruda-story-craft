@@ -200,7 +200,7 @@ export const selectedWorkCards: WorkCardData[] = [
     name: 'In his own words',
     company: 'Confidential',
     location: 'United Arab Emirates',
-    line: 'Two first-person pieces on the decisions that shaped a business owner.',
+    line: 'A 60-day narrative strategy sprint to tell his story in his own voice.',
     href: '/work/confidential-fashion-founder',
     scope: [
       'PERSONAL NARRATIVE',

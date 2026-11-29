@@ -108,7 +108,7 @@ const TRUST_CARDS = [
   {
     name: 'Confidential',
     meta: 'Personal narrative',
-    line: 'Two first-person pieces on the decisions that shaped a business owner.',
+    line: 'A 60-day narrative strategy sprint to tell his story in his own voice.',
   },
   {
     name: 'JP Romero',

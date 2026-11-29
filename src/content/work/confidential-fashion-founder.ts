@@ -5,7 +5,7 @@ export const confidentialFashionFounder: Work = {
   order: 7,
   title: 'What did he want to say about the company everyone knew him for?',
   metaTitle: 'In his own words · Confidential case · CRUDA',
-  dek: 'How a business owner reclaimed his personal narrative through two first-person accounts of the decisions that shaped him.',
+  dek: 'How a business owner reclaimed his personal narrative through a 60-day narrative strategy sprint, editorial strategy and first-person writing.',
   client: {
     name: 'Confidential',
     role: 'Sole owner',
@@ -32,29 +32,29 @@ export const confidentialFashionFounder: Work = {
     {
       h2: 'We started with the decisions he remembered making alone.',
       body: [
-        'Fran asked him to go back to the work itself. In the early days he chose the clothes, took them to a photographer and wrote the descriptions for the online store. He knew buying and selling down to the individual garment. Years later, when he had to decide what to delegate, that experience gave him a way to judge the work.',
+        'The sprint ran for 60 days. We met twice in person at the offices in Jumeirah Lakes Towers (JLT), Dubai. Fran asked him to go back to the work itself. In the early days he chose the clothes, took them to a photographer and wrote the descriptions for the online store. He knew buying and selling down to the individual garment. Years later, when he had to decide what to delegate, that experience gave him a way to judge the work.',
         'That became our editorial approach. For each story we asked him to describe what he knew at the time, what he chose and how he sees that choice today. Returning to specific decisions gave him room to change his mind about his younger self.',
       ],
     },
     {
-      h2: 'Two pieces in his own voice',
+      h2: 'Stories from the sprint',
       body: [],
     },
     {
       h2: 'What he chose to keep',
       body: [
-        'Read together, the two accounts show an owner who still trusts the instinct that got him started and now thinks differently about how much to risk on a single decision. He could claim both parts of that history. The turning points, the doubts and the lessons were his to choose.',
+        'Writing in his own voice gave him room to explain why he still trusted the instinct that got him started and how he now weighed the risk of a single decision. He could claim both parts of that history. The turning points, the doubts and the lessons were his to choose.',
       ],
     },
   ],
   built: [
     {
       name: 'THE FIRST ORDER',
-      description: 'In the first piece he retraced the journey of his first stock, from choosing it himself to putting it on sale. In his telling, learning when to hand work over began with knowing how to do it.',
+      description: 'He retraced the journey of his first stock, from choosing it himself to putting it on sale. In his telling, learning when to hand work over began with knowing how to do it.',
     },
     {
       name: 'THE CAMPAIGN',
-      description: 'In the second he revisited a campaign that put the business on the map. At the time, the bet felt obvious to him. Writing about it years later, he could explain why he went ahead and where he would draw the line today.',
+      description: 'He revisited a campaign that put the business on the map. At the time, the bet felt obvious to him. Writing about it years later, he could explain why he went ahead and where he would draw the line today.',
     },
   ],
   change: [],
@@ -62,7 +62,7 @@ export const confidentialFashionFounder: Work = {
   faq: [
     {
       q: 'What did CRUDA and the owner write together?',
-      a: 'Two first-person pieces about building his first business. He chose the moments that mattered to him. We worked with him on how to tell each one and what he wanted to say about it now.',
+      a: 'The 60-day sprint combined narrative strategy, editorial strategy and first-person writing. He chose the moments that mattered to him. We worked with him on how to tell each one and what he wanted to say about it now.',
     },
     {
       q: 'Why is the case anonymous?',

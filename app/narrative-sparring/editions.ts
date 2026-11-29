@@ -38,7 +38,7 @@ export const career: Record<'es' | 'en', Credit[]> = {
     {
       label: 'CRUDA · Moda',
       headline: 'Trabajé con el dueño de una empresa para que pudiera contar en sus propias palabras qué había aprendido al crear su primera marca.',
-      body: 'Escribimos dos textos en primera persona. En uno volvió sobre la compra de sus primeras prendas. En el otro contó por qué apostó por una campaña cuando la empresa apenas podía pagarla y cómo mediría ese riesgo hoy.',
+      body: 'Durante un sprint de estrategia narrativa de 60 días, trabajamos en la estrategia editorial y la escritura en primera persona. Nos reunimos dos veces en las oficinas de JLT, en Dubái. En sus textos volvió a la compra de sus primeras prendas y a la campaña por la que apostó cuando la empresa apenas podía pagarla.',
     },
     {
       label: 'CRUDA · Salud y hotelería',
@@ -86,7 +86,7 @@ export const career: Record<'es' | 'en', Credit[]> = {
     {
       label: 'CRUDA · Fashion',
       headline: 'I worked with a business owner who wanted to tell his own story after years of coverage of his first company.',
-      body: 'We wrote two first-person pieces. One revisited his first order of clothes. The other explored why he backed a campaign the company could barely afford and how he would weigh that risk today.',
+      body: 'Over a 60-day narrative strategy sprint, we worked on editorial strategy and wrote in his voice. We met twice in person at the offices in JLT, Dubai. His stories took us back to his first order of clothes and to a campaign he backed when the company could barely afford it.',
     },
     {
       label: 'CRUDA · Healthcare and hospitality',

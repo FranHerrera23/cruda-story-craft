@@ -133,7 +133,7 @@ const CARDS: Card[] = [
     name: 'Confidential',
     meta: 'Personal narrative',
     description:
-      'Two first-person pieces on the decisions that shaped a business owner.',
+      'A 60-day narrative strategy sprint to tell his story in his own voice.',
     service: ['INTERPRETED'],
     href: '/work/confidential-fashion-founder',
     imageSrc: '/confidential-hero.jpg',

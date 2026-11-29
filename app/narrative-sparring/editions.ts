@@ -37,8 +37,8 @@ export const career: Record<'es' | 'en', Credit[]> = {
     },
     {
       label: 'CRUDA · Moda',
-      headline: 'Con el CEO de un grupo de moda de USD 300 millones trabajé sobre una parte de su historia que pocos conocían.',
-      body: 'Había construido la empresa, la había perdido y había vuelto a empezar. Lo ayudé a contar qué había aprendido la primera vez y qué decidió hacer distinto la segunda.',
+      headline: 'Trabajé con el dueño de una empresa para que pudiera contar en sus propias palabras qué había aprendido al crear su primera marca.',
+      body: 'Escribimos dos textos en primera persona. En uno volvió sobre la compra de sus primeras prendas. En el otro contó por qué apostó por una campaña cuando la empresa apenas podía pagarla y cómo mediría ese riesgo hoy.',
     },
     {
       label: 'CRUDA · Salud y hotelería',
@@ -85,8 +85,8 @@ export const career: Record<'es' | 'en', Credit[]> = {
     },
     {
       label: 'CRUDA · Fashion',
-      headline: 'I worked with the CEO of a $300 million fashion group on a part of his story few people knew.',
-      body: 'He had built the business, lost it and started again. I helped him tell the story of what he learned the first time and what he chose to do differently the second time.',
+      headline: 'I worked with a business owner who wanted to tell his own story after years of coverage of his first company.',
+      body: 'We wrote two first-person pieces. One revisited his first order of clothes. The other explored why he backed a campaign the company could barely afford and how he would weigh that risk today.',
     },
     {
       label: 'CRUDA · Healthcare and hospitality',

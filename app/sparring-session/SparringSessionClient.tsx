@@ -107,8 +107,8 @@ const TRUST_CARDS = [
   },
   {
     name: 'Confidential',
-    meta: 'Dubai',
-    line: 'Built a $300M on-demand fashion group, lost it, and built it again.',
+    meta: 'Personal narrative',
+    line: 'Two first-person pieces on the decisions that shaped a business owner.',
   },
   {
     name: 'JP Romero',

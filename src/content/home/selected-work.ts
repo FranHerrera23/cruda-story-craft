@@ -197,14 +197,14 @@ export const selectedWorkCards: WorkCardData[] = [
     ],
   },
   {
-    name: 'An on-demand fashion founder',
+    name: 'In his own words',
     company: 'Confidential',
-    location: 'Jebel Ali, Dubai, UAE',
-    line: 'A $300M fashion company, told without naming it.',
+    location: 'United Arab Emirates',
+    line: 'Two first-person pieces on the decisions that shaped a business owner.',
     href: '/work/confidential-fashion-founder',
     scope: [
-      'NARRATIVE & BRAND STRATEGY',
-      'ORGANIC SOCIAL',
+      'PERSONAL NARRATIVE',
+      'EDITORIAL WRITING',
     ],
   },
 ]

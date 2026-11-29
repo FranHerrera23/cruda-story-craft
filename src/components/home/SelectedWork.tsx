@@ -131,9 +131,9 @@ const CARDS: Card[] = [
   },
   {
     name: 'Confidential',
-    meta: 'Dubai',
+    meta: 'Personal narrative',
     description:
-      'Built a $300M on-demand fashion group, lost it, and built it again.',
+      'Two first-person pieces on the decisions that shaped a business owner.',
     service: ['INTERPRETED'],
     href: '/work/confidential-fashion-founder',
     imageSrc: '/confidential-hero.jpg',

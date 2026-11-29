@@ -36,7 +36,7 @@ export const CASE_ORDER: readonly OrderEntry[] = [
   { slug: 'karen-mannheim', label: 'Karen Mannheim' },
   { slug: 'bauhome', label: 'Arman Keshishian' },
   { slug: 'mistiva', label: 'Jack' },
-  { slug: 'confidential-fashion-founder', label: 'An on-demand fashion founder' },
+  { slug: 'confidential-fashion-founder', label: 'In his own words' },
 ] as const
 
 function lookupOneLiner(slug: string): string | undefined {

@@ -1094,14 +1094,14 @@ export default function DeckContent() {
                   ni slug con la persona. Copy y números tomados del
                   case study (source of truth). */}
               <Link href="/work/confidential-fashion-founder" className="card reveal d-5">
-                <div className="card-photo"><img src="/confidential-hero.jpg" alt="Confidential retail founder" /></div>
+                <div className="card-photo"><img src="/confidential-hero.jpg" alt="" /></div>
                 <div className="card-photo-divider"></div>
                 <div className="card-content">
                   <div className="card-tag">CRUDA DEMAND · 04</div>
-                  <p className="card-name">CONFIDENTIAL · GLOBAL RETAIL HOLDING</p>
-                  <h3 className="card-headline">$500M in revenue in under two years. Public voice, protected identity.</h3>
+                  <p className="card-name">CONFIDENTIAL · PERSONAL NARRATIVE</p>
+                  <h3 className="card-headline">The story behind the decisions, in his own words.</h3>
                   <p className="card-subcopy">
-                    A second-time founder with a <span className="accent-red">$500M business</span>. CRUDA built the positioning, market education and weekly LinkedIn system that let this founder speak publicly about the model — sophisticated without hyping, credible without over-sharing, founder-led without ego.
+                    We helped a business owner revisit two decisions from his first company. In two first-person pieces, he chose what to tell about each one and what he had learned since.
                   </p>
                 </div>
                 <div className="card-footer-divider"></div>

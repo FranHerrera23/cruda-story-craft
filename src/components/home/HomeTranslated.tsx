@@ -51,7 +51,7 @@ export default function HomeTranslated() {
             <p>
               A builder with $230M in assets and 1,000 units delivered.
             </p>
-            <p>A $300M fashion founder in Dubai.</p>
+            <p>A business owner telling the story behind his first clothing company.</p>
           </div>
           <p className="home-translated__count">
             {stats.foundersWord} founders. {stats.citiesWord} cities.{' '}

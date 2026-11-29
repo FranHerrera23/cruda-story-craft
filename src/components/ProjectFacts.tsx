@@ -14,7 +14,7 @@ const scopes: Record<string, string[]> = {
  'jack-yeager': ['Brand strategy', 'Narrative strategy', 'Editorial content', 'Trade positioning'],
  'juan-pablo-romero': ['Positioning', 'Founder voice', 'Editorial content', 'Web'],
  'inout': ['Naming', 'Visual identity', 'Verbal identity', 'Communications'],
- 'confidential-fashion-founder': ['Narrative strategy', 'Executive communications'],
+ 'confidential-fashion-founder': ['Personal narrative', 'First-person writing'],
 }
 export function workScope(w: Work): string[] {
   if (scopes[w.slug]) return scopes[w.slug]

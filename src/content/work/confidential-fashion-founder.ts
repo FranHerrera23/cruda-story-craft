@@ -1,152 +1,72 @@
 import type { Work } from './types'
 
-/* /work/confidential-fashion-founder · F32 §1 · 24-sep · Fran.
-   Molde F33 (Pentagram) + copy §1 verbatim.
-
-   Confidencialidad (F32 §1.0): ningún texto de la página menciona
-   nombre del founder, empresas, socios, ciudad de origen, moneda
-   local, años de préstamo/lanzamiento/colapso ni facturación de
-   un año concreto. Ver la lista completa de términos vetados en
-   F32 §1.0. Este archivo pasa el grep de confidencialidad. */
-
 export const confidentialFashionFounder: Work = {
   slug: 'confidential-fashion-founder',
   order: 7,
-  title:
-    "A second-time founder didn't need followers. He needed his story to make sense.",
-  metaTitle: 'Confidential · On-demand fashion · CRUDA',
-  dek:
-    'Founder narrative for a confidential on-demand fashion group in Dubai: one version, inside and out.',
+  title: 'What did he want to say about the company everyone knew him for?',
+  metaTitle: 'In his own words · Confidential case · CRUDA',
+  dek: 'How a business owner reclaimed his personal narrative through two first-person accounts of the decisions that shaped him.',
   client: {
     name: 'Confidential',
-    role: 'Founder',
-    /* F32 §1 · company es un descriptor genérico (el nombre real
-       queda confidencial), va en minúscula. En CREDITS se combina
-       como "Confidential · Founder, on-demand fashion group". */
-    company: 'on-demand fashion group',
+    role: 'Sole owner',
+    company: 'independent clothing business',
   },
   confidential: true,
-  place: { to: 'Dubai', city: 'Dubai', country: 'United Arab Emirates' },
+  place: { to: 'United Arab Emirates', city: '', country: 'United Arab Emirates' },
   period: { start: '2025', end: '2025' },
   via: 'CRUDA',
   door: { primary: 'interpreted' },
   axis: 'across',
   moment: 'second-company',
   sector: 'Fashion',
-
   image: '/confidential-hero.jpg',
   heroFormat: 'landscape',
   heroObjectPosition: 'center 40%',
-
   summary:
-    "Our client built a $300M fashion group, lost it, and built it again: an on-demand fashion company, run from Dubai with a lean global team and an international joint venture behind its supply chain. He didn't want a personal brand. He wanted to understand his own story and how it connected to the new company, so that his team, his partners and his investors heard one version of it. CRUDA built that narrative. Most of it was never posted; it was used inside the company.",
-  byline: 'Fran Herrera, Founder, CRUDA · Updated September 2026',
-
+    'He owns his business outright. For years, people had read about his first company in the press. Few had heard him explain what he saw when he chose his first stock, or why he once backed a campaign he could barely afford. He came to CRUDA to decide for himself which experiences defined him and how he wanted to tell them.',
+  byline: 'Fran Herrera, Founder, CRUDA · Updated November 2026',
   capsule: [],
-
-  takeaways: [
-    'A comeback told too early reads as a defense. Settle the story inside before you tell it outside.',
-    'When partners come from different cultures, the company needs one version of why it exists, in words each side can repeat.',
-    'Not every narrative is meant to be published. Some of the most valuable ones are only read by your own team.',
-  ],
-
+  takeaways: [],
   metrics: [],
-
   sections: [
     {
-      /* §1.3 · THE CHALLENGE */
-      h2: 'The public story ended with the fall.',
+      h2: 'We started with the decisions he remembered making alone.',
       body: [
-        "Everyone who knew his name knew it from the first company, and most knew it from how it ended. The press covered the exit, not what came after. His second company runs on a different model, on-demand, and kept being filed alongside the fast fashion he had left behind.",
-        'The joint venture behind its supply chain added another layer: partners from different cultures, an association some people find polarising, and a team spread across countries, each hearing a slightly different version of why the company exists.',
-        "He didn't want visibility. He wanted every person who works with him to explain, in the same words, who he is now and what the company does.",
+        'Fran asked him to go back to the work itself. In the early days he chose the clothes, took them to a photographer and wrote the descriptions for the online store. He knew buying and selling down to the individual garment. Years later, when he had to decide what to delegate, that experience gave him a way to judge the work.',
+        'That became our editorial approach. For each story we asked him to describe what he knew at the time, what he chose and how he sees that choice today. Returning to specific decisions gave him room to change his mind about his younger self.',
       ],
     },
     {
-      /* §1.4 · WHAT WE SAW */
-      h2: 'Clarity inside had to come before visibility outside.',
-      body: [
-        "A comeback told too early reads as a defense. He didn't need to answer the press. He needed a story he could stand behind in a board meeting, in an interview with a new hire and on a call with his partners.",
-        'So the order was reversed. The narrative was built for the inside of the company first, and only a small part of it was ever published.',
-      ],
-    },
-    {
-      /* §1.5 · WHAT WE BUILT · h2 solo · rows abajo · sin imágenes. */
-      h2: 'One version of the story, for everyone inside.',
+      h2: 'Two pieces in his own voice',
       body: [],
     },
+    {
+      h2: 'What he chose to keep',
+      body: [
+        'Read together, the two accounts show an owner who still trusts the instinct that got him started and now thinks differently about how much to risk on a single decision. He could claim both parts of that history. The turning points, the doubts and the lessons were his to choose.',
+      ],
+    },
   ],
-
   built: [
     {
-      name: 'SECOND-TIME FOUNDER',
-      description:
-        'A position that moves him from "fashion CEO" to a founder who learned expensive lessons and built a tighter company the second time.',
+      name: 'THE FIRST ORDER',
+      description: 'In the first piece he retraced the journey of his first stock, from choosing it himself to putting it on sale. In his telling, learning when to hand work over began with knowing how to do it.',
     },
     {
-      name: 'THE MODEL, EXPLAINED',
-      description:
-        'Why the on-demand model works, told in a way that never reveals how it works.',
-    },
-    {
-      name: 'THE PARTNERSHIP',
-      description:
-        'How to talk about the joint venture: associated with it, never its spokesperson.',
-    },
-    {
-      name: 'INTERNAL NARRATIVE',
-      description:
-        'The language the team, the partners and the investors use to describe the company, in one document.',
-    },
-    {
-      name: 'CONTROLLED VISIBILITY',
-      description:
-        'A small set of public pieces, written only once the story inside was settled.',
+      name: 'THE CAMPAIGN',
+      description: 'In the second he revisited a campaign that put the business on the map. At the time, the bet felt obvious to him. Writing about it years later, he could explain why he went ahead and where he would draw the line today.',
     },
   ],
-
-  changeH2: 'One version, inside and out.',
-  changePreamble:
-    'The narrative became the version the company uses with its team, its partners and its investors. The little that was published did its job: one LinkedIn post brought more than a thousand job applications.',
-  metricGroups: {
-    context: [
-      {
-        value: '$300M',
-        label: 'the fashion group he built, lost and built again',
-        period: '',
-        source: 'Client data, 2025',
-        n: 1,
-      },
-      {
-        value: '1,000+',
-        label: 'job applications from one LinkedIn post',
-        period: '',
-        source: 'Client data, 2025',
-        n: 1,
-      },
-    ],
-  },
-  sources: ['Client data, 2025'],
-
   change: [],
   credit: '',
-
   faq: [
     {
-      q: 'What did CRUDA build for this founder?',
-      a: 'A position as a second-time founder, a way to explain the on-demand model, a way to talk about the joint venture, and the internal narrative the company uses with its team, partners and investors.',
+      q: 'What did CRUDA and the owner write together?',
+      a: 'Two first-person pieces about building his first business. He chose the moments that mattered to him. We worked with him on how to tell each one and what he wanted to say about it now.',
     },
     {
-      q: 'Why is the client confidential?',
-      a: 'The engagement is under confidentiality. We share what the work was, not who it was for.',
-    },
-    {
-      q: 'Why was most of it never published?',
-      a: 'The founder needed clarity inside the company before visibility outside it. Most of the narrative is used internally.',
-    },
-    {
-      q: 'What is Interpreted?',
-      a: 'For companies whose owners, teams and buyers come from different cultures. Twelve weeks, from $55,000.',
+      q: 'Why is the case anonymous?',
+      a: 'The engagement is confidential. We describe the work here with the owner and his companies unnamed.',
     },
   ],
   moreFrom: [],

@@ -76,7 +76,7 @@ const articleReviews = library ? library.articles.map((a: any) => ({
   publication: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`],
   excerpt: a.subtitle || "Read the revised manuscript below, then approve this article or request changes. Each article has its own decision.",
   why: "This is the rewritten version. Earlier decisions remain in the history and do not approve this manuscript.",
-  assets: [{ label: "Read approved manuscript", href: `https://drive.google.com/file/d/${a.articleDriveId}/view` },
+  assets: [{ label: "Read manuscript", href: `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : [])],
 })) : articleReviewItems();
 const socialReviews = library ? library.articles.map((a: any) => ({

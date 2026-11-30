@@ -330,7 +330,7 @@ html[data-dir="prev"]::view-transition-new(root) { animation-name: vt-in-l; }
 @container (max-width: 640px) { .r { flex-wrap: wrap; } .r-l { order: 5; width: 100%; padding: 0 0 16px 40px; margin-top: -8px; } }
 
 /* Individual review desk */
-.approval-hub { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:40px 0 24px; }
+.approval-hub { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:40px 0 24px; }
 .approval-card { display:flex; flex-direction:column; padding:28px; border:1px solid var(--line); border-radius:20px; color:var(--ink); text-decoration:none; transition:border-color .2s, box-shadow .2s; }
 .approval-card:hover { border-color:var(--ink); box-shadow:0 8px 28px rgba(0,0,0,.04); }
 .approval-card:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }

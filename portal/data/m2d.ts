@@ -90,16 +90,16 @@ const socialReviews = library ? library.articles.map((a: any) => ({
 })) : [];
 const scheduledCarousels: Record<string, any> = {
   "ig-carousel-01-v2": {
-    "at": "2026-12-01T10:00:00-05:00",
+    "at": "2026-11-30T14:30:00-05:00",
     "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-2624982102294118277",
     "verifiedAt": "2026-11-30",
-    "postId": 448169106
+    "postId": 448249050
   },
   "ig-carousel-02-v2": {
-    "at": "2026-12-03T14:30:00-05:00",
+    "at": "2026-12-02T14:30:00-05:00",
     "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-8542653901176813764",
     "verifiedAt": "2026-11-30",
-    "postId": 448170206
+    "postId": 448249139
   },
   "ig-carousel-03-v2": {
     "at": "2026-12-08T14:30:00-05:00",
@@ -149,18 +149,178 @@ const carouselReviews = library ? library.carousels.map((a: any) => ({
 })) : [];
 
 
+const reelReviews = [
+  {
+    "id": "ig-reel-01-v2",
+    "historyItemIds": [
+      "s1-01"
+    ],
+    "channel": "IG Reels",
+    "kind": "Reel",
+    "series": "The Sanctuary Series · 01",
+    "title": "The first morning",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 2,
+    "reviewStage": "first",
+    "excerpt": "Watch this video in Google Drive, read its caption in The Sanctuary Series document, then approve this reel or request changes.",
+    "why": "Your decision applies to this video and its matching caption only. One reel per week, after approval.",
+    "assets": [
+      {
+        "label": "Watch reel in Google Drive",
+        "href": "https://drive.google.com/file/d/1VmXCHbsadRzi8ZBkoInYsgbduxT_Vf1v/view"
+      },
+      {
+        "label": "Read caption 01 · The Sanctuary Series",
+        "href": "https://drive.google.com/file/d/1hXUErB_aQeGCZV9tP0EDf8k_0-MUGVYs/view"
+      }
+    ]
+  },
+  {
+    "id": "ig-reel-02-v2",
+    "historyItemIds": [
+      "s1-02"
+    ],
+    "channel": "IG Reels",
+    "kind": "Reel",
+    "series": "The Sanctuary Series · 02",
+    "title": "The table that became a desk",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 2,
+    "reviewStage": "first",
+    "excerpt": "Watch this video in Google Drive, read its caption in The Sanctuary Series document, then approve this reel or request changes.",
+    "why": "Your decision applies to this video and its matching caption only. One reel per week, after approval.",
+    "assets": [
+      {
+        "label": "Watch reel in Google Drive",
+        "href": "https://drive.google.com/file/d/1nvEx_iDlrp0tZ_1NGpFIhKCXMHBWnI2J/view"
+      },
+      {
+        "label": "Read caption 02 · The Sanctuary Series",
+        "href": "https://drive.google.com/file/d/1hXUErB_aQeGCZV9tP0EDf8k_0-MUGVYs/view"
+      }
+    ]
+  },
+  {
+    "id": "ig-reel-03-v2",
+    "historyItemIds": [
+      "s1-03"
+    ],
+    "channel": "IG Reels",
+    "kind": "Reel",
+    "series": "The Sanctuary Series · 03",
+    "title": "Lunch for eight",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 2,
+    "reviewStage": "first",
+    "excerpt": "Watch this video in Google Drive, read its caption in The Sanctuary Series document, then approve this reel or request changes.",
+    "why": "Your decision applies to this video and its matching caption only. One reel per week, after approval.",
+    "assets": [
+      {
+        "label": "Watch reel in Google Drive",
+        "href": "https://drive.google.com/file/d/12TwlWr4xIjukU3YRWhpe1kCkWXqidDxI/view"
+      },
+      {
+        "label": "Read caption 03 · The Sanctuary Series",
+        "href": "https://drive.google.com/file/d/1hXUErB_aQeGCZV9tP0EDf8k_0-MUGVYs/view"
+      }
+    ]
+  },
+  {
+    "id": "ig-reel-04-v2",
+    "historyItemIds": [
+      "s1-04"
+    ],
+    "channel": "IG Reels",
+    "kind": "Reel",
+    "series": "The Sanctuary Series · 04",
+    "title": "The piece with a story",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 2,
+    "reviewStage": "first",
+    "excerpt": "Watch this video in Google Drive, read its caption in The Sanctuary Series document, then approve this reel or request changes.",
+    "why": "Your decision applies to this video and its matching caption only. One reel per week, after approval.",
+    "assets": [
+      {
+        "label": "Watch reel in Google Drive",
+        "href": "https://drive.google.com/file/d/1BQH7itY5w3zqj5DiK4xQCl9gZ-PGAEy3/view"
+      },
+      {
+        "label": "Read caption 04 · The Sanctuary Series",
+        "href": "https://drive.google.com/file/d/1hXUErB_aQeGCZV9tP0EDf8k_0-MUGVYs/view"
+      }
+    ]
+  },
+  {
+    "id": "ig-reel-05-v2",
+    "historyItemIds": [
+      "s1-05"
+    ],
+    "channel": "IG Reels",
+    "kind": "Reel",
+    "series": "The Sanctuary Series · 05",
+    "title": "Dinner moves up",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 2,
+    "reviewStage": "first",
+    "excerpt": "Watch this video in Google Drive, read its caption in The Sanctuary Series document, then approve this reel or request changes.",
+    "why": "Your decision applies to this video and its matching caption only. One reel per week, after approval.",
+    "assets": [
+      {
+        "label": "Watch reel in Google Drive",
+        "href": "https://drive.google.com/file/d/19ymVZmo4EQuZKm_SCgzW8EYrJijPNew8/view"
+      },
+      {
+        "label": "Read caption 05 · The Sanctuary Series",
+        "href": "https://drive.google.com/file/d/1hXUErB_aQeGCZV9tP0EDf8k_0-MUGVYs/view"
+      }
+    ]
+  },
+  {
+    "id": "ig-reel-06-v2",
+    "historyItemIds": [
+      "s1-06"
+    ],
+    "channel": "IG Reels",
+    "kind": "Reel",
+    "series": "The Sanctuary Series · 06",
+    "title": "The last light",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 2,
+    "reviewStage": "first",
+    "excerpt": "Watch this video in Google Drive, read its caption in The Sanctuary Series document, then approve this reel or request changes.",
+    "why": "Your decision applies to this video and its matching caption only. One reel per week, after approval.",
+    "assets": [
+      {
+        "label": "Watch reel in Google Drive",
+        "href": "https://drive.google.com/file/d/1aHGBJpGWoa8v9H1xV_uSiuek0Ct0pKJx/view"
+      },
+      {
+        "label": "Read caption 06 · The Sanctuary Series",
+        "href": "https://drive.google.com/file/d/1hXUErB_aQeGCZV9tP0EDf8k_0-MUGVYs/view"
+      }
+    ]
+  }
+];
+
 export const m2d = {
   slug: "m2d",
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-11-30T18:00:00Z",
+  updatedAt: "2026-11-30T18:45:00Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",
   reviewHub: true,
   channels: {
-    Instagram: { blurb: "Carousels 1–7 were approved on November 28 and are scheduled, two per week from December 1. Carousels 8–14 await your first feedback round. All times below are Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
+    Instagram: { label: "IG Carousels", blurb: "Carousels 1–7 were approved on November 28 and are scheduled, starting November 30 and December 2. Carousels 8–14 await your first feedback round. All times below are Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
+    "IG Reels": { blurb: "Six videos from The Sanctuary Series. Open each Google Drive link, read the matching caption, then approve that reel or leave your comments. First feedback round pending. One reel per week after approval." },
     LinkedIn: { label: "LinkedIn / X", blurb: "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Two per week after the article is live." },
     X: { label: "Earlier X posts", blurb: "Earlier X posts and feedback. New X versions are paired with their LinkedIn posts in LinkedIn / X." },
     "Hull Notes": { blurb: "Your newsletter, sent from Beehiiv to your list. The show issue goes out the Friday of show week." },
@@ -172,7 +332,7 @@ export const m2d = {
       { name: "Website", done: 1, total: 1, note: "Live at m2develop.com. Contact and Studio are done. Nothing outstanding." },
       { name: "Articles", done: 4, total: 12, note: "Four published. The remaining Build drafts are in Site & articles for review." },
       { name: "LinkedIn posts", done: 5, total: 12, note: "Five previously recorded as live. Twelve new LinkedIn and X pairs are ready for review." },
-      { name: "Instagram", done: 0, total: 14, note: "Fourteen carousels with individual links and approval buttons. The six reels stay on hold.", onClient: true },
+      { name: "Instagram", done: 0, total: 14, note: "Fourteen carousels with individual links and approval buttons. The six reels have their own IG Reels review section.", onClient: true },
       { name: "Case studies", done: 0, total: 5, note: "One 45 minute call per project. You talk, we write.", onClient: true },
       { name: "Marty Lowe: site, blog, LinkedIn", done: 0, total: 3, note: "In her own space, at her pace." },
       { name: "CRM in Attio", done: 1, total: 1, note: "Live. Your contact list is the next step.", onClient: true },
@@ -188,38 +348,7 @@ export const m2d = {
     { id: "car-all", channel: "Instagram", kind: "Carousels", forWho: "For owners and brokers", title: "Earlier carousel folder and feedback", owner: "Fran", status: library ? "On hold" : "Needs approval", version: 1,
       why: "Fourteen pieces, nine slides each, built from M2D’s own photography. Real photographs, no animation, and no AI content label on any of them. Open the folder, go through them, and tell me which ones go out and in what order.",
       assets: [{ label: "Open the folder", href: CAROUSELS }], eden: "Not scheduled yet" },
-    // ── Instagram · week of 26 October (show week)
-    { id: "s1-01", channel: "Instagram", kind: "Reel", series: "The Sanctuary · 01", forWho: "For the early couple", time: "7:00", title: "The first coffee", owner: "Fran", status: "On hold", version: 1,
-      scene: "The owner’s cabin in the morning. Steam rises from two cups while the light moves across the bed.",
-      caption: "You can wake up in a different port every morning and still be in your own room.\n\nThat’s the promise of a yacht. The cabin should keep it.",
-      why: "Opens the season and the week of the show: the cabin as the room that stays yours wherever the boat is.",
-      assets: [{ label: "Reel files", href: IG_FOLDER }, { label: "Caption", href: CAPTIONS }], eden: "Not in Eden yet" },
-    { id: "s1-02", channel: "Instagram", kind: "Reel", series: "The Sanctuary · 02", forWho: "For the founder", time: "9:30", title: "The table that became a desk", owner: "Fran", status: "On hold", version: 1,
-      scene: "The dining room with the marina outside: a laptop open, an espresso, a notebook. The phone face down vibrates once.",
-      caption: "The formal dining table on most boats I design ends up as a desk, with a laptop on it for half the day.\n\nThe interior should be ready for that before anyone asks.",
-      why: "Goes out the day the show opens. The fastest-growing buyer in the American market, in one scene.",
-      assets: [{ label: "Reel files", href: IG_FOLDER }, { label: "Caption", href: CAPTIONS }], eden: "Not in Eden yet" },
-    { id: "s1-03", channel: "Instagram", kind: "Reel", series: "The Sanctuary · 03", forWho: "For the family", time: "12:30", title: "The long lunch", owner: "Fran", status: "On hold", version: 1,
-      scene: "The aft deck set for eight, a game of dominoes in progress, a child’s straw hat on the sofa. A boat passes on the waterway.",
-      caption: "In these waters the aft deck isn’t a transition. It’s where the day is spent.\n\nSome families want the table set for twelve and the crew close by. That’s not a style. It’s how they live.",
-      why: "The Latin American owner, three generations at one table. The brief you only get by asking.",
-      assets: [{ label: "Reel files", href: IG_FOLDER }, { label: "Caption", href: CAPTIONS }], eden: "Not in Eden yet" },
-    // ── Instagram · week of 2 November
-    { id: "s1-04", channel: "Instagram", kind: "Reel", series: "The Sanctuary · 04", forWho: "For the collector", time: "15:00", title: "The piece with a story", owner: "Fran", status: "On hold", version: 1,
-      scene: "The main salon in the afternoon: an architecture monograph open on the table, reading glasses, a carved piece from a trip.",
-      caption: "Almost every owner brings aboard a piece with a story. Where it goes decides how the whole boat should work.\n\nIf you had a yacht, what’s the first thing you’d bring aboard?",
-      why: "The owner who wants the boat to say who he is, and the broker who sells to him.",
-      assets: [{ label: "Reel files", href: IG_FOLDER }, { label: "Caption", href: CAPTIONS }], eden: "Not in Eden yet" },
-    { id: "s1-05", channel: "Instagram", kind: "Reel", series: "The Sanctuary · 05", forWho: "For the hosts", time: "19:30", title: "Dinner moves up", owner: "Fran", status: "On hold", version: 1,
-      scene: "The flybridge at sunset: two glasses of wine, candles in lanterns, a cashmere throw. The sea catches the last light.",
-      caption: "Dinners move up to the flybridge, where the breeze and the view are.",
-      why: "The scene the social owner pictured when he decided to buy.",
-      assets: [{ label: "Reel files", href: IG_FOLDER }, { label: "Caption", href: CAPTIONS }], eden: "Not in Eden yet" },
-    { id: "s1-06", channel: "Instagram", kind: "Reel", series: "The Sanctuary · 06", forWho: "For the strategist", time: "23:00", title: "The last light", owner: "Fran", status: "On hold", version: 1,
-      scene: "The upper deck bar at night: a chess game mid-play, two whiskies on the counter. The ice turns in the glass.",
-      caption: "Admired from the dock. Lived in at sea.\n\nEvery yacht should feel like both a sanctuary and a stage.",
-      why: "Closes the season, and the day aboard.",
-      assets: [{ label: "Reel files", href: IG_FOLDER }, { label: "Caption", href: CAPTIONS }], eden: "Not in Eden yet" },
+    ...reelReviews,
 
     // ── LinkedIn
 

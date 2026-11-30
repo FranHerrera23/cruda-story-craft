@@ -154,7 +154,8 @@
       const sections = [
         ["Website", "Articles", "Read each revised manuscript.", "article-"],
         ["LinkedIn", "LinkedIn / X", "One document. Both versions.", "social-"],
-        ["Instagram", "Instagram", "Fourteen carousels, reviewed individually.", "ig-carousel-"],
+        ["Instagram", "IG Carousels", "Fourteen carousels, reviewed individually.", "ig-carousel-"],
+        ["IG Reels", "IG Reels", "Six videos. Individual approval.", "ig-reel-"],
       ];
       const cards = sections.map(([ch, label, description, prefix]) => {
         const all = its.filter(i => i.id.startsWith(prefix));
@@ -162,7 +163,7 @@
         const finalCount = toApprove(all).filter(i => i.reviewStage === "final").length;
         const firstCount = toApprove(all).filter(i => i.reviewStage === "first").length;
         const rounds = finalCount || firstCount ? `${finalCount} revised by Fran · Final approval<br>${firstCount} first feedback round · Pending Ryan` : description;
-        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${pending}<small>to approve</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Website" ? "articles" : ch === "Instagram" ? "carousels" : "post pairs"} ${CHEV}</span></a>`;
+        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${pending}<small>to approve</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Website" ? "articles" : ch === "Instagram" ? "carousels" : ch === "IG Reels" ? "reels" : "post pairs"} ${CHEV}</span></a>`;
       }).join("");
       return shell("overview", `<section class="hero"><p class="eyebrow">YOUR REVIEW DESK</p><h1>Ready when you are, Ryan.</h1><p class="lead">Choose a section. Read a piece, then approve it or tell us what to change.</p></section>
         <section class="approval-hub" aria-label="To approve">${cards}</section>

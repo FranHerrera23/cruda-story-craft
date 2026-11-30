@@ -1,17 +1,17 @@
-import { Fraunces, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
+const fraunces = localFont({
+  src: '../../../public/fonts/google/fraunces.woff2',
   variable: '--font-fraunces',
+  weight: '100 900',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: '../../../public/fonts/google/jetbrains-mono.woff2',
   variable: '--font-jetbrains',
+  weight: '100 800',
   display: 'swap',
-  weight: ['400', '500', '600'],
 });
 
 export default function SFHLayout({

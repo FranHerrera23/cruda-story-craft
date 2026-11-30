@@ -1,5 +1,5 @@
+import localFont from 'next/font/local';
 import type { NextFont } from 'next/dist/compiled/@next/font'
-import { Source_Serif_4, Montserrat, Figtree } from 'next/font/google'
 
 /* Task 11 · sistema de fuentes.
 
@@ -22,23 +22,23 @@ import { Source_Serif_4, Montserrat, Figtree } from 'next/font/google'
    compositor cae a --g (Archivo) y loguea en dev — mismo patrón
    que los blocks desconocidos. */
 
-export const sourceSerif4 = Source_Serif_4({
-  subsets: ['latin'],
-  weight: ['400', '600'],
+export const sourceSerif4 = localFont({
+  src: '../../../public/fonts/google/source-serif-4.woff2',
+  weight: '200 900',
   display: 'swap',
   variable: '--font-source-serif-4',
 })
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700'],
+const montserrat = localFont({
+  src: '../../../public/fonts/google/montserrat.woff2',
+  weight: '100 900',
   display: 'swap',
   variable: '--font-client-montserrat',
 })
 
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const figtree = localFont({
+  src: '../../../public/fonts/google/figtree.woff2',
+  weight: '300 900',
   display: 'swap',
   variable: '--font-client-figtree',
 })

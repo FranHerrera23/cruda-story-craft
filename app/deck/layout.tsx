@@ -1,21 +1,23 @@
-import { Inter, Fraunces } from 'next/font/google';
-import { JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: '../../public/fonts/google/inter.woff2',
   variable: '--font-inter',
+  weight: '100 900',
   display: 'swap',
 });
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
+const fraunces = localFont({
+  src: '../../public/fonts/google/fraunces.woff2',
   variable: '--font-fraunces',
+  weight: '100 900',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: '../../public/fonts/google/jetbrains-mono.woff2',
   variable: '--font-jetbrains',
+  weight: '100 800',
   display: 'swap',
 });
 

@@ -41,10 +41,11 @@
         if (e.kind === "changes" && c.status === "Needs approval") c = { ...c, owner: "Fran", status: "Revising", decided: e };
         if (e.kind === "sent" && c.status === "Needs input") c = { ...c, owner: "Fran", status: "Drafting", decided: e };
       }
+      if (c.publication) c = { ...c, status: "Live", owner: "Fran" };
       return c;
     });
   }
-  const canUndo = (it) => !!(it.decided && (it.decided.who === viewer || team()));
+  const canUndo = (it) => !it.publicationSchedule && !it.publication && !!(it.decided && (it.decided.who === viewer || team()));
   const canAct = (it) => it.owner === viewer || (team() && it.owner && isClient(it.owner));
   const sortDate = (a, b) => ((a.date || "9999") + (a.at || "")).localeCompare((b.date || "9999") + (b.at || ""));
   const toApprove = (its) => its.filter((i) => i.status === "Needs approval" && canAct(i)).sort(sortDate);
@@ -69,6 +70,7 @@
     return `<span class="tick none" aria-hidden="true"></span>`;
   }
   function stateText(it) {
+    if (it.publicationSchedule) return `Scheduled`;
     if (it.status === "Live") return `Live`;
     if (it.status === "On hold") return `On hold`;
     if (it.decided && it.decided.kind === "approve") return `Approved`;
@@ -88,7 +90,7 @@
 
   /* one row, used everywhere */
   function row(it, opt = {}) {
-    const meta = opt.meta ?? [opt.channel ? chLabel(it.channel) : null, when(it) || null].filter(Boolean).join(" · ");
+    const meta = it.publication ? `Published · ${fmt(it.publication.at, {month:"short",day:"numeric",year:"numeric"})}` : it.publicationSchedule ? `Scheduled · ${etStamp(Date.parse(it.publicationSchedule.at))} · Fort Lauderdale` : opt.meta ?? [opt.channel ? chLabel(it.channel) : null, when(it) || null].filter(Boolean).join(" · ");
     const right = opt.state ? `<span class="r-s ${it.owner === viewer && !it.decided ? "you" : ""}">${esc(stateText(it))}</span>` : "";
     return `<div class="r ${it.decided ? "is-done" : ""}">
       ${tick(it)}
@@ -148,6 +150,7 @@
     const ap = toApprove(its), inp = toInput(its);
     const done = decidedHere(its).filter((i) => i.decided.who === viewer || team());
     if (A().reviewHub) {
+      const scheduled = its.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
       const sections = [
         ["Website", "Articles", "Read each revised manuscript.", "article-"],
         ["LinkedIn", "LinkedIn / X", "One document. Both versions.", "social-"],
@@ -163,7 +166,8 @@
       }).join("");
       return shell("overview", `<section class="hero"><p class="eyebrow">YOUR REVIEW DESK</p><h1>Ready when you are, Ryan.</h1><p class="lead">Choose a section. Read a piece, then approve it or tell us what to change.</p></section>
         <section class="approval-hub" aria-label="To approve">${cards}</section>
-        <p class="review-note">Each piece has its own approval. Nothing publishes automatically. LinkedIn and X follow the approved article, two posts a week.</p>
+        <p class="review-note">Only approved versions are scheduled. LinkedIn and X follow the published article, two posts a week.</p>
+        ${scheduled.length ? `<section class="sec" aria-label="Scheduled publications"><h2>Scheduled · ${scheduled.length}</h2><p>Automatic Instagram publication. All times are Fort Lauderdale time. Contact Fran for changes to a scheduled post.</p>${scheduled.map(i=>row(i,{channel:true,state:true})).join("")}</section>` : ""}
         ${done.length ? `<section class="sec"><details class="more"><summary><span>Your decisions · ${done.length}</span>${CHEV}</summary><div class="more-b">${done.map(i=>row(i,{channel:true,state:true})).join("")}</div></details></section>` : ""}
         ${inp.length ? `<section class="sec"><details class="more"><summary><span>Other things we need from you · ${inp.length}</span>${CHEV}</summary><div class="more-b">${inp.map(i=>row(i,{channel:true})).join("")}</div></details></section>` : ""}`);
     }
@@ -199,8 +203,9 @@
     const its = items();
     const info = A().channels[c] || {};
     const all = its.filter((i) => i.channel === c);
-    const archived = A().reviewHub ? all.filter(i => i.status !== "Live" && (i.status === "On hold" || i.decided)) : [];
-    const planned = all.filter((i) => i.status !== "Live" && !archived.includes(i)).sort(sortDate);
+    const scheduled = all.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
+    const archived = A().reviewHub ? all.filter(i => !i.publicationSchedule && i.status !== "Live" && (i.status === "On hold" || i.decided)) : [];
+    const planned = all.filter((i) => !i.publicationSchedule && i.status !== "Live" && !archived.includes(i)).sort(sortDate);
     const live = all.filter((i) => i.status === "Live").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     const open = planned.filter((i) => i.status === "Needs approval" && canAct(i));
     const dated = planned.filter((i) => i.date);
@@ -229,6 +234,7 @@
         ${grid ? `<div class="split-a">${grid}</div>` : ""}
         <div class="split-b">${planned.length ? plan : `<p class="empty">Nothing planned yet.</p>`}</div>
       </section>
+      ${scheduled.length ? `<section class="sec"><h2>Scheduled · ${scheduled.length}</h2><p>Automatic publication · Fort Lauderdale time</p>${scheduled.map(i=>row(i,{state:true,links:true})).join("")}</section>` : ""}
       ${archived.length ? `<section class="sec"><details class="more"><summary><span>Earlier decisions and on hold · ${archived.length}</span>${CHEV}</summary><div class="more-b">${archived.map(i=>row(i,{state:true})).join("")}</div></details></section>` : ""}
       ${live.length ? `<section class="sec"><details class="more"><summary><span>Already live · ${live.length}</span>${CHEV}</summary><div class="more-b">${live.map((i) => row(i, { meta: [i.date ? fmt(i.date, { month: "short", day: "numeric" }) : "October", i.result].filter(Boolean).join(" · ") })).join("")}</div></details></section>` : ""}`);
   }
@@ -281,7 +287,7 @@
       </div>`;
     else if (d) panel = `<div class="done">
         <span class="tick done">${CHECK}</span>
-        <div><p>${d.kind === "changes" ? "Changes requested." : d.kind === "approve" ? "Approved." : "Sent."} <span class="dim">${d.kind === "changes" ? `Fran is on it. Version ${it.version + 1} comes back here.` : d.kind === "approve" ? "Fran schedules it." : "Fran has it."}</span></p>
+        <div><p>${d.kind === "changes" ? "Changes requested." : d.kind === "approve" ? "Approved." : "Sent."} <span class="dim">${d.kind === "changes" ? `Fran is on it. Version ${it.version + 1} comes back here.` : d.kind === "approve" ? (it.publication ? `Published on ${fmt(it.publication.at, {month:"short",day:"numeric",year:"numeric"})}.` : it.publicationSchedule ? `Scheduled for ${esc(etStamp(Date.parse(it.publicationSchedule.at)))}. Contact Fran to change the schedule.` : "Fran schedules it.") : "Fran has it."}</span></p>
         ${canUndo(it) ? `<button type="button" class="btn tx" data-act="undo:${id}">${({ approve: "Undo approval", changes: "Withdraw request", sent: "Undo" })[d.kind]}</button>` : ""}</div>
       </div>`;
     else panel = `<div class="done quiet"><p>${esc(stateText(it))}.</p></div>`;
@@ -302,7 +308,7 @@
           ${it.reviewStage ? `<div class="review-stage-detail">${reviewBadge(it)}</div>` : ""}
           ${it.kind === "Article" || it.kind === "Carousel" ? `<div class="review-file">${(it.assets || []).map(aLink).join("")}</div>` : ""}
           ${preview(it)}
-          ${it.reviewNote ? `<section class="doc" aria-label="Production note for review"><h2>Before approving</h2><p>${esc(it.reviewNote)}</p></section>` : ""}
+          ${it.reviewNote ? `<section class="doc" aria-label="Production note for review"><h2>${it.decided?.kind === "approve" ? "Image note on the approved version" : "Before approving"}</h2><p>${esc(it.reviewNote)}</p></section>` : ""}
           ${thread}
         </div>
         <aside class="min0 side">

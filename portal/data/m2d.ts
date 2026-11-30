@@ -60,6 +60,11 @@ function reviewLibrary() {
   } catch { return null; }
 }
 const library = reviewLibrary();
+const publishedArticles: Record<string, any> = {
+  "article-b01-v3": { url: "https://www.m2develop.com/stories/what-it-takes-to-make-it-yours/", at: "2026-11-30" },
+  "article-b02-v3": { url: "https://www.m2develop.com/stories/from-finishing-touch-to-second-chapter/", at: "2026-11-30" },
+  "article-b03-v3": { url: "https://www.m2develop.com/stories/when-to-bring-in-a-designer-for-a-new-build/", at: "2026-11-30" },
+};
 const articleReviews = library ? library.articles.map((a: any) => ({
   id: `article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`,
   historyItemIds: a.articleVersion > 2 ? [`article-${a.code.toLowerCase()}-v2`] : [],
@@ -68,9 +73,11 @@ const articleReviews = library ? library.articles.map((a: any) => ({
   series: a.code.startsWith("B") ? "Build · revised manuscript" : "Monthly · Oct 20 to Nov 20 · revised manuscript",
   owner: "Ryan", status: "Needs approval", version: a.articleVersion || 2,
   reviewStage: a.reviewStage || "first",
+  publication: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`],
   excerpt: a.subtitle || "Read the revised manuscript below, then approve this article or request changes. Each article has its own decision.",
   why: "This is the rewritten version. Earlier decisions remain in the history and do not approve this manuscript.",
-  assets: [{ label: "Read article", href: `https://drive.google.com/file/d/${a.articleDriveId}/view` }],
+  assets: [{ label: "Read approved manuscript", href: `https://drive.google.com/file/d/${a.articleDriveId}/view` },
+    ...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : [])],
 })) : articleReviewItems();
 const socialReviews = library ? library.articles.map((a: any) => ({
   id: `social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`, historyItemIds: a.socialVersion > 1 ? [`social-${a.code.toLowerCase()}-v1`] : [], channel: "LinkedIn", kind: "LinkedIn + X", story: a.code,
@@ -81,8 +88,53 @@ const socialReviews = library ? library.articles.map((a: any) => ({
   assets: [{ label: "Read accompanying article", href: `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(a.linkedinUrl ? [{ label: "Read revised LinkedIn", href: a.linkedinUrl }, { label: "Read revised X", href: a.xUrl }] : a.socialDriveId ? [{ label: "Open LinkedIn + X document", href: `https://drive.google.com/file/d/${a.socialDriveId}/view` }] : [])],
 })) : [];
+const scheduledCarousels: Record<string, any> = {
+  "ig-carousel-01-v2": {
+    "at": "2026-12-01T10:00:00-05:00",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-2624982102294118277",
+    "verifiedAt": "2026-11-30",
+    "postId": 448169106
+  },
+  "ig-carousel-02-v2": {
+    "at": "2026-12-03T14:30:00-05:00",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-8542653901176813764",
+    "verifiedAt": "2026-11-30",
+    "postId": 448170206
+  },
+  "ig-carousel-03-v2": {
+    "at": "2026-12-08T14:30:00-05:00",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-8676050395457828326",
+    "verifiedAt": "2026-11-30",
+    "postId": 448170546
+  },
+  "ig-carousel-04-v2": {
+    "at": "2026-12-10T10:00:00-05:00",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=5089394705159900049",
+    "verifiedAt": "2026-11-30",
+    "postId": 448170687
+  },
+  "ig-carousel-05-v2": {
+    "at": "2026-12-15T10:00:00-05:00",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-3187516324382554729",
+    "verifiedAt": "2026-11-30",
+    "postId": 448170807
+  },
+  "ig-carousel-06-v2": {
+    "at": "2026-12-17T14:30:00-05:00",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=3225587492225764766",
+    "verifiedAt": "2026-11-30",
+    "postId": 448170940
+  },
+  "ig-carousel-07-v2": {
+    "at": "2026-12-22T14:30:00-05:00",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-7744920094768806375",
+    "verifiedAt": "2026-11-30",
+    "postId": 448171101
+  }
+};
 const carouselReviews = library ? library.carousels.map((a: any) => ({
   id: a.version > 1 ? `${a.id}-v${a.version}` : a.id, historyItemIds: a.version > 1 ? [a.id] : [], title: a.title, channel: "Instagram", kind: "Carousel", owner: "Ryan", status: "Needs approval", version: a.version || 1,
+  publicationSchedule: scheduledCarousels[a.version > 1 ? `${a.id}-v${a.version}` : a.id],
   caption: a.caption,
   reviewNote: a.reviewNote,
   reviewStage: a.reviewStage || "first",
@@ -102,13 +154,13 @@ export const m2d = {
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-11-23T19:00:00Z",
+  updatedAt: "2026-11-30T18:00:00Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",
   reviewHub: true,
   channels: {
-    Instagram: { blurb: "All fourteen carousels follow your brand guidelines. The first seven are revised after your feedback and need final approval. Carousels 8–14 await your first feedback round. Each has its own slides, caption and decision.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
+    Instagram: { blurb: "Carousels 1–7 were approved on November 28 and are scheduled, two per week from December 1. Carousels 8–14 await your first feedback round. All times below are Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
     LinkedIn: { label: "LinkedIn / X", blurb: "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Two per week after the article is live." },
     X: { label: "Earlier X posts", blurb: "Earlier X posts and feedback. New X versions are paired with their LinkedIn posts in LinkedIn / X." },
     "Hull Notes": { blurb: "Your newsletter, sent from Beehiiv to your list. The show issue goes out the Friday of show week." },

@@ -70,7 +70,7 @@
     return `<span class="tick none" aria-hidden="true"></span>`;
   }
   function stateText(it) {
-    if (it.publicationSchedule) return `Scheduled`;
+    if (it.publicationSchedule) return it.publicationSchedule.network === "LinkedIn" ? "LinkedIn scheduled · X pending" : "Scheduled";
     if (it.status === "Live") return `Live`;
     if (it.status === "On hold") return `On hold`;
     if (it.decided && it.decided.kind === "approve") return `Approved`;
@@ -90,7 +90,7 @@
 
   /* one row, used everywhere */
   function row(it, opt = {}) {
-    const meta = it.publication ? `Published · ${fmt(it.publication.at, {month:"short",day:"numeric",year:"numeric"})}` : it.publicationSchedule ? `Scheduled · ${etStamp(Date.parse(it.publicationSchedule.at))} · Fort Lauderdale` : opt.meta ?? [opt.channel ? chLabel(it.channel) : null, when(it) || null].filter(Boolean).join(" · ");
+    const meta = it.publication ? `Published · ${fmt(it.publication.at, {month:"short",day:"numeric",year:"numeric"})}` : it.publicationSchedule ? `${it.publicationSchedule.network === "LinkedIn" ? "LinkedIn scheduled · X not scheduled" : "Scheduled"} · ${etStamp(Date.parse(it.publicationSchedule.at))} · Fort Lauderdale` : opt.meta ?? [opt.channel ? chLabel(it.channel) : null, when(it) || null].filter(Boolean).join(" · ");
     const right = opt.state ? `<span class="r-s ${it.owner === viewer && !it.decided ? "you" : ""}">${esc(stateText(it))}</span>` : "";
     return `<div class="r ${it.decided ? "is-done" : ""}">
       ${tick(it)}
@@ -168,7 +168,7 @@
       return shell("overview", `<section class="hero"><p class="eyebrow">YOUR REVIEW DESK</p><h1>Ready when you are, Ryan.</h1><p class="lead">Choose a section. Read a piece, then approve it or tell us what to change.</p></section>
         <section class="approval-hub" aria-label="To approve">${cards}</section>
         <p class="review-note">Only approved versions are scheduled. LinkedIn and X follow the published article, two posts a week.</p>
-        ${scheduled.length ? `<section class="sec" aria-label="Scheduled publications"><h2>Scheduled · ${scheduled.length}</h2><p>Automatic Instagram publication. All times are Fort Lauderdale time. Contact Fran for changes to a scheduled post.</p>${scheduled.map(i=>row(i,{channel:true,state:true})).join("")}</section>` : ""}
+        ${scheduled.length ? `<section class="sec" aria-label="Scheduled publications"><h2>Scheduled · ${scheduled.length}</h2><p>Automatic Instagram and LinkedIn publication. X is not scheduled. All times are Fort Lauderdale time. Contact Fran for changes to a scheduled post.</p>${scheduled.map(i=>row(i,{channel:true,state:true})).join("")}</section>` : ""}
         ${done.length ? `<section class="sec"><details class="more"><summary><span>Your decisions · ${done.length}</span>${CHEV}</summary><div class="more-b">${done.map(i=>row(i,{channel:true,state:true})).join("")}</div></details></section>` : ""}
         ${inp.length ? `<section class="sec"><details class="more"><summary><span>Other things we need from you · ${inp.length}</span>${CHEV}</summary><div class="more-b">${inp.map(i=>row(i,{channel:true})).join("")}</div></details></section>` : ""}`);
     }

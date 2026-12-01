@@ -1,5 +1,6 @@
 /* eslint-disable */
 // @ts-nocheck
+import { m2dSales } from './m2d-sales';
 // M2Develop review library. Draft copy and Drive IDs stay in deployment configuration.
 const STRATEGY_PDF = "https://drive.google.com/file/d/1tJDbxw2zzMUZQbjRkDLvYfeQRzCQNG_V/view";
 const IG_FOLDER = "https://drive.google.com/drive/folders/1kBa9RjNErZB7mWZ-UmRA_fuR9HOWWXtJ";
@@ -352,12 +353,13 @@ export const m2d = {
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-12-01T12:35:00Z",
+  updatedAt: "2026-12-01T15:53:01Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",
   reviewHub: true,
   channels: {
+    Sales: { label: "SALES", blurb: "Account-based relationship development. Review each person’s commercial context, yacht evidence and connection status. All LinkedIn activity is from Ryan’s account, with no invitation notes. Messages are developed separately after review." },
     Instagram: { label: "IG Carousels", blurb: "Carousels 1–7 were approved on November 28 and are scheduled, starting November 30 and December 2. Carousels 8–14 await your first feedback round. All times below are Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
     "IG Reels": { blurb: "Six videos from The Sanctuary Series. Open each Google Drive link, read the matching caption, then approve that reel or leave your comments. First feedback round pending. One reel per week after approval." },
     LinkedIn: { label: "LinkedIn / X", blurb: "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },
@@ -382,6 +384,7 @@ export const m2d = {
     { value: "Hull Notes", label: "Subscribers and opens, read from the first issue onward." },
   ],
   items: [
+    ...m2dSales,
     ...socialReviews,
     ...carouselReviews,
     { id: "car-all", channel: "Instagram", kind: "Carousels", forWho: "For owners and brokers", title: "Earlier carousel folder and feedback", owner: "Fran", status: library ? "On hold" : "Needs approval", version: 1,

@@ -25,7 +25,8 @@ export const m2dSales = [
         "detail": "La Spezia, Italy; personally attributed portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "La Spezia, Italy."
       },
       {
         "title": "DANIMA · 2023 Ferretti 1000",
@@ -33,7 +34,8 @@ export const m2dSales = [
         "detail": "Naples, Italy; personally attributed portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Naples, Italy."
       },
       {
         "title": "2023 Ferretti 780",
@@ -41,7 +43,8 @@ export const m2dSales = [
         "detail": "Miami, Florida; personally attributed portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Miami, Florida."
       }
     ],
     "listingGap": "Verify available design scope with the broker; inventory is not evidence that an owner is seeking a new designer.",
@@ -83,7 +86,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Broker & New Build Specialist",
     "excerpt": "Allied documents his oversight of Ferretti Group builds from concept through delivery, including design and engineering coordination. His portfolio spans Miami and Italian locations; stronger fit than a US listing alone.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Oversees Ferretti Group builds from concept to delivery, including design coordination. His US–Italy work connects directly with your experience adapting European interiors for American owners.",
+    "clientRole": "Yacht Broker & New Build Specialist"
   },
   {
     "id": "sales-manuel-di-tillio",
@@ -136,7 +141,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Operational Technical & Sales Director",
     "excerpt": "Technical and sales leadership at Amico provides a route into the owner-team / yard scoping conversation.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Technical and sales leadership at Amico provides a route into the owner-team / yard scoping conversation.",
+    "clientRole": "Operational Technical & Sales Director"
   },
   {
     "id": "sales-michael-kelly",
@@ -189,7 +196,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "President and Chief Operating Officer",
     "excerpt": "President and COO: an institutional relationship and route to the managers who scope refits.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "President and COO: an institutional relationship and route to the managers who scope refits.",
+    "clientRole": "President and Chief Operating Officer"
   },
   {
     "id": "sales-ernesto-bustamante",
@@ -213,7 +222,8 @@ export const m2dSales = [
         "detail": "Directory reports one listing; yacht identity and current availability not independently resolved.",
         "status": "Portfolio count only",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Directory reports one listing; yacht identity and current availability not independently resolved."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -259,7 +269,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Superyacht Sales Broker",
     "excerpt": "Camper & Nicholsons broker focused on new-build opportunities, representing clients across the Americas. Previous Ferretti experience is relevant context, not proof he worked with Ryan.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Represents new-build clients across the Americas. His Ferretti background provides shared industry context for your work on American owner requirements.",
+    "clientRole": "Superyacht Sales Broker"
   },
   {
     "id": "sales-br-019",
@@ -286,7 +298,8 @@ export const m2dSales = [
         "detail": "Fairhaven, Massachusetts; $4,900,000 on broker portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fairhaven, Massachusetts; $4,900,000 on broker portfolio."
       },
       {
         "title": "AMORE · 2022 Numarine 121",
@@ -294,7 +307,8 @@ export const m2dSales = [
         "detail": "Fort Lauderdale; $15,200,000 on broker portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fort Lauderdale; $15,200,000 on broker portfolio."
       },
       {
         "title": "Numarine 40MXP · 2027",
@@ -302,7 +316,8 @@ export const m2dSales = [
         "detail": "Istanbul; €20,900,000. Advertised new-build project, not an unassigned interior commission.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Istanbul; €20,900,000 · advertised new build."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -337,7 +352,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Broker",
     "excerpt": "Denison’s superyacht and new-construction practice gives Alex access to buyers and multiple shipyards. His broker page includes both US brokerage inventory and European/Turkish new-build projects.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Advises superyacht buyers and new-build clients across US, European and Turkish yards. Your owner-use and interior experience is relevant before specifications are settled.",
+    "clientRole": "Yacht Broker"
   },
   {
     "id": "sales-dean-stuhlmann",
@@ -361,7 +378,8 @@ export const m2dSales = [
         "detail": "Fort Lauderdale; central listing with Dean and Skip Denison. Horizon interior; Cor D. Rover exterior. Broker portfolio asks $7,795,000.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fort Lauderdale; central listing with Dean and Skip Denison. Horizon interior; Cor D. Rover exterior. Broker portfolio asks $7,795,000."
       },
       {
         "title": "GRIFFIN · 2013 Hatteras 80",
@@ -369,7 +387,8 @@ export const m2dSales = [
         "detail": "Fort Lauderdale; $3,500,000.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fort Lauderdale; $3,500,000."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -407,7 +426,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Broker",
     "excerpt": "Represents buyers and sellers; Denison explicitly documents European new-build buyer representation. WATER LILLY provides a concrete owner-use layout to discuss.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Represents buyers and sellers; Denison explicitly documents European new-build buyer representation.",
+    "clientRole": "Yacht Broker"
   },
   {
     "id": "sales-joel-shine",
@@ -460,7 +481,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Chief Commercial Officer",
     "excerpt": "Commercial leadership at a US refit and service yard. His public profile describes building relationships to support US owners of Italian yachts.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Builds commercial relationships at Derecktor, including support for US owners of Italian yachts. Relevant to defining interior work alongside a US refit.",
+    "clientRole": "Chief Commercial Officer"
   },
   {
     "id": "sales-yd-003",
@@ -520,7 +543,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Sales Director Serial Business",
     "excerpt": "Serial-business remit across Riva, Pershing, Itama and Ferretti Yachts, plus pre-owned business. This is closer to Ryan’s documented production-interior experience than an assumed full-custom commission.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Serial-business remit across Riva, Pershing, Itama and Ferretti Yachts, plus pre-owned business.",
+    "clientRole": "Sales Director Serial Business"
   },
   {
     "id": "sales-yd-004",
@@ -580,7 +605,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Sales Director Custom Business",
     "excerpt": "Leads the custom commercial business. Ryan’s former Ferretti Group America relationship is relevant company history, not evidence of a current personal relationship.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Leads Ferretti’s custom commercial business. Your past Ferretti Group America work provides relevant experience for discussing American owner requirements.",
+    "clientRole": "Sales Director Custom Business"
   },
   {
     "id": "sales-folkert-schoots",
@@ -641,7 +668,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Commercial Director",
     "excerpt": "Heesen’s commercial team links client and broker discussions to its Dutch shipyard. Folkert leads from Oss with experience across new build, refit, service and resale.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Leads Heesen’s commercial team in Oss, with new-build and refit experience. A route into client and broker discussions before the interior brief is settled.",
+    "clientRole": "Commercial Director"
   },
   {
     "id": "sales-sipke-halbertsma",
@@ -702,7 +731,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Commercial Director - America",
     "excerpt": "Heesen’s commercial team links client and broker discussions to its Dutch shipyard. Sipke explicitly covers the United States and South America from Florida.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Covers the United States and South America for Heesen from Florida. A direct bridge between American owner requirements and a Dutch new build.",
+    "clientRole": "Commercial Director - America"
   },
   {
     "id": "sales-mathieu-mehl",
@@ -755,7 +786,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Commercial & Business Development Manager",
     "excerpt": "MB92 publicly explains the quotation and commercial phase, where owner expectations, technical work and budgets need to align.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Works on MB92’s commercial and quotation phase in La Ciotat, where owner expectations, technical scope and budgets are agreed. Your refit experience is relevant at that stage.",
+    "clientRole": "Commercial & Business Development Manager"
   },
   {
     "id": "sales-richard-higgins",
@@ -779,7 +812,8 @@ export const m2dSales = [
         "detail": "Broker’s public post: €21m; extensive rebuild with interior by Design Unlimited.",
         "status": "Broker-published listing; availability to reconfirm",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Broker’s public post: €21m; extensive rebuild with interior by Design Unlimited."
       },
       {
         "title": "AMICA MEA · Royal Hakvoort 46.33m",
@@ -787,7 +821,8 @@ export const m2dSales = [
         "detail": "Broker’s public post: $19.5m; long-range cruiser.",
         "status": "Broker-published listing; availability to reconfirm",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Broker’s public post: $19.5m; long-range cruiser."
       },
       {
         "title": "Project MG 129",
@@ -795,7 +830,8 @@ export const m2dSales = [
         "detail": "Pre-contract advisory evidence. Preserve Paszkowski and Hydro Tec design credits.",
         "status": "Historical project; not inventory",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Pre-contract advisory evidence. Design: Paszkowski and Hydro Tec."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -833,7 +869,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Senior Yacht Broker",
     "excerpt": "Senior N&J broker advising sale, purchase and new construction. CdM documents his advice to the owner before the MG 129 contract. That historical case does not establish a US owner.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Advises yacht purchases and new construction. CdM documents his advice to the MG 129 owner before contract signing—the stage when your interior input can be most useful.",
+    "clientRole": "Senior Yacht Broker"
   },
   {
     "id": "sales-wes-sanford",
@@ -857,7 +895,8 @@ export const m2dSales = [
         "detail": "2025 delivery; FLIBS 2026 lineup names Wes and Kevin Merrigan. $14,500,000 in that publication.",
         "status": "2026 show listing; reconfirm availability",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "2025 delivery; FLIBS 2026 lineup names Wes and Kevin Merrigan. $14,500,000 in that publication."
       },
       {
         "title": "PURA VIDA · 2024 Sunseeker 100",
@@ -865,7 +904,8 @@ export const m2dSales = [
         "detail": "Names Sean Doyle and Wes; $13,395,000 in the show publication.",
         "status": "2026 show listing; reconfirm availability",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Names Sean Doyle and Wes; $13,395,000 in the show publication."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -903,7 +943,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Broker",
     "excerpt": "N&J broker with an operating/captain background and new-build experience; his current public sales context includes Horizon and Sunseeker.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "N&J broker with an operating/captain background and new-build experience; his current public sales context includes Horizon and Sunseeker.",
+    "clientRole": "Yacht Broker"
   },
   {
     "id": "sales-luis-perez",
@@ -927,7 +969,8 @@ export const m2dSales = [
         "detail": "Fort Lauderdale; advertised at $4,495,000.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fort Lauderdale; advertised at $4,495,000."
       },
       {
         "title": "2017 Riva 88 Florida",
@@ -935,7 +978,8 @@ export const m2dSales = [
         "detail": "Advertised at $2,799,000. Listings page says Miami; home page says Fort Lauderdale. Location needs confirmation.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Advertised at $2,799,000."
       },
       {
         "title": "2004 Lazzara 80 Flybridge",
@@ -943,7 +987,8 @@ export const m2dSales = [
         "detail": "Miami; advertised at $1,165,000.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Miami; advertised at $1,165,000."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -989,7 +1034,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Senior Yacht Broker",
     "excerpt": "Senior broker spanning new construction and resale, with a Sunseeker focus and US/Bahamas/Caribbean owner relationships. His own website and live LinkedIn both show OneWater; an older search result showed Denison and is superseded by the live check.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "New construction and resale with a Sunseeker focus and owners cruising the US, Bahamas and Caribbean. A useful relationship for bringing your interior expertise into the purchase and build conversation.",
+    "clientRole": "Senior Yacht Broker"
   },
   {
     "id": "sales-br-002",
@@ -1016,7 +1063,8 @@ export const m2dSales = [
         "detail": "Miami; $11,250,000 in Boomer’s portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Miami; $11,250,000 in Boomer’s portfolio."
       },
       {
         "title": "PERCAL · 2014 Sanlorenzo SL104",
@@ -1024,7 +1072,8 @@ export const m2dSales = [
         "detail": "Fort Lauderdale; $4,800,000.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fort Lauderdale; $4,800,000."
       },
       {
         "title": "BERSERK · 2027 Rossinavi 47",
@@ -1032,7 +1081,8 @@ export const m2dSales = [
         "detail": "Viareggio; €39,500,000 advertised project.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Viareggio; €39,500,000 advertised project."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -1075,7 +1125,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "President",
     "excerpt": "President of IYG, with owner/buyer representation and documented Italian new-build activity. Live LinkedIn resolves the previously ambiguous profile.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Represents owners buying and building Italian yachts. His firm already published your Ferretti interview, giving this relationship a concrete starting point.",
+    "clientRole": "President"
   },
   {
     "id": "sales-br-025",
@@ -1123,7 +1175,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Sales Professional",
     "excerpt": "26 North’s current roster lists Ryan as a sales professional. Yacht selection and acquisition is an account-level route; his current portfolio and new-build influence require more research.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Sales professional at 26 North. Potential access to owners during yacht selection; his individual portfolio and build involvement still need confirmation.",
+    "clientRole": "Sales Professional"
   },
   {
     "id": "sales-br-012",
@@ -1171,7 +1225,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Broker",
     "excerpt": "Allied Marine’s new/pre-owned and new-build project management account intersects with Ryan’s past Ferretti work. Verify the individual’s buyer role and assigned inventory before choosing a first discussion.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Allied Marine broker in a firm active in Ferretti sales and new-build management. His individual buyer portfolio still needs confirmation.",
+    "clientRole": "Yacht Broker"
   },
   {
     "id": "sales-br-013",
@@ -1198,7 +1254,8 @@ export const m2dSales = [
         "detail": "Fort Lauderdale; listed in Peter’s own portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fort Lauderdale; listed in Peter’s own portfolio."
       },
       {
         "title": "Our Trade · 2022 Riva 110 Dolcevita",
@@ -1206,7 +1263,8 @@ export const m2dSales = [
         "detail": "Fort Lauderdale; listed in Peter’s own portfolio.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Fort Lauderdale; listed in Peter’s own portfolio."
       }
     ],
     "listingGap": "Current availability to confirm; no live owner design mandate established.",
@@ -1236,7 +1294,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Superyacht Broker",
     "excerpt": "Allied biography documents new-build oversight as a captain, US and Italian yacht deliveries, and specialization in Italian yachts. Strong owner-side process relevance despite unresolved LinkedIn identity.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Former captain with new-build oversight and US and Italian yacht deliveries. His Italian-yacht specialization makes owner layouts and interior choices a useful shared subject.",
+    "clientRole": "Superyacht Broker"
   },
   {
     "id": "sales-yd-002",
@@ -1296,7 +1356,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Chief Commercial Officer",
     "excerpt": "Ferretti’s appointment release identifies the CCO role above serial/custom sales leadership. LinkedIn profile retains the earlier Riva role. Relevant company history, but exact past collaboration with Ryan needs confirmation.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Ferretti Group commercial leadership, with a prior Riva role. A potential introduction to the teams handling owner briefs and customization.",
+    "clientRole": "Chief Commercial Officer"
   },
   {
     "id": "sales-yd-008",
@@ -1344,7 +1406,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "CEO, Sanlorenzo of the Americas",
     "excerpt": "Sanlorenzo’s official Americas commercial structure names this role. Explicit regional remit is evidence of access to the Americas market, not proof of an open interior commission.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Leads Sanlorenzo of the Americas. A potential introduction to the commercial teams translating American client requirements into Italian builds.",
+    "clientRole": "CEO, Sanlorenzo of the Americas"
   },
   {
     "id": "sales-br-007",
@@ -1392,7 +1456,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Director of Client Relations",
     "excerpt": "Part of IYG’s Italian-yacht advisory account. IYG has already published Ryan; coordinate the relationship with Boomer and avoid treating each colleague as an unrelated cold lead.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Part of The Italian Yacht Group’s Italian-yacht advisory team. The firm already published your work; this relationship can build on that existing company connection.",
+    "clientRole": "Director of Client Relations"
   },
   {
     "id": "sales-br-001",
@@ -1440,7 +1506,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Founder",
     "excerpt": "Part of IYG’s Italian-yacht advisory account. IYG has already published Ryan; coordinate the relationship with Boomer and avoid treating each colleague as an unrelated cold lead.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Part of The Italian Yacht Group’s Italian-yacht advisory team. The firm already published your work; this relationship can build on that existing company connection.",
+    "clientRole": "Founder"
   },
   {
     "id": "sales-br-006",
@@ -1488,7 +1556,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Sales Executive",
     "excerpt": "Part of IYG’s Italian-yacht advisory account. IYG has already published Ryan; coordinate the relationship with Boomer and avoid treating each colleague as an unrelated cold lead.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Part of The Italian Yacht Group’s Italian-yacht advisory team. The firm already published your work; this relationship can build on that existing company connection.",
+    "clientRole": "Sales Executive"
   },
   {
     "id": "sales-br-015",
@@ -1526,7 +1596,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Broker",
     "excerpt": "Allied Marine was selected in the September prospect list as a route to buyer representation. Establish who controls the owner conversation before purchase, during specification and after delivery.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Allied Marine contact from the original list. Current role and buyer portfolio still need confirmation.",
+    "clientRole": "Yacht Broker"
   },
   {
     "id": "sales-br-014",
@@ -1553,7 +1625,8 @@ export const m2dSales = [
         "detail": "Allied campaign names Bob Martin and asks $1,395,000; page describes upgraded interior. Confirm present availability.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Allied campaign names Bob Martin and asks $1,395,000; page describes upgraded interior."
       }
     ],
     "listingGap": "Portfolio context only; no owner interior brief or prospective buyer identified.",
@@ -1595,7 +1668,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Superyacht Broker",
     "excerpt": "Allied superyacht broker with a personally attributed Ferretti 500 advertisement. Relevant production-brand context, but advertised interior upgrades do not establish demand for new design work.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Allied superyacht broker with a personally attributed Ferretti 500 advertisement.",
+    "clientRole": "Superyacht Broker"
   },
   {
     "id": "sales-br-011",
@@ -1655,7 +1730,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Sales Executive",
     "excerpt": "Naples-based Allied/Ferretti broker whose own website describes buyer and seller representation and specialization in Ferretti Group yachts. Appropriate route to production-yacht owner decisions across Florida.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Naples-based Allied/Ferretti broker whose own website describes buyer and seller representation and specialization in Ferretti Group yachts.",
+    "clientRole": "Yacht Sales Executive"
   },
   {
     "id": "sales-br-008",
@@ -1715,7 +1792,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "President (official biography); LinkedIn retains earlier VP title",
     "excerpt": "Allied Marine leadership: possible institutional introduction to the broker or project manager handling an owner brief. Not a substitute for mapping the actual working contact.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Allied Marine leadership: possible institutional introduction to the broker or project manager handling an owner brief.",
+    "clientRole": "President"
   },
   {
     "id": "sales-br-023",
@@ -1767,7 +1846,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Senior Broker; Partner in Apex Marine",
     "excerpt": "Live LinkedIn confirms Allied Marine, superseding the legacy HMY label. Senior broker and Apex Marine partner: potential connection between purchase advice and subsequent service scope.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Allied Marine senior broker and Apex Marine partner. His purchase and service relationships could connect an owner’s acquisition with subsequent interior work.",
+    "clientRole": "Senior Broker; Partner in Apex Marine"
   },
   {
     "id": "sales-br-045",
@@ -1794,7 +1875,8 @@ export const m2dSales = [
         "detail": "Thomas represented the seller. Published account describes American-owner color preferences; Francesco Paszkowski and Custom Line Atelier retain design credits.",
         "status": "Historical sale, not current inventory",
         "attribution": "Seller representative",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Thomas represented the seller. Published account describes American-owner color preferences; Francesco Paszkowski and Custom Line Atelier retain design credits."
       }
     ],
     "listingGap": "No current personally attributed listing independently verified in this pass.",
@@ -1836,7 +1918,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Sales Executive",
     "excerpt": "Allied broker with documented buyer and seller roles in Ferretti Group transactions. ISLA’s American-owner interior context is historical evidence of market relevance; it is not a new listing or an open design brief.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Represents buyers and sellers of Ferretti Group yachts. The completed ISLA transaction provides a concrete example involving an American owner and a Custom Line interior.",
+    "clientRole": "Yacht Sales Executive"
   },
   {
     "id": "sales-yd-011",
@@ -1884,7 +1968,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Chair, Azimut|Benetti",
     "excerpt": "Group leadership account, not the assumed day-to-day interior specification contact. The more concrete current working route is Daniele’s service division, subject to validating the relevant team.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Azimut|Benetti group leadership. A potential senior introduction to the commercial and service teams working with owners.",
+    "clientRole": "Chair, Azimut|Benetti"
   },
   {
     "id": "sales-daniele-di-giampaolo",
@@ -1944,7 +2030,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Chief Operating Officer, Service Division",
     "excerpt": "Live LinkedIn confirms Azimut|Benetti service leadership. The earlier Amico article is historical context, not his current employer. Potential route into service/refit scope and the owner’s team; an active interior mandate is not established.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Now leads service operations at Azimut|Benetti. A potential relationship for introducing your refit experience when owners and yard teams define the scope.",
+    "clientRole": "Chief Operating Officer, Service Division"
   },
   {
     "id": "sales-yd-028",
@@ -1996,7 +2084,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Board Member",
     "excerpt": "Live LinkedIn identifies Dearsan board membership, superseding the legacy CEO label. Yacht/new-build commercial remit and US buyer access remain unproven; this is a secondary account pending qualification.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Dearsan board member. His involvement in yacht clients and interior decisions is still to be confirmed.",
+    "clientRole": "Board Member"
   },
   {
     "id": "sales-br-018",
@@ -2056,7 +2146,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Chief Operating Officer",
     "excerpt": "Denison leadership supports the firm’s US–Europe new-build network. Their documented Italian yard tours are account history; Alex and Dean are the working broker routes already mapped.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Denison leadership, with a US–Europe new-build network. A potential introduction to brokers managing owner specifications and construction.",
+    "clientRole": "Chief Operating Officer"
   },
   {
     "id": "sales-br-017",
@@ -2116,7 +2208,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "President",
     "excerpt": "Denison leadership supports the firm’s US–Europe new-build network. Their documented Italian yard tours are account history; Alex and Dean are the working broker routes already mapped.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Denison leadership, with a US–Europe new-build network. A potential introduction to brokers managing owner specifications and construction.",
+    "clientRole": "President"
   },
   {
     "id": "sales-br-020",
@@ -2176,7 +2270,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "President",
     "excerpt": "FGI identifies Frank as President, dividing time between Miami and Monaco. Client representation and complex yacht transactions create a durable US–Europe relationship fit. Legacy IYC affiliation is superseded.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "FGI President working between Miami and Monaco. His owner representation connects American buyers with European yacht transactions.",
+    "clientRole": "President"
   },
   {
     "id": "sales-yd-001",
@@ -2228,7 +2324,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Chief Executive Officer",
     "excerpt": "Current Ferretti Group CEO and an existing LinkedIn connection. Institutional sponsor rather than the assumed day-to-day owner brief contact; coordinate the account with Massimo and Vittorio.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Current Ferretti Group CEO and an existing LinkedIn connection.",
+    "clientRole": "Chief Executive Officer"
   },
   {
     "id": "sales-br-010",
@@ -2288,7 +2386,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Ferretti Yachts & Wally Sales Manager — Americas",
     "excerpt": "Already in Ryan’s LinkedIn network within his former Ferretti Group America account. Americas brand sales role puts European production models and US client requirements in the same conversation.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "An existing connection in your former Ferretti Group America network. Her Americas sales remit connects European production yachts with US client requirements.",
+    "clientRole": "Ferretti Yachts & Wally Sales Manager — Americas"
   },
   {
     "id": "sales-br-009",
@@ -2340,7 +2440,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "CFO and Managing Director",
     "excerpt": "Already in Ryan’s LinkedIn network within his former Ferretti Group America account. Managing-director relationship can identify the appropriate brand or owner-service team.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "An existing connection in your former Ferretti Group America network. Can help identify the brand or owner-service team relevant to an interior brief.",
+    "clientRole": "CFO and Managing Director"
   },
   {
     "id": "sales-br-021",
@@ -2378,7 +2480,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Leadership / broker bench",
     "excerpt": "IYC was selected in the September prospect list as a route to buyer representation. Establish who controls the owner conversation before purchase, during specification and after delivery.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "IYC contact from the original list. Current role and buyer portfolio still need confirmation.",
+    "clientRole": "Leadership / broker bench"
   },
   {
     "id": "sales-br-022",
@@ -2416,7 +2520,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Founder",
     "excerpt": "Merle Wood & Associates was selected in the September prospect list as a route to buyer representation. Establish who controls the owner conversation before purchase, during specification and after delivery.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Founder of Merle Wood & Associates, a superyacht brokerage relationship. Current client projects and a suitable introduction remain to be confirmed.",
+    "clientRole": "Founder"
   },
   {
     "id": "sales-br-034",
@@ -2476,7 +2582,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "President / CEO",
     "excerpt": "Miami brokerage founder and current President/CEO. A geographically relevant owner-advisory route, but his exact current new-build and interior-referral activity is still unverified.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Miami brokerage founder and owner adviser. Potential purchase-stage introductions; current new-build and interior referral activity still needs confirmation.",
+    "clientRole": "President / CEO"
   },
   {
     "id": "sales-yd-012",
@@ -2524,7 +2632,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Head of Global Operations",
     "excerpt": "Ocean Alexander global operations leadership connects product and owner experience. Relevant to owner-use decisions, but establish whether an independent studio has a defined role in the production process.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Ocean Alexander global operations leadership connects product and owner experience.",
+    "clientRole": "Head of Global Operations"
   },
   {
     "id": "sales-br-046",
@@ -2576,7 +2686,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Partner",
     "excerpt": "Live LinkedIn verifies partnership at Offshore Marine Group. Caribbean brokerage/referral coverage is complementary; current inventory and involvement in new-build interior decisions still need verification.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Offshore Marine Group partner serving the Caribbean market. Potential owner and brokerage referrals; individual build and refit involvement still needs confirmation.",
+    "clientRole": "Partner"
   },
   {
     "id": "sales-ow-006",
@@ -2614,7 +2726,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Owner reference from the legacy list — not independently revalidated",
     "excerpt": "Retained as an owner-reference entry from the prior list. No current project, confirmed ownership, contact profile or introduction path has been verified. Broker and yard relationships remain the immediate priority.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Owner reference from the original list. No current project or introduction has been confirmed.",
+    "clientRole": "Owner reference"
   },
   {
     "id": "sales-ow-004",
@@ -2652,7 +2766,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Owner reference from the legacy list — not independently revalidated",
     "excerpt": "Retained as an owner-reference entry from the prior list. No current project, confirmed ownership, contact profile or introduction path has been verified. Broker and yard relationships remain the immediate priority.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Owner reference from the original list. No current project or introduction has been confirmed.",
+    "clientRole": "Owner reference"
   },
   {
     "id": "sales-ow-005",
@@ -2690,7 +2806,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Owner reference from the legacy list — not independently revalidated",
     "excerpt": "Retained as an owner-reference entry from the prior list. No current project, confirmed ownership, contact profile or introduction path has been verified. Broker and yard relationships remain the immediate priority.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Owner reference from the original list. No current project or introduction has been confirmed.",
+    "clientRole": "Owner reference"
   },
   {
     "id": "sales-kurt-bosshardt",
@@ -2714,7 +2832,8 @@ export const m2dSales = [
         "detail": "Earlier Denison listing names Kurt. No current Resolute mandate or availability inferred.",
         "status": "Historical listing",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Earlier Denison listing names Kurt. No current Resolute mandate or availability inferred."
       }
     ],
     "listingGap": "Public portfolio context only. Confirm availability, mandate and owner-side role before using a named yacht in outreach.",
@@ -2767,7 +2886,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Superyacht Broker — affiliation to reconcile",
     "excerpt": "Resolute’s current roster lists Kurt; his live LinkedIn still says Denison Super Yacht Division. EMINA is historical brokerage context. Do not frame him as a current Denison colleague until affiliation is clarified.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Superyacht brokerage background, including EMINA. Current affiliation needs confirmation: Resolute lists him, while his LinkedIn still names Denison.",
+    "clientRole": "Superyacht Broker · affiliation to confirm"
   },
   {
     "id": "sales-br-042",
@@ -2805,7 +2926,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Founder",
     "excerpt": "Rick Obey Yacht Sales was selected in the September prospect list as a route to buyer representation. Establish who controls the owner conversation before purchase, during specification and after delivery.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Brokerage founder with owner purchase relationships. Current listings and involvement in new-build or refit decisions remain to be confirmed.",
+    "clientRole": "Founder"
   },
   {
     "id": "sales-yd-009",
@@ -2843,7 +2966,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Executive Chairman",
     "excerpt": "Sanlorenzo was selected as a possible route to new-build or refit decisions. Establish who owns the client brief, what outside design scope is possible, and how the yard works with an owner-appointed studio.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Sanlorenzo leadership contact from the original list. Potential access to the teams shaping new-build owner briefs; current role and introduction to confirm.",
+    "clientRole": "Executive Chairman"
   },
   {
     "id": "sales-ow-012",
@@ -2903,7 +3028,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "CEO, Sanlorenzo Mexico (LinkedIn); Mexico brand representative (release)",
     "excerpt": "Mexico brand representative in the official Americas release; live LinkedIn identifies Sanlorenzo Mexico leadership and a Miami base. Mexico client access is established at role level; American owner representation still needs evidence.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Mexico brand representative in the official Americas release; live LinkedIn identifies Sanlorenzo Mexico leadership and a Miami base.",
+    "clientRole": "CEO, Sanlorenzo Mexico"
   },
   {
     "id": "sales-br-036",
@@ -2963,7 +3090,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "CCO / Executive Director (LinkedIn); brand Sales Director (company release)",
     "excerpt": "Sanlorenzo’s Americas commercial leader in Fort Lauderdale. Company release describes brand sales responsibility; live LinkedIn uses CCO / Executive Director. Treat the remit as Americas commercial leadership until the exact title is reconciled.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Leads Sanlorenzo’s Americas commercial activity from Fort Lauderdale. Relevant to bringing American owner requirements into Italian yacht specification.",
+    "clientRole": "Americas commercial leadership"
   },
   {
     "id": "sales-ow-013",
@@ -3023,7 +3152,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "CEO, YI Yachts International; Sanlorenzo Brazil brand representative",
     "excerpt": "Lisbon-based YI Yachts leader with Portugal/Brazil activity; Sanlorenzo’s Americas release names him as Brazil representative. This is a transatlantic account, but no US buyer case has been established.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Lisbon-based YI Yachts leader with Portugal/Brazil activity; Sanlorenzo’s Americas release names him as Brazil representative.",
+    "clientRole": "CEO, YI Yachts International; Sanlorenzo Brazil brand representative"
   },
   {
     "id": "sales-br-035",
@@ -3061,7 +3192,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Historical Sanlorenzo contact — current remit unverified",
     "excerpt": "Sanlorenzo Americas (hist.) was selected in the September prospect list as a route to buyer representation. Establish who controls the owner conversation before purchase, during specification and after delivery.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Historical Sanlorenzo Americas contact. Current role and relationship need confirmation before assessing a specific opportunity.",
+    "clientRole": "Historical Sanlorenzo contact — current remit unverified"
   },
   {
     "id": "sales-br-037",
@@ -3121,7 +3254,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "CCO Bluegame & Nautor Swan (LinkedIn); Americas Sales Director (release)",
     "excerpt": "Americas commercial remit for Bluegame and Nautor Swan is documented in the company release. Live LinkedIn uses CCO. Qualify the specific model and whether an owner’s interior choices are still open; do not assume motor-yacht work transfers to every sailing program.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Americas commercial remit for Bluegame and Nautor Swan is documented in the company release.",
+    "clientRole": "Americas commercial leadership · Bluegame & Nautor Swan"
   },
   {
     "id": "sales-br-004",
@@ -3181,7 +3316,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Yacht Sales Executive",
     "excerpt": "Part of IYG’s Italian-yacht advisory account. IYG has already published Ryan; coordinate the relationship with Boomer and avoid treating each colleague as an unrelated cold lead.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Part of The Italian Yacht Group’s Italian-yacht advisory team. The firm already published your work; this relationship can build on that existing company connection.",
+    "clientRole": "Yacht Sales Executive"
   },
   {
     "id": "sales-br-003",
@@ -3208,7 +3345,8 @@ export const m2dSales = [
         "detail": "Broker-posted show context. Yacht name, current mandate and availability need confirmation.",
         "status": "Historical show context",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Broker-posted show context. Yacht name, current mandate and availability need confirmation."
       }
     ],
     "listingGap": "No personally attributed current yacht verified in this pass; review this person’s portfolio before referring to a boat.",
@@ -3250,7 +3388,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Sales Executive",
     "excerpt": "IYG sales executive with global buyer representation. His public posts discuss owner-use conversations and a Custom Line Navetta 42 at Palm Beach.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Represents IYG buyers internationally and discusses how owners use their yachts. His Custom Line experience provides a relevant interior-planning conversation.",
+    "clientRole": "Sales Executive"
   },
   {
     "id": "sales-br-005",
@@ -3277,7 +3417,8 @@ export const m2dSales = [
         "detail": "Cozumel, Mexico; $250,000. This inventory alone is a weaker design fit than her new-build experience.",
         "status": "Public listing observed",
         "attribution": "Named broker / broker portfolio",
-        "checked": "2026-12-01"
+        "checked": "2026-12-01",
+        "clientDetail": "Cozumel, Mexico; $250,000."
       }
     ],
     "listingGap": "No personally attributed current yacht verified in this pass; review this person’s portfolio before referring to a boat.",
@@ -3319,7 +3460,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Sales Executive",
     "excerpt": "IYG biography documents ten years in Sanlorenzo sales/projects and transfer to the US in 2014. IYG also documents owner-representation training: a particularly direct fit for translating Italian builds into American owner use.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Ten years in Sanlorenzo sales and projects, followed by US experience and owner-representation training. A direct fit for your work adapting Italian yachts to American owners.",
+    "clientRole": "Sales Executive"
   },
   {
     "id": "sales-br-044",
@@ -3357,7 +3500,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Broker (IYBA MLS)",
     "excerpt": "Yacht Access / IYBA network was selected in the September prospect list as a route to buyer representation. Establish who controls the owner conversation before purchase, during specification and after delivery.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Yacht Access contact from the original list. Current role and buyer portfolio still need confirmation.",
+    "clientRole": "Broker (IYBA MLS)"
   },
   {
     "id": "sales-br-024",
@@ -3409,7 +3554,9 @@ export const m2dSales = [
     "why": "Review the commercial fit and add relationship context. Reviewing this record does not send a message.",
     "forWho": "Owner / Employing Yacht Broker",
     "excerpt": "Tampa-area yacht and aircraft brokerage owner. Broader brokerage/referral prospect; no current new-build mandate or European-to-American interior need has been established.",
-    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+    "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant.",
+    "clientSummary": "Tampa-area yacht and aircraft brokerage owner.",
+    "clientRole": "Owner / Employing Yacht Broker"
   },
   {
     "id": "sales-yd-024",

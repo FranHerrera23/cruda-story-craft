@@ -3,10 +3,13 @@
   const P = window.PORTAL; // { viewer, team, account, key, api }
   const ACC = window.PORTAL_ACCOUNTS;
   let events = [];
-  let salesQuery = "", salesFilter = "people";
+  let salesQuery = "";
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const viewer = P.viewer;
   let acct = P.team ? Object.keys(ACC)[0] : P.account, route = P.team ? "studio" : (location.hash === "#sales" && ACC[P.account]?.items.some(i=>i.sales) ? "ch:Sales" : "overview"), queue = [], toastTimer = null, skipAnim = false;
+  if (!P.team && location.hash !== "#sales") {
+    try { const initial = decodeURIComponent(location.hash.slice(1)); if (["overview","ch:Social","ch:Website","ch:Sales"].includes(initial)) route = initial; } catch {}
+  }
   const api = (method, body) => fetch(P.api + "?k=" + encodeURIComponent(P.key), { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
   const root = document.getElementById("root");
 
@@ -23,6 +26,7 @@
   const team = () => !!P.team;
   const isClient = (o) => A().clients.includes(o);
   const ORDER = () => Object.keys(A().channels);
+  const navChannel = c => A().reviewHub ? (["Instagram","IG Reels","LinkedIn","X"].includes(c) ? "Social" : ["Newsletter","Hull Notes"].includes(c) ? "Website" : c) : c;
   const chLabel = (c) => (A().channels[c] && A().channels[c].label) || c;
   const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   const w = (n) => words[n] || String(n);
@@ -103,7 +107,9 @@
   const demobar = () => (team() && route !== "studio" ? `<div class="demobar" role="region" aria-label="Team view"><span>CRUDA team · viewing ${esc(A().name)} as the client sees it</span><span class="sw"><button type="button" data-go="studio">Back to Studio</button></span></div>` : "");
   function tabs(active) {
     const its = items();
-    const t = [["overview", A().reviewHub ? "To approve" : "Overview", false]].concat(ORDER().filter((c) => its.some((i) => i.channel === c)).map((c) => [`ch:${c}`, chLabel(c), its.some((i) => i.channel === c && canAct(i) && (i.status === "Needs approval" || i.status === "Needs input"))]));
+    const channels = [...new Set(ORDER().filter(c => its.some(i=>i.channel===c)).map(navChannel))];
+    active = active.startsWith("ch:") ? "ch:" + navChannel(active.slice(3)) : active;
+    const t = [["overview", A().reviewHub ? "Review" : "Overview", false]].concat(channels.map(c => [`ch:${c}`, c === "Sales" ? "Sales" : chLabel(c), c !== "Sales" && its.some(i=>navChannel(i.channel)===c && canAct(i) && i.status==="Needs approval")]));
     return t.map(([r, l, dot]) => `<a href="#" data-go="${r}" ${active === r ? 'aria-current="page"' : ""}>${esc(l)}${dot ? `<i class="dot" aria-label="needs you"></i>` : ""}</a>`).join("");
   }
   /* last update: the most recent touch, ours or theirs, always in Fort Lauderdale time */
@@ -148,28 +154,26 @@
   /* ── overview */
   function overview() {
     const its = items();
-    const ap = toApprove(its), inp = toInput(its);
-    const done = decidedHere(its).filter((i) => i.decided.who === viewer || team());
+    const ap = toApprove(its.filter(i=>!i.sales)), inp = toInput(its.filter(i=>!i.sales));
+    const done = decidedHere(its.filter(i=>!i.sales)).filter((i) => i.decided.who === viewer || team());
     if (A().reviewHub) {
       const scheduled = its.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
       const sections = [
-        ["Website", "Articles", "Read each revised manuscript.", "article-"],
-        ["LinkedIn", "LinkedIn / X", "One document. Both versions.", "social-"],
-        ["Instagram", "IG Carousels", "Fourteen carousels, reviewed individually.", "ig-carousel-"],
-        ["IG Reels", "IG Reels", "Six videos. Individual approval.", "ig-reel-"],
-        ...(its.some(i=>i.sales) ? [["Sales", "SALES", "People, accounts, commercial context and connection status.", "sales-"]] : []),
+        ["Sales", "Sales", "The people we’re connecting with, their yachts and their relevance to your work.", "sales-"],
+        ["Website", "Articles", "Articles and Hull Notes, together.", "article-"],
+        ["Social", "Social", "Instagram, LinkedIn and X.", ""],
       ];
       const cards = sections.map(([ch, label, description, prefix]) => {
-        const all = its.filter(i => i.id.startsWith(prefix));
+        const all = its.filter(i => navChannel(i.channel) === ch && (!i.sales || i.recordType === "Person"));
         const pending = toApprove(all).length;
         const finalCount = toApprove(all).filter(i => i.reviewStage === "final").length;
         const firstCount = toApprove(all).filter(i => i.reviewStage === "first").length;
         const rounds = finalCount || firstCount ? `${finalCount} revised by Fran · Final approval<br>${firstCount} first feedback round · Pending Ryan` : description;
-        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${ch === "Sales" ? all.filter(i=>i.recordType === "Person").length : pending}<small>${ch === "Sales" ? "people" : "to approve"}</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Sales" ? "records" : ch === "Website" ? "articles" : ch === "Instagram" ? "carousels" : ch === "IG Reels" ? "reels" : "post pairs"} ${CHEV}</span></a>`;
+        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${ch === "Sales" ? all.filter(i=>i.recordType === "Person").length : pending}<small>${ch === "Sales" ? "people" : "to approve"}</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Sales" ? "people" : ch === "Website" ? "articles" : "posts"} ${CHEV}</span></a>`;
       }).join("");
       return shell("overview", `<section class="hero"><p class="eyebrow">YOUR REVIEW DESK</p><h1>Ready when you are, Ryan.</h1><p class="lead">Choose a section to review content or commercial relationships.</p></section>
         <section class="approval-hub" aria-label="To approve">${cards}</section>
-        <p class="review-note">Content approvals apply to publication. SALES reviews record commercial fit and never trigger outreach.</p>
+        
         ${scheduled.length ? `<section class="sec" aria-label="Scheduled publications"><h2>Scheduled · ${scheduled.length}</h2><p>Automatic Instagram and LinkedIn publication. X is not scheduled. All times are Fort Lauderdale time. Contact Fran for changes to a scheduled post.</p>${scheduled.map(i=>row(i,{channel:true,state:true})).join("")}</section>` : ""}
         ${done.length ? `<section class="sec"><details class="more"><summary><span>Your decisions · ${done.length}</span>${CHEV}</summary><div class="more-b">${done.map(i=>row(i,{channel:true,state:true})).join("")}</div></details></section>` : ""}
         ${inp.length ? `<section class="sec"><details class="more"><summary><span>Other things we need from you · ${inp.length}</span>${CHEV}</summary><div class="more-b">${inp.map(i=>row(i,{channel:true})).join("")}</div></details></section>` : ""}`);
@@ -205,8 +209,9 @@
   function channel(c) {
     if (c === "Sales") return salesPage();
     const its = items();
-    const info = A().channels[c] || {};
-    const all = its.filter((i) => i.channel === c);
+    c = navChannel(c);
+    const info = c === "Social" ? {blurb:"Instagram, LinkedIn and X. Review each piece below."} : A().reviewHub && c === "Website" ? {blurb:"Articles and Hull Notes. Read and review each piece here."} : A().channels[c] || {};
+    const all = its.filter((i) => navChannel(i.channel) === c);
     const scheduled = all.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
     const archived = A().reviewHub ? all.filter(i => !i.publicationSchedule && i.status !== "Live" && (i.status === "On hold" || i.decided)) : [];
     const planned = all.filter((i) => !i.publicationSchedule && i.status !== "Live" && !archived.includes(i)).sort(sortDate);
@@ -251,15 +256,14 @@
     return `<div class="slide text"><span></span><span class="hl">${esc(s.headline)}</span><span class="ft">${esc(s.body || "")}</span></div>`;
   }
   const sheet = (name, subt, body) => `<div class="sheet"><div class="by"><i>${esc(name[0])}</i><span><b>${esc(name)}</b><span>${esc(subt)}</span></span></div><div class="sheet-b">${esc(body)}</div></div>`;
+  const connectionLabel = i => /^Already connected/.test(i.connection) ? "Connected" : /^Invitation/.test(i.connection) ? "Invitation pending" : "Not yet connected";
   function salesPage() {
-    const all = items().filter(i=>i.sales);
-    const people = all.filter(i=>i.recordType === "Person");
-    const selected = all.filter(i => salesFilter === "accounts" ? i.recordType !== "Person" : salesFilter === "connections" ? /^(Invitation|Already connected)/.test(i.connection) : salesFilter === "research" ? i.connection.startsWith("Hold") || /Legacy|research|needed/i.test(i.verification) : i.recordType === "Person").filter(i=>[i.name,i.company,i.role,i.commercial].join(" ").toLowerCase().includes(salesQuery.toLowerCase()));
-    const groups = [...new Set(selected.map(i=>i.company))];
-    return shell("ch:Sales", `<section class="hero"><p class="eyebrow">M2DEVELOP · ACCOUNT-BASED DEVELOPMENT</p><h1>SALES</h1><p class="lead">Review the people who can bring Ryan into an owner’s interior decisions, and the commercial reason to build each relationship.</p><p>${people.length} people · ${all.length-people.length} accounts or teams to map · ${people.filter(i=>/^(Invitation|Already connected)/.test(i.connection)).length} connection states verified</p></section>
-    <section class="sales-controls"><form data-sales-search><label for="sales-search">Find a person or company</label><div class="btns"><input id="sales-search" name="q" type="search" value="${esc(salesQuery)}" placeholder="Name, company or role"><button class="btn pri" type="submit">Search</button></div></form><div class="sales-filters" aria-label="Filter records">${[["people","People"],["accounts","Accounts to map"],["connections","Connections checked"],["research","Research backlog"]].map(([key,label])=>`<button class="btn ${salesFilter===key?"pri":"tx"}" type="button" data-sales-filter="${key}" aria-pressed="${salesFilter===key}">${label}</button>`).join("")}</div></section>
-    <p class="review-note">Step 1: verify people, connect from Ryan’s LinkedIn without a note, and review commercial fit. Step 2: develop the individual approach. No direct messages or campaigns are triggered by this review. A US listing alone does not establish a US buyer relationship. Listings describe public advertisements checked on December 1, 2026; availability must be reconfirmed.</p>
-    <p>${selected.length} ${selected.length === 1 ? "record" : "records"} shown</p>${groups.map(company=>`<section class="sales-account"><h2>${esc(company)}</h2><div class="sales-cards">${selected.filter(i=>i.company===company).map(i=>`<a href="#" class="sales-card" data-go="item:${i.id}"><span class="eyebrow">${esc(i.priority)} · ${esc(i.verification)}</span><h3>${esc(i.name)}</h3><p>${esc(i.role)}</p><p>${esc(i.commercial)}</p><small>${esc(i.connection)} · ${i.status==="Reviewed"?"Reviewed":"Review open"}</small></a>`).join("")}</div></section>`).join("") || '<p class="empty">No matching records.</p>'}`);
+    const people = items().filter(i=>i.sales && i.recordType === "Person");
+    const selected = people.filter(i=>[i.name,i.company,i.role,i.clientSummary].join(" ").toLowerCase().includes(salesQuery.toLowerCase())).sort((a,b)=>(a.name==="Luis Perez"?-1:b.name==="Luis Perez"?1:0) || a.company.localeCompare(b.company) || a.name.localeCompare(b.name));
+    return shell("ch:Sales", `<section class="hero sales-hero"><h1>Sales</h1><p class="lead">The people we’re building relationships with for your new-build and refit work.</p><p>30 invitations sent from your LinkedIn · 6 already pending · 5 existing connections. Personal messages are being prepared.</p></section>
+    <section class="sales-controls"><form data-sales-search><label for="sales-search">Find a person or company</label><div class="btns"><input id="sales-search" name="q" type="search" value="${esc(salesQuery)}" placeholder="Name, company or role"><button class="btn pri" type="submit">Search</button></div></form></section>
+    <p class="dim">${selected.length} of ${people.length} people · Listings checked December 1, 2026</p>
+    <div class="sales-directory">${selected.map(i=>`<article class="sales-person"><div class="sales-person-who"><h2>${esc(i.name)}</h2><p>${esc(i.company)}<br><span class="dim">${esc(i.clientRole || i.role)}</span></p><small>${connectionLabel(i)}</small>${i.profile?`<a href="${esc(i.profile)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`:""}</div><div class="sales-person-context"><p>${esc(i.clientSummary || i.commercial)}</p>${(i.listings||[]).length?`<ul class="sales-yachts">${i.listings.map(l=>`<li><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a><small>${esc(l.clientDetail || l.detail)}${/histor|sold|show/i.test(l.status||"")?` · ${esc(l.status)}`:""}</small></li>`).join("")}</ul>`:""}</div></article>`).join("") || '<p class="empty">No matching people.</p>'}</div>`);
   }
   function salesProfile(it) {
     const section = (title, text) => text ? `<section class="doc"><h2>${esc(title)}</h2><p>${esc(text)}</p></section>` : "";
@@ -421,13 +425,13 @@
     skipAnim = true;
     document.startViewTransition(fn);
   }
-  const toRoute = (to, dir) => go(() => { route = to; if (!route.startsWith("item:") || !queue.includes(route.slice(5))) queue = []; render(); }, dir);
+  const toRoute = (to, dir) => go(() => { route = to; history.replaceState(null, "", "#" + (to === "ch:Sales" ? "sales" : encodeURIComponent(to))); if (!route.startsWith("item:") || !queue.includes(route.slice(5))) queue = []; render(); }, dir);
   const qMove = (i) => { const cur = queue.indexOf(route.slice(5)); if (queue[i]) go(() => { route = "item:" + queue[i]; render(); }, i > cur ? "next" : "prev"); };
 
   function act(k, id) {
     const its = items();
     if (k === "review") {
-      queue = (id === "all" ? toApprove(its) : toApprove(its).filter((i) => i.channel === id)).map((i) => i.id);
+      queue = (id === "all" ? toApprove(its) : toApprove(its).filter((i) => navChannel(i.channel) === navChannel(id))).map((i) => i.id);
       if (queue.length) go(() => { route = "item:" + queue[0]; render(); });
       return;
     }
@@ -439,7 +443,7 @@
       d.querySelector("textarea").focus(); return;
     }
     if (k === "all") {
-      const ids = toApprove(its).filter((i) => i.channel === id).map((i) => add(i.id, "approve"));
+      const ids = toApprove(its).filter((i) => navChannel(i.channel) === navChannel(id)).map((i) => add(i.id, "approve"));
       render(false); toast(`${cap(w(ids.length))} approved. Fran has them.`, ids); return;
     }
     const it = its.find((i) => i.id === id);

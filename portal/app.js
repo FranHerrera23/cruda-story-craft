@@ -8,7 +8,7 @@
   const viewer = P.viewer;
   let acct = P.team ? Object.keys(ACC)[0] : P.account, route = P.team ? "studio" : (location.hash === "#sales" && ACC[P.account]?.items.some(i=>i.sales) ? "ch:Sales" : "overview"), queue = [], toastTimer = null, skipAnim = false;
   if (!P.team && location.hash !== "#sales") {
-    try { const initial = decodeURIComponent(location.hash.slice(1)); if (["overview","ch:Social","ch:Website","ch:Sales"].includes(initial)) route = initial; } catch {}
+    try { const initial = decodeURIComponent(location.hash.slice(1)); if (["overview","ch:Instagram","ch:IG Reels","ch:LinkedIn","ch:Website","ch:Sales"].includes(initial)) route = initial; } catch {}
   }
   const api = (method, body) => fetch(P.api + "?k=" + encodeURIComponent(P.key), { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
   const root = document.getElementById("root");
@@ -26,8 +26,8 @@
   const team = () => !!P.team;
   const isClient = (o) => A().clients.includes(o);
   const ORDER = () => Object.keys(A().channels);
-  const navChannel = c => A().reviewHub ? (["Instagram","IG Reels","LinkedIn","X"].includes(c) ? "Social" : ["Newsletter","Hull Notes"].includes(c) ? "Website" : c) : c;
-  const chLabel = (c) => (A().channels[c] && A().channels[c].label) || c;
+  const navChannel = c => A().reviewHub ? (c === "X" ? "LinkedIn" : ["Newsletter","Hull Notes"].includes(c) ? "Website" : c) : c;
+  const chLabel = (c) => A().reviewHub && c === "Instagram" ? "Carousels" : (A().channels[c] && A().channels[c].label) || c;
   const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   const w = (n) => words[n] || String(n);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -161,7 +161,9 @@
       const sections = [
         ["Sales", "Sales", "The people we’re connecting with, their yachts and their relevance to your work.", "sales-"],
         ["Website", "Articles", "Articles and Hull Notes, together.", "article-"],
-        ["Social", "Social", "Instagram, LinkedIn and X.", ""],
+        ["IG Reels", "IG Reels", "Review each video individually.", "ig-reel-"],
+        ["Instagram", "Carousels", "Review each carousel individually.", "ig-carousel-"],
+        ["LinkedIn", "LinkedIn / X", "Both versions together for review.", "social-"],
       ];
       const cards = sections.map(([ch, label, description, prefix]) => {
         const all = its.filter(i => navChannel(i.channel) === ch && (!i.sales || i.recordType === "Person"));
@@ -169,7 +171,7 @@
         const finalCount = toApprove(all).filter(i => i.reviewStage === "final").length;
         const firstCount = toApprove(all).filter(i => i.reviewStage === "first").length;
         const rounds = finalCount || firstCount ? `${finalCount} revised by Fran · Final approval<br>${firstCount} first feedback round · Pending Ryan` : description;
-        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${ch === "Sales" ? all.filter(i=>i.recordType === "Person").length : pending}<small>${ch === "Sales" ? "people" : "to approve"}</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Sales" ? "people" : ch === "Website" ? "articles" : "posts"} ${CHEV}</span></a>`;
+        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${ch === "Sales" ? all.filter(i=>i.recordType === "Person").length : pending}<small>${ch === "Sales" ? "people" : "to approve"}</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Sales" ? "people" : ch === "Website" ? "articles" : ch === "IG Reels" ? "reels" : ch === "Instagram" ? "carousels" : "posts"} ${CHEV}</span></a>`;
       }).join("");
       return shell("overview", `<section class="hero"><p class="eyebrow">YOUR REVIEW DESK</p><h1>Ready when you are, Ryan.</h1><p class="lead">Choose a section to review content or commercial relationships.</p></section>
         <section class="approval-hub" aria-label="To approve">${cards}</section>
@@ -210,7 +212,7 @@
     if (c === "Sales") return salesPage();
     const its = items();
     c = navChannel(c);
-    const info = c === "Social" ? {blurb:"Instagram, LinkedIn and X. Review each piece below."} : A().reviewHub && c === "Website" ? {blurb:"Articles and Hull Notes. Read and review each piece here."} : A().channels[c] || {};
+    const info = A().reviewHub && c === "Website" ? {blurb:"Articles and Hull Notes. Read and review each piece here."} : A().channels[c] || {};
     const all = its.filter((i) => navChannel(i.channel) === c);
     const scheduled = all.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
     const archived = A().reviewHub ? all.filter(i => !i.publicationSchedule && i.status !== "Live" && (i.status === "On hold" || i.decided)) : [];

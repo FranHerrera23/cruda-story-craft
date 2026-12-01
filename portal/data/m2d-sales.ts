@@ -5609,5 +5609,1204 @@ export const m2dSales = [
     "forWho": "Chapter chair / members",
     "excerpt": "Referral route from the original prospect list. No direct design mandate or personal relationship has been established. Identify an introduction path before proposing work.",
     "strategyStage": "Step 1: account research and connection. Step 2: individual approach after review, including a decision-specific configurator use case where relevant."
+  },
+  {
+    "id": "sales-exp-755564881",
+    "name": "Grant Henderson",
+    "company": "Burgess",
+    "role": "Sales Broker",
+    "location": "Miami",
+    "priority": "Priority",
+    "commercial": "Nine years with Sanlorenzo Americas, followed by Americas sales leadership for Baglietto and CCN. His official biography describes delivery of highly customized 40–70m projects.",
+    "decision": "Advises purchase and customization decisions.",
+    "ryan": "Your American-owner interior experience provides common ground for discussing how the living brief becomes build choices.",
+    "usEvidence": "Explicit Americas sales and delivery experience.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/grant-henderson"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/grant-henderson-241054191",
+    "gojiberryDirectoryId": 755564881,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Nine years with Sanlorenzo Americas, followed by Americas sales leadership for Baglietto and CCN. His official biography describes delivery of highly customized 40–70m projects. Your American-owner interior experience provides common ground for discussing how the living brief becomes build choices.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Grant Henderson · Burgess",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Nine years with Sanlorenzo Americas, followed by Americas sales leadership for Baglietto and CCN. His official biography describes delivery of highly customized 40–70m projects.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/grant-henderson-241054191"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/grant-henderson"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-46010920",
+    "name": "J.D. Crawford",
+    "company": "Fraser",
+    "role": "Sales Broker",
+    "location": "Fort Lauderdale",
+    "priority": "Priority",
+    "commercial": "Fraser documents his buyer representation on Tankoa T560 Apache and continued project-management involvement through construction. His biography identifies a strong New England client base.",
+    "decision": "Owner representation before purchase and through construction.",
+    "ryan": "A practical owner brief and decisions about daily life onboard are relevant before specifications become fixed.",
+    "usEvidence": "US client base documented; nationality of the Apache buyer is not assumed.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/fort-lauderdale-yacht-brokerage/sales-and-purchase/sales-broker/j-d-crawford/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://fraserfilestorage.blob.core.windows.net/external/PR/FRASER%20PARTNERS%20WITH%20TANKOA%20FOR%20NEW%20BUILD%20PROJECT.pdf"
+      }
+    ],
+    "listings": [
+      {
+        "title": "Tankoa T560 Apache",
+        "href": "https://fraserfilestorage.blob.core.windows.net/external/PR/FRASER%20PARTNERS%20WITH%20TANKOA%20FOR%20NEW%20BUILD%20PROJECT.pdf",
+        "detail": "Documented buyer representation and ongoing build involvement; sale announced in 2023.",
+        "clientDetail": "Documented buyer representation and ongoing build involvement; sale announced in 2023.",
+        "status": "Historical new-build transaction",
+        "attribution": "J.D. Crawford explicitly named",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/j-d-crawford-8344aa13",
+    "gojiberryDirectoryId": 46010920,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Fraser documents his buyer representation on Tankoa T560 Apache and continued project-management involvement through construction. His biography identifies a strong New England client base. A practical owner brief and decisions about daily life onboard are relevant before specifications become fixed.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "J.D. Crawford · Fraser",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Fraser documents his buyer representation on Tankoa T560 Apache and continued project-management involvement through construction. His biography identifies a strong New England client base.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/j-d-crawford-8344aa13"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/fort-lauderdale-yacht-brokerage/sales-and-purchase/sales-broker/j-d-crawford/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://fraserfilestorage.blob.core.windows.net/external/PR/FRASER%20PARTNERS%20WITH%20TANKOA%20FOR%20NEW%20BUILD%20PROJECT.pdf"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-108982595",
+    "name": "Anders Pehrson",
+    "company": "Huisfit / Royal Huisman",
+    "role": "Commercial Director",
+    "location": "Palma / Netherlands",
+    "priority": "Priority",
+    "commercial": "Commercial lead for refit and rebuild work. Huisfit describes interior replacement, layout engineering and full-size mock-ups, and documents a two-phase refit of Life Saga for US-based owners.",
+    "decision": "Helps owners and project teams define and place refit work.",
+    "ryan": "Your Bertram 35 full-scale mock-up experience and current refit collaboration with Marty offer specific technical common ground.",
+    "usEvidence": "Huisfit corporate account documents US-based owners of Life Saga; no claim that Anders personally handled the project.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://huisfit.com/files/press-releases/anders-pehrson-appointed-as-commercial-director-huisfit-by-royal-huisman-press-release.pdf"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://huisfit.com/consider-a-new-interior-for-a-yacht-with-a-story/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://www.linkedin.com/company/huisfit"
+      }
+    ],
+    "listings": [
+      {
+        "title": "Life Saga · two-phase refit",
+        "href": "https://www.linkedin.com/company/huisfit",
+        "detail": "65m motor yacht; Huisfit documents US-based owners.",
+        "clientDetail": "65m motor yacht; Huisfit documents US-based owners.",
+        "status": "Published project / not an available listing",
+        "attribution": "Company project; individual involvement not established",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "Interior conversion and full-size mock-ups",
+        "href": "https://huisfit.com/consider-a-new-interior-for-a-yacht-with-a-story/",
+        "detail": "Published service approach; an opening about owner decisions before production.",
+        "clientDetail": "Published service approach; an opening about owner decisions before production.",
+        "status": "Published project / not an available listing",
+        "attribution": "Company project; individual involvement not established",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/anders-pehrson-76b5b830",
+    "gojiberryDirectoryId": 108982595,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Commercial lead for refit and rebuild work. Huisfit describes interior replacement, layout engineering and full-size mock-ups, and documents a two-phase refit of Life Saga for US-based owners. Your Bertram 35 full-scale mock-up experience and current refit collaboration with Marty offer specific technical common ground.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Anders Pehrson · Huisfit / Royal Huisman",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Commercial Director",
+    "excerpt": "Commercial lead for refit and rebuild work. Huisfit describes interior replacement, layout engineering and full-size mock-ups, and documents a two-phase refit of Life Saga for US-based owners.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/anders-pehrson-76b5b830"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://huisfit.com/files/press-releases/anders-pehrson-appointed-as-commercial-director-huisfit-by-royal-huisman-press-release.pdf"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://huisfit.com/consider-a-new-interior-for-a-yacht-with-a-story/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://www.linkedin.com/company/huisfit"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-153778020",
+    "name": "Claudio Corvino",
+    "company": "Tankoa",
+    "role": "Sales & Business Development Manager",
+    "location": "Genoa",
+    "priority": "Priority",
+    "commercial": "Works with owners developing custom builds. Tankoa publishes sales to American clients, including the 61m project and T720 Fenice. His involvement in owner development is documented in shipyard statements.",
+    "decision": "Shapes commercial discussions while the owner brief and custom project develop.",
+    "ryan": "Your experience translating American living preferences into European-built interiors fits the early briefing stage.",
+    "usEvidence": "Tankoa confirms American buyers; this is account-level evidence, not an assumption from yacht location.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://tankoa.it/news-press/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://fraserfilestorage.blob.core.windows.net/external/PR/FRASER%20PARTNERS%20WITH%20TANKOA%20FOR%20NEW%20BUILD%20PROJECT.pdf"
+      }
+    ],
+    "listings": [
+      {
+        "title": "61m Project Dream",
+        "href": "https://tankoa.it/news-press/",
+        "detail": "Sold custom project; delivery announced for 2029. Existing design team must be respected.",
+        "clientDetail": "Sold custom project; delivery announced for 2029. Existing design team must be respected.",
+        "status": "Published project / not an available listing",
+        "attribution": "Company project; individual involvement not established",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "T720 Fenice",
+        "href": "https://tankoa.it/news-press/",
+        "detail": "72m full-custom yacht sold to an American client; March 2026 announcement.",
+        "clientDetail": "72m full-custom yacht sold to an American client; March 2026 announcement.",
+        "status": "Published project / not an available listing",
+        "attribution": "Company project; individual involvement not established",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/claudio-corvino-ab05bb43",
+    "gojiberryDirectoryId": 153778020,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Works with owners developing custom builds. Tankoa publishes sales to American clients, including the 61m project and T720 Fenice. His involvement in owner development is documented in shipyard statements. Your experience translating American living preferences into European-built interiors fits the early briefing stage.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Claudio Corvino · Tankoa",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales & Business Development Manager",
+    "excerpt": "Works with owners developing custom builds. Tankoa publishes sales to American clients, including the 61m project and T720 Fenice. His involvement in owner development is documented in shipyard statements.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/claudio-corvino-ab05bb43"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://tankoa.it/news-press/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://fraserfilestorage.blob.core.windows.net/external/PR/FRASER%20PARTNERS%20WITH%20TANKOA%20FOR%20NEW%20BUILD%20PROJECT.pdf"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-36871982",
+    "name": "Benjamin Croucher",
+    "company": "Benetti",
+    "role": "Area Sales Manager — North America",
+    "location": "Fort Lauderdale",
+    "priority": "Priority",
+    "commercial": "Benetti lists him as its North America sales contact. Direct route to owner conversations for Italian new builds intended for the American market.",
+    "decision": "Regional sales and owner/yard coordination.",
+    "ryan": "Your seven years adapting European interiors for US owners are directly relevant to the regional brief.",
+    "usEvidence": "North America responsibility confirmed by Benetti.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://benettiyachts.com/contacts/"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/benjamincroucher",
+    "gojiberryDirectoryId": 36871982,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Benetti lists him as its North America sales contact. Direct route to owner conversations for Italian new builds intended for the American market. Your seven years adapting European interiors for US owners are directly relevant to the regional brief.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Benjamin Croucher · Benetti",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Area Sales Manager — North America",
+    "excerpt": "Benetti lists him as its North America sales contact. Direct route to owner conversations for Italian new builds intended for the American market.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/benjamincroucher"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://benettiyachts.com/contacts/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-629629814",
+    "name": "Stuart Larsen",
+    "company": "Fraser",
+    "role": "Sales Broker",
+    "location": "Fort Lauderdale",
+    "priority": "Priority",
+    "commercial": "Advises buyers and sellers on brokerage and new builds. His published portfolio includes Dutch-built yachts and the Icon conversion Project Master.",
+    "decision": "Owner acquisition, new-build and conversion decisions.",
+    "ryan": "A conversation about what can realistically change in an existing interior before purchase is a credible opening.",
+    "usEvidence": "Fort Lauderdale advisory practice and US-based clientele context; buyer nationality not inferred from listings.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/fort-lauderdale-yacht-brokerage/sales-and-purchase/sales-broker/stuart-larsen/"
+      }
+    ],
+    "listings": [
+      {
+        "title": "PROJECT MASTER · Icon · 70m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/fort-lauderdale-yacht-brokerage/sales-and-purchase/sales-broker/stuart-larsen/",
+        "detail": "Listed at €99.5m; 2027 project.",
+        "clientDetail": "Listed at €99.5m; 2027 project.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "SCOUT · Royal Hakvoort · 64m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/fort-lauderdale-yacht-brokerage/sales-and-purchase/sales-broker/stuart-larsen/",
+        "detail": "2019 yacht, listed at €95m.",
+        "clientDetail": "2019 yacht, listed at €95m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "AWATEA · Royal Hakvoort · 45m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/fort-lauderdale-yacht-brokerage/sales-and-purchase/sales-broker/stuart-larsen/",
+        "detail": "2008 yacht, 2026 refit shown; $23.5m.",
+        "clientDetail": "2008 yacht, 2026 refit shown; $23.5m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/stuart-larsen-132a41156",
+    "gojiberryDirectoryId": 629629814,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Advises buyers and sellers on brokerage and new builds. His published portfolio includes Dutch-built yachts and the Icon conversion Project Master. A conversation about what can realistically change in an existing interior before purchase is a credible opening.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Stuart Larsen · Fraser",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Advises buyers and sellers on brokerage and new builds. His published portfolio includes Dutch-built yachts and the Icon conversion Project Master.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/stuart-larsen-132a41156"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/fort-lauderdale-yacht-brokerage/sales-and-purchase/sales-broker/stuart-larsen/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-427301585",
+    "name": "Jan-Jaap Minnema",
+    "company": "Fraser",
+    "role": "Sales Broker",
+    "location": "Monaco",
+    "priority": "Priority",
+    "commercial": "Works on new builds and brokerage with Dutch yards. Stuart Larsen documents their joint Amels 80 hull #04 sale, giving a concrete transatlantic working relationship.",
+    "decision": "Buyer advice and coordination with European builders.",
+    "ryan": "Owner-side interior briefing for US/Europe projects, with a specific discussion about customization boundaries.",
+    "usEvidence": "Verified collaboration with Fort Lauderdale broker Stuart Larsen; American buyer nationality remains unverified.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/jan-jaap-minnema/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://www.stuartlarsen.com/en/home.cfm"
+      }
+    ],
+    "listings": [
+      {
+        "title": "PANACHE · Feadship · 46m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/jan-jaap-minnema/",
+        "detail": "1982 yacht, 2026 refit shown; €12.95m.",
+        "clientDetail": "1982 yacht, 2026 refit shown; €12.95m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "LADY AZUL · Heesen · 39m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/jan-jaap-minnema/",
+        "detail": "2001 yacht, 2026 refit shown; €6.95m.",
+        "clientDetail": "2001 yacht, 2026 refit shown; €6.95m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "CALM · Sanlorenzo · 29m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/jan-jaap-minnema/",
+        "detail": "2016 yacht; €5m.",
+        "clientDetail": "2016 yacht; €5m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/jan-jaap-minnema-015129bb",
+    "gojiberryDirectoryId": 427301585,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Works on new builds and brokerage with Dutch yards. Stuart Larsen documents their joint Amels 80 hull #04 sale, giving a concrete transatlantic working relationship. Owner-side interior briefing for US/Europe projects, with a specific discussion about customization boundaries.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Jan-Jaap Minnema · Fraser",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Works on new builds and brokerage with Dutch yards. Stuart Larsen documents their joint Amels 80 hull #04 sale, giving a concrete transatlantic working relationship.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/jan-jaap-minnema-015129bb"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/jan-jaap-minnema/"
+      },
+      {
+        "label": "Project evidence",
+        "href": "https://www.stuartlarsen.com/en/home.cfm"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-22285098",
+    "name": "Neal Esterly",
+    "company": "Fraser",
+    "role": "Sales Broker",
+    "location": "San Diego",
+    "priority": "Priority",
+    "commercial": "Official biography documents North American and Mediterranean transactions and his selection as West Coast sales representative for Benetti.",
+    "decision": "Buyer selection and cross-border acquisition/new-build advice.",
+    "ryan": "European interiors for American use, including how the brief changes between an existing yacht and a new build.",
+    "usEvidence": "Direct North America–Mediterranean transaction experience and West Coast Benetti history.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/san-diego-yacht-brokerage/sales-and-purchase/sales-broker/neal-esterly/"
+      }
+    ],
+    "listings": [
+      {
+        "title": "KAWIL · Derecktor · 34m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/san-diego-yacht-brokerage/sales-and-purchase/sales-broker/neal-esterly/",
+        "detail": "2000 yacht, 2021 refit shown; $4.85m.",
+        "clientDetail": "2000 yacht, 2021 refit shown; $4.85m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "MAHANA · West Bay Sonship · 24m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/san-diego-yacht-brokerage/sales-and-purchase/sales-broker/neal-esterly/",
+        "detail": "2001 yacht; $1.895m.",
+        "clientDetail": "2001 yacht; $1.895m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/neal-esterly-5765687",
+    "gojiberryDirectoryId": 22285098,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Official biography documents North American and Mediterranean transactions and his selection as West Coast sales representative for Benetti. European interiors for American use, including how the brief changes between an existing yacht and a new build.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Neal Esterly · Fraser",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Official biography documents North American and Mediterranean transactions and his selection as West Coast sales representative for Benetti.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/neal-esterly-5765687"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/san-diego-yacht-brokerage/sales-and-purchase/sales-broker/neal-esterly/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-18760294",
+    "name": "Christian Bakewell",
+    "company": "Burgess",
+    "role": "Sales and Charter Broker",
+    "location": "Newport Beach",
+    "priority": "Priority",
+    "commercial": "Former captain and owner consultant with new-construction and operational-management experience. Burgess explicitly identifies his US client base.",
+    "decision": "Owner purchase decisions informed by practical onboard experience.",
+    "ryan": "How a family actually uses the interior, translated into layout and material decisions.",
+    "usEvidence": "US client base explicitly stated in official biography.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/christian-bakewell"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/christian-bakewell-79a3486",
+    "gojiberryDirectoryId": 18760294,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Former captain and owner consultant with new-construction and operational-management experience. Burgess explicitly identifies his US client base. How a family actually uses the interior, translated into layout and material decisions.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Christian Bakewell · Burgess",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales and Charter Broker",
+    "excerpt": "Former captain and owner consultant with new-construction and operational-management experience. Burgess explicitly identifies his US client base.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/christian-bakewell-79a3486"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/christian-bakewell"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-150333164",
+    "name": "Charles B Jones",
+    "company": "Burgess",
+    "role": "Sales Broker",
+    "location": "Miami / South of France",
+    "priority": "Research",
+    "commercial": "Works across South Florida and the South of France on global brokerage transactions. This provides a concrete transatlantic practice, although individual US-buyer projects need confirmation.",
+    "decision": "Brokerage selection and transaction advice.",
+    "ryan": "Help buyers assess interior changes before committing to a yacht.",
+    "usEvidence": "Transatlantic practice verified; specific American buyer representation not yet documented.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/charles-jones"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/charles-b-jones-43841a42",
+    "gojiberryDirectoryId": 150333164,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Works across South Florida and the South of France on global brokerage transactions. This provides a concrete transatlantic practice, although individual US-buyer projects need confirmation. Help buyers assess interior changes before committing to a yacht.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Charles B Jones · Burgess",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Works across South Florida and the South of France on global brokerage transactions. This provides a concrete transatlantic practice, although individual US-buyer projects need confirmation.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/charles-b-jones-43841a42"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/charles-jones"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-184324422",
+    "name": "Thibault Roi",
+    "company": "Burgess",
+    "role": "Sales Broker",
+    "location": "Monaco",
+    "priority": "Research",
+    "commercial": "Official biography documents both buyer and seller representation in new builds and brokerage across more than 15 shipyards.",
+    "decision": "New-build and purchase advice.",
+    "ryan": "A focused exchange about getting the owner brief resolved before build or refit scope is locked.",
+    "usEvidence": "American-buyer relationship not yet verified.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/thibault-roi"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/thibault-roi-28689151",
+    "gojiberryDirectoryId": 184324422,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Official biography documents both buyer and seller representation in new builds and brokerage across more than 15 shipyards. A focused exchange about getting the owner brief resolved before build or refit scope is locked.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Thibault Roi · Burgess",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Official biography documents both buyer and seller representation in new builds and brokerage across more than 15 shipyards.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/thibault-roi-28689151"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/thibault-roi"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-81493582",
+    "name": "Rick Morales",
+    "company": "Burgess",
+    "role": "Sales Broker",
+    "location": "Miami",
+    "priority": "Research",
+    "commercial": "Current official Burgess Miami sales broker. Useful additional account contact; individual listings and owner-side build involvement still need attribution.",
+    "decision": "Yacht sale and purchase advice.",
+    "ryan": "Potential fit for pre-purchase interior feasibility discussions; qualify individual scope first.",
+    "usEvidence": "Miami office confirmed; nationality of clients is not established.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/rick-morales"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/rick-morales-77a36023",
+    "gojiberryDirectoryId": 81493582,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Current official Burgess Miami sales broker. Useful additional account contact; individual listings and owner-side build involvement still need attribution. Potential fit for pre-purchase interior feasibility discussions; qualify individual scope first.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Rick Morales · Burgess",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Current official Burgess Miami sales broker. Useful additional account contact; individual listings and owner-side build involvement still need attribution.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/rick-morales-77a36023"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.burgessyachts.com/en/meet-the-team/brokerage/rick-morales"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-18394252",
+    "name": "Bas Swanink",
+    "company": "Oceanco",
+    "role": "Sales Director",
+    "location": "Netherlands",
+    "priority": "Research",
+    "commercial": "Oceanco names this person as its public contact for sales and new-build discussions.",
+    "decision": "Commercial access to custom new builds.",
+    "ryan": "Owner-side interior briefing and collaboration with the appointed design and engineering team.",
+    "usEvidence": "Specific US-owner relationship not yet verified.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.oceancoyacht.com/contact/"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/bas-swanink-9a41b06",
+    "gojiberryDirectoryId": 18394252,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Oceanco names this person as its public contact for sales and new-build discussions. Owner-side interior briefing and collaboration with the appointed design and engineering team.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Bas Swanink · Oceanco",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Director",
+    "excerpt": "Oceanco names this person as its public contact for sales and new-build discussions.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/bas-swanink-9a41b06"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.oceancoyacht.com/contact/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-29533574",
+    "name": "Anton Smit",
+    "company": "Oceanco",
+    "role": "Sales Manager Refit — Life Cycle Support",
+    "location": "Netherlands",
+    "priority": "Research",
+    "commercial": "Oceanco names this person as its public contact for life-cycle support. This is the more direct entry for refit and rebuild discussions.",
+    "decision": "Commercial access to refit and lifecycle planning.",
+    "ryan": "Owner-side interior briefing and collaboration with the appointed design and engineering team.",
+    "usEvidence": "Specific US-owner relationship not yet verified.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.oceancoyacht.com/contact/"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/anton-smit-232a839",
+    "gojiberryDirectoryId": 29533574,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Oceanco names this person as its public contact for life-cycle support. This is the more direct entry for refit and rebuild discussions. Owner-side interior briefing and collaboration with the appointed design and engineering team.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Anton Smit · Oceanco",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Manager Refit — Life Cycle Support",
+    "excerpt": "Oceanco names this person as its public contact for life-cycle support. This is the more direct entry for refit and rebuild discussions.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/anton-smit-232a839"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.oceancoyacht.com/contact/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-649638206",
+    "name": "Roxane Ducruet",
+    "company": "Heesen",
+    "role": "Sales Director",
+    "location": "Monaco",
+    "priority": "Research",
+    "commercial": "Listed by Heesen in its Monaco sales team, connecting owners and brokers with the Dutch yard. Available new-build projects have appointed interior designers.",
+    "decision": "New-build selection and permitted customization.",
+    "ryan": "Clarify an American owner’s living requirements within the yard’s actual customization scope.",
+    "usEvidence": "International owner/broker role verified; personal US-buyer evidence remains open.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.heesenyachts.com/contact/"
+      }
+    ],
+    "listings": [
+      {
+        "title": "Project Diana · YN 21455",
+        "href": "https://www.heesenyachts.com/available-yachts/",
+        "detail": "56m; advertised delivery Q2 2027. Interior credited to Luca Dini.",
+        "clientDetail": "56m; advertised delivery Q2 2027. Interior credited to Luca Dini.",
+        "status": "Shipyard availability page",
+        "attribution": "Shipyard offering; not a personal mandate",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "Project Grace · YN 21350",
+        "href": "https://www.heesenyachts.com/available-yachts/",
+        "detail": "50m; advertised delivery Q1 2028. Interior credited to Harrison Eidsgaard.",
+        "clientDetail": "50m; advertised delivery Q1 2028. Interior credited to Harrison Eidsgaard.",
+        "status": "Shipyard availability page",
+        "attribution": "Shipyard offering; not a personal mandate",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/roxane-ducruet-052690161",
+    "gojiberryDirectoryId": 649638206,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Listed by Heesen in its Monaco sales team, connecting owners and brokers with the Dutch yard. Available new-build projects have appointed interior designers. Clarify an American owner’s living requirements within the yard’s actual customization scope.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Roxane Ducruet · Heesen",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Director",
+    "excerpt": "Listed by Heesen in its Monaco sales team, connecting owners and brokers with the Dutch yard. Available new-build projects have appointed interior designers.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/roxane-ducruet-052690161"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.heesenyachts.com/contact/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-931040590",
+    "name": "Lyam Last",
+    "company": "Heesen",
+    "role": "Sales Manager",
+    "location": "Monaco",
+    "priority": "Research",
+    "commercial": "Listed by Heesen in its Monaco sales team, connecting owners and brokers with the Dutch yard. Available new-build projects have appointed interior designers.",
+    "decision": "New-build selection and permitted customization.",
+    "ryan": "Clarify an American owner’s living requirements within the yard’s actual customization scope.",
+    "usEvidence": "International owner/broker role verified; personal US-buyer evidence remains open.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.heesenyachts.com/contact/"
+      }
+    ],
+    "listings": [
+      {
+        "title": "Project Diana · YN 21455",
+        "href": "https://www.heesenyachts.com/available-yachts/",
+        "detail": "56m; advertised delivery Q2 2027. Interior credited to Luca Dini.",
+        "clientDetail": "56m; advertised delivery Q2 2027. Interior credited to Luca Dini.",
+        "status": "Shipyard availability page",
+        "attribution": "Shipyard offering; not a personal mandate",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "Project Grace · YN 21350",
+        "href": "https://www.heesenyachts.com/available-yachts/",
+        "detail": "50m; advertised delivery Q1 2028. Interior credited to Harrison Eidsgaard.",
+        "clientDetail": "50m; advertised delivery Q1 2028. Interior credited to Harrison Eidsgaard.",
+        "status": "Shipyard availability page",
+        "attribution": "Shipyard offering; not a personal mandate",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/lyam-last-77a97821b",
+    "gojiberryDirectoryId": 931040590,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Listed by Heesen in its Monaco sales team, connecting owners and brokers with the Dutch yard. Available new-build projects have appointed interior designers. Clarify an American owner’s living requirements within the yard’s actual customization scope.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Lyam Last · Heesen",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Manager",
+    "excerpt": "Listed by Heesen in its Monaco sales team, connecting owners and brokers with the Dutch yard. Available new-build projects have appointed interior designers.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/lyam-last-77a97821b"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.heesenyachts.com/contact/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-15653375",
+    "name": "Antoine Larricq",
+    "company": "Fraser",
+    "role": "Sales Broker",
+    "location": "Monaco",
+    "priority": "Research",
+    "commercial": "Former captain with documented new-build transactions and repeat owner clients across multiple yards.",
+    "decision": "Owner advice on purchase and new construction.",
+    "ryan": "Interior usability and scope decisions grounded in actual onboard life.",
+    "usEvidence": "International clientele documented; American-client connection still unverified.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/antoine-larricq/"
+      }
+    ],
+    "listings": [
+      {
+        "title": "BOMBAY · Benetti · 50m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/antoine-larricq/",
+        "detail": "2016 yacht, 2026 refit shown; €19.5m.",
+        "clientDetail": "2016 yacht, 2026 refit shown; €19.5m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/antoine-larricq-7bb2aa5",
+    "gojiberryDirectoryId": 15653375,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Former captain with documented new-build transactions and repeat owner clients across multiple yards. Interior usability and scope decisions grounded in actual onboard life.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Antoine Larricq · Fraser",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Former captain with documented new-build transactions and repeat owner clients across multiple yards.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/antoine-larricq-7bb2aa5"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/antoine-larricq/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-155917134",
+    "name": "Dennis Frederiksen",
+    "company": "Fraser",
+    "role": "Sales Broker",
+    "location": "Monaco",
+    "priority": "Research",
+    "commercial": "Former captain and engineer working on new builds and pre-owned yachts; current portfolio includes Dutch builds and Project Master.",
+    "decision": "Buyer advice, vessel selection and transaction.",
+    "ryan": "Evaluate interior change potential before acquisition, without assuming listed boats need redesign.",
+    "usEvidence": "US-owner link not yet verified; shared Project Master portfolio with US-based colleague is account context only.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/dennis-frederiksen/"
+      }
+    ],
+    "listings": [
+      {
+        "title": "PICK UP · Sanlorenzo · 46m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/dennis-frederiksen/",
+        "detail": "2011 yacht, 2025 refit shown; €13.5m.",
+        "clientDetail": "2011 yacht, 2025 refit shown; €13.5m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      },
+      {
+        "title": "PROJECT MASTER · Icon · 70m",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/dennis-frederiksen/",
+        "detail": "2027 project; €99.5m.",
+        "clientDetail": "2027 project; €99.5m.",
+        "status": "Public listing observed",
+        "attribution": "Named broker portfolio",
+        "checked": "2026-12-02"
+      }
+    ],
+    "profile": "https://www.linkedin.com/in/dennis-frederiksen-9a627144",
+    "gojiberryDirectoryId": 155917134,
+    "recordType": "Person",
+    "segment": "Brokerage",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Former captain and engineer working on new builds and pre-owned yachts; current portfolio includes Dutch builds and Project Master. Evaluate interior change potential before acquisition, without assuming listed boats need redesign.",
+    "listingGap": "Published listings/projects checked 2 Dec 2026; availability and open interior scope require confirmation.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Dennis Frederiksen · Fraser",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Sales Broker",
+    "excerpt": "Former captain and engineer working on new builds and pre-owned yachts; current portfolio includes Dutch builds and Project Master.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/dennis-frederiksen-9a627144"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://www.fraseryachts.com/en/offices-and-people/monaco-yacht-brokerage/sales-and-purchase/sales-broker/dennis-frederiksen/"
+      }
+    ]
+  },
+  {
+    "id": "sales-exp-28400118",
+    "name": "Jordan Waugh",
+    "company": "Benetti",
+    "role": "Area Sales Manager — Monaco",
+    "location": "Monaco",
+    "priority": "Research",
+    "commercial": "Benetti names him as its Monaco sales contact. Relevant European counterpart to North America sales; coordinate the account through Benjamin before parallel outreach.",
+    "decision": "Owner/new-build sales discussions.",
+    "ryan": "American living brief and interior decision coordination where an actual US-owner project exists.",
+    "usEvidence": "Monaco role verified; individual US-client relationship not established.",
+    "sources": [
+      {
+        "label": "Official role and commercial context",
+        "href": "https://benettiyachts.com/contacts/"
+      }
+    ],
+    "listings": [],
+    "profile": "https://www.linkedin.com/in/yachts",
+    "gojiberryDirectoryId": 28400118,
+    "recordType": "Person",
+    "segment": "Shipyard / Refit",
+    "relationship": "New prospect; no prior personal relationship verified.",
+    "connection": "Not checked",
+    "verification": "Official role checked; LinkedIn sourced via Gojiberry",
+    "checked": "2026-12-02",
+    "clientSummary": "Benetti names him as its Monaco sales contact. Relevant European counterpart to North America sales; coordinate the account through Benjamin before parallel outreach. American living brief and interior decision coordination where an actual US-owner project exists.",
+    "listingGap": "No personally attributed current listing verified.",
+    "content": "Start with a specific owner-briefing discussion. Use the published IYG interview to substantiate Ryan’s past US-market work; configurator only when ready and relevant to a real decision.",
+    "review": "Do you know this person, and is this the right account contact?",
+    "next": "Review fit and prior relationship with Ryan; no outreach sent.",
+    "channel": "Sales",
+    "kind": "Contact",
+    "title": "Jordan Waugh · Benetti",
+    "owner": "Ryan",
+    "status": "Needs approval",
+    "version": 1,
+    "sales": true,
+    "forWho": "Area Sales Manager — Monaco",
+    "excerpt": "Benetti names him as its Monaco sales contact. Relevant European counterpart to North America sales; coordinate the account through Benjamin before parallel outreach.",
+    "assets": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/yachts"
+      },
+      {
+        "label": "Official role and commercial context",
+        "href": "https://benettiyachts.com/contacts/"
+      }
+    ]
   }
 ];

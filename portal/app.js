@@ -258,7 +258,7 @@
     return `<div class="slide text"><span></span><span class="hl">${esc(s.headline)}</span><span class="ft">${esc(s.body || "")}</span></div>`;
   }
   const sheet = (name, subt, body) => `<div class="sheet"><div class="by"><i>${esc(name[0])}</i><span><b>${esc(name)}</b><span>${esc(subt)}</span></span></div><div class="sheet-b">${esc(body)}</div></div>`;
-  const connectionLabel = i => /^Already connected/.test(i.connection) ? "Connected" : /^Invitation/.test(i.connection) ? "Invitation pending" : "Not yet connected";
+  const connectionLabel = i => /^Already connected/.test(i.connection) ? "Connected" : /^Invitation/.test(i.connection) ? "Invitation pending" : i.connection === "Not checked" ? "Connection to check" : "Not yet connected";
   function salesPage() {
     const people = items().filter(i=>i.sales && i.recordType === "Person");
     const selected = people.filter(i=>[i.name,i.company,i.role,i.clientSummary].join(" ").toLowerCase().includes(salesQuery.toLowerCase())).sort((a,b)=>(a.name==="Luis Perez"?-1:b.name==="Luis Perez"?1:0) || a.company.localeCompare(b.company) || a.name.localeCompare(b.name));

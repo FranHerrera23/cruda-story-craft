@@ -60,6 +60,21 @@ function reviewLibrary() {
   } catch { return null; }
 }
 const library = reviewLibrary();
+function nextArticleReviewItems() {
+  try {
+    const articles = JSON.parse(process.env.M2D_NEXT_ARTICLES || "[]");
+    if (!Array.isArray(articles)) return [];
+    return articles.filter((a: any) => Number.isInteger(a.number) && a.number >= 13 && a.number <= 16 && typeof a.title === "string" && typeof a.subtitle === "string" && /^[\w-]{20,}$/.test(a.driveId)).map((a: any) => ({
+      id: `article-next-${a.number}-v2`, channel: "Website", kind: "Article",
+      story: `D${a.number - 12}`, series: "December · New articles",
+      title: a.title, owner: "Ryan", status: "Needs approval", version: 2,
+      reviewStage: "first", excerpt: a.subtitle,
+      why: "New article for your first feedback round. Read the full manuscript and the Notes for Ryan at the end, then leave your comments or approve this version. These articles are not published yet.",
+      assets: [{ label: "Read manuscript + questions", href: `https://drive.google.com/file/d/${a.driveId}/view` }],
+    }));
+  } catch { return []; }
+}
+const nextArticleReviews = nextArticleReviewItems();
 const publishedArticles: Record<string, any> = {
   "article-b01-v3": { url: "https://www.m2develop.com/stories/what-it-takes-to-make-it-yours/", at: "2026-11-30" },
   "article-b02-v3": { url: "https://www.m2develop.com/stories/from-finishing-touch-to-second-chapter/", at: "2026-11-30" },
@@ -337,7 +352,7 @@ export const m2d = {
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-11-30T18:50:00Z",
+  updatedAt: "2026-12-01T12:35:00Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",
@@ -348,7 +363,7 @@ export const m2d = {
     LinkedIn: { label: "LinkedIn / X", blurb: "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },
     X: { label: "Earlier X posts", blurb: "Earlier X posts and feedback. New X versions are paired with their LinkedIn posts in LinkedIn / X." },
     "Hull Notes": { blurb: "Your newsletter, sent from Beehiiv to your list. The show issue goes out the Friday of show week." },
-    Website: { label: "Articles", blurb: articleReviews.length ? "Read each current article, then approve it or request changes here." : "Articles on m2develop.com/stories and the case studies." },
+    Website: { label: "Articles", blurb: nextArticleReviews.length ? "Four new December articles are ready for your first feedback round. Each manuscript includes a short Notes for Ryan section. Earlier articles and their review history remain below." : articleReviews.length ? "Read each current article, then approve it or request changes here." : "Articles on m2develop.com/stories and the case studies." },
   },
   scope: {
     title: "Build, agreed 31 August",
@@ -403,6 +418,7 @@ export const m2d = {
       askHow: "A reply by email or a ten-minute voice note is enough. Send it to fran@thecruda.com." },
     { id: "cases", channel: "Website", kind: "Input", title: "Five case studies: one 45 minute call per project", owner: "Ryan", status: "Needs input", version: 1,
       why: "The case studies and the next articles come from these conversations. You talk, we write. Open since 13 October.", askHow: "Reply to Fran with five times that work for you, one per project." },
+    ...nextArticleReviews,
     ...articleReviews,
     { id: "a-two-oceans", channel: "Website", kind: "Article", title: "One yacht, two oceans", date: "2026-10-19", owner: null, status: "Live", version: 1, story: "two-oceans", assets: [{ label: "Read the article", href: "https://www.m2develop.com/stories/one-yacht-two-oceans/" }], result: "Read at month end" },
     { id: "a-own", channel: "Website", kind: "Article", title: "How do you make a luxury yacht feel like your own?", date: "2026-10-12", owner: null, status: "Live", version: 1, assets: [{ label: "Read the article", href: "https://www.m2develop.com/stories/make-a-yacht-feel-like-your-own/" }] },

@@ -57,7 +57,21 @@ function reviewLibrary() {
     if (!Array.isArray(library.articles) || library.articles.length !== 12 || !Array.isArray(library.carousels) || library.carousels.length !== 14) return null;
     if (!library.articles.every((a: any) => /^[BM]0[1-8]$/.test(a.code) && /^[\w-]{20,}$/.test(a.articleDriveId) && typeof a.linkedin === "string" && typeof a.x === "string")) return null;
     if (!library.carousels.every((a: any) => /^[\w-]{20,}$/.test(a.driveId))) return null;
-    return library;
+    // Later review packages keep new manuscripts and their decisions separate from earlier versions.
+    let revisions;
+    try {
+      revisions = JSON.parse(process.env.M2D_MANUSCRIPT_REVISIONS || "{}");
+    } catch {
+      return library;
+    }
+    if (!revisions || typeof revisions !== "object") return library;
+    return {
+      ...library,
+      articles: library.articles.map((article: any) => ({
+        ...article,
+        ...revisions[article.code],
+      })),
+    };
   } catch { return null; }
 }
 const library = reviewLibrary();
@@ -91,8 +105,8 @@ const articleReviews = library ? library.articles.map((a: any) => ({
   reviewStage: a.reviewStage || "first",
   publication: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`],
   excerpt: a.subtitle || "Read the revised manuscript below, then approve this article or request changes. Each article has its own decision.",
-  why: "This is the rewritten version. Earlier decisions remain in the history and do not approve this manuscript.",
-  assets: [{ label: "Read manuscript", href: `https://drive.google.com/file/d/${a.articleDriveId}/view` },
+  why: a.reviewNote || "This is the rewritten version. Earlier decisions remain in the history and do not approve this manuscript.",
+  assets: [{ label: "Read manuscript", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : [])],
 })) : articleReviewItems();
 const scheduledLinkedIn: Record<string, any> = {
@@ -124,8 +138,8 @@ const socialReviews = library ? library.articles.map((a: any) => ({
   reviewStage: a.reviewStage || "first",
   post: a.linkedin, xPost: a.x,
   publicationSchedule: scheduledLinkedIn[`social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`],
-  why: "Review both versions here. Approval covers the LinkedIn post and its X version. We publish two per week, after the accompanying article is approved and live, with a cleared project photograph and the public article link.",
-  assets: [...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : []), { label: "Read accompanying article", href: `https://drive.google.com/file/d/${a.articleDriveId}/view` },
+  why: "Review both versions here. Approval covers the LinkedIn post and its X version. Once approved, the two posts accompany the article on its publication day.",
+  assets: [...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : []), { label: "Read accompanying article", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(a.linkedinUrl ? [{ label: "Read revised LinkedIn", href: a.linkedinUrl }, { label: "Read revised X", href: a.xUrl }] : a.socialDriveId ? [{ label: "Open LinkedIn + X document", href: `https://drive.google.com/file/d/${a.socialDriveId}/view` }] : [])],
 })) : [];
 const scheduledCarousels: Record<string, any> = {

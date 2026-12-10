@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 import { brotliDecompressSync } from 'node:zlib';
-import { m2dSales } from './m2d-sales';
+import { salesAsOf, salesItems } from './m2d-sales-directory';
 // M2Develop review library. Draft copy and Drive IDs stay in deployment configuration.
 const STRATEGY_PDF = "https://drive.google.com/file/d/1tJDbxw2zzMUZQbjRkDLvYfeQRzCQNG_V/view";
 const IG_FOLDER = "https://drive.google.com/drive/folders/1kBa9RjNErZB7mWZ-UmRA_fuR9HOWWXtJ";
@@ -423,6 +423,7 @@ function numberEditorialItems(items: any[]) {
 }
 
 export const m2d = {
+  salesAsOf,
   slug: "m2d",
   name: "M2Develop",
   clients: ["Ryan"],
@@ -458,7 +459,7 @@ export const m2d = {
     { value: "Hull Notes", label: "Subscribers and opens, read from the first issue onward." },
   ],
   items: numberEditorialItems([
-    ...m2dSales,
+    ...salesItems,
     ...socialReviews,
     ...carouselReviews,
     { id: "car-all", channel: "Instagram", kind: "Carousels", forWho: "For owners and brokers", title: "Earlier carousel folder and feedback", owner: "Fran", status: library ? "On hold" : "Needs approval", version: 1,

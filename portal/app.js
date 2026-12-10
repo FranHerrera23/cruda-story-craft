@@ -4,6 +4,7 @@
   const ACC = window.PORTAL_ACCOUNTS;
   let events = [];
   let salesQuery = "";
+  let salesFilter = "all";
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const viewer = P.viewer;
   let acct = P.team ? Object.keys(ACC)[0] : P.account, route = P.team ? "studio" : (location.hash === "#sales" && ACC[P.account]?.items.some(i=>i.sales) ? "ch:Sales" : "overview"), queue = [], toastTimer = null, skipAnim = false;
@@ -265,21 +266,68 @@
     return `<div class="slide text"><span></span><span class="hl">${esc(s.headline)}</span><span class="ft">${esc(s.body || "")}</span></div>`;
   }
   const sheet = (name, subt, body) => `<div class="sheet"><div class="by"><i>${esc(name[0])}</i><span><b>${esc(name)}</b><span>${esc(subt)}</span></span></div><div class="sheet-b">${esc(body)}</div></div>`;
-  const connectionLabel = i => /^Already connected/.test(i.connection) ? "Connected" : /^Invitation/.test(i.connection) ? "Invitation pending" : i.connection === "Not checked" ? "Connection to check" : "Not yet connected";
+  const outreachLabels = {
+    meeting: "Meeting accepted · time unconfirmed",
+    replied: "Replied",
+    sent: "Personal message sent",
+    inbound: "Incoming introduction",
+    invited: "Connection invitation only",
+    research: "No personal outreach recorded",
+  };
+  const connectionLabels = {
+    connected: "Connected on LinkedIn", pending: "Connection invitation pending",
+    not_accepted: "Connection not accepted", unresolved: "LinkedIn identity unverified",
+    unknown: "Connection status unconfirmed",
+  };
+  const salesViews = [
+    ["all", "All people", () => true],
+    ["contacted", "Contacted", i => ["sent","replied","meeting"].includes(i.outreachStage)],
+    ["replied", "Replied", i => ["replied","meeting"].includes(i.outreachStage)],
+    ["meeting", "Meeting accepted", i => i.outreachStage === "meeting"],
+    ["invited", "Invitation only", i => i.outreachStage === "invited"],
+    ["inbound", "Incoming introductions", i => i.outreachStage === "inbound"],
+  ];
+  const salesRank = {meeting: 0, replied: 1, sent: 2, inbound: 3, invited: 4, research: 5};
+  const connectionLabel = i => connectionLabels[i.connectionState] || i.connection || "";
+  function personCard(i) {
+    const link = i.profile || i.profileSearch;
+    const why = i.fit || i.clientSummary || i.commercial;
+    return `<article class="sales-person"><div class="sales-person-who">
+      <h2><a href="#item:${esc(i.id)}" data-go="item:${esc(i.id)}">${esc(i.name)}</a></h2>
+      <p>${esc([i.clientRole || i.role,i.company].filter(Boolean).join(" · "))}</p>
+      ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${i.profile ? "LinkedIn profile" : "Search LinkedIn"} ↗</a>` : ""}
+    </div><div class="sales-person-context">
+      <p class="sales-stage"><strong>${esc(outreachLabels[i.outreachStage] || "Research record")}</strong>${connectionLabel(i) ? `<span>${esc(connectionLabel(i))}</span>` : ""}</p>
+      ${i.activityNote ? `<p>${esc(i.activityNote)}</p>` : ""}
+      ${why ? `<p><b>Why this contact</b> ${esc(why)}</p>` : ""}
+      ${(i.listings||[]).length ? `<details><summary>Yachts and projects (${i.listings.length})</summary><ul class="sales-yachts">${i.listings.map(l=>`<li><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a><small>${esc(l.clientDetail || l.detail)}${/histor|sold|show/i.test(l.status||"") ? ` · ${esc(l.status)}` : ""}</small></li>`).join("")}</ul></details>` : ""}
+    </div></article>`;
+  }
   function salesPage() {
-    const people = items().filter(i=>i.sales && i.recordType === "Person");
-    const selected = people.filter(i=>[i.name,i.company,i.role,i.clientSummary].join(" ").toLowerCase().includes(salesQuery.toLowerCase())).sort((a,b)=>(a.name==="Luis Perez"?-1:b.name==="Luis Perez"?1:0) || a.company.localeCompare(b.company) || a.name.localeCompare(b.name));
-    return shell("ch:Sales", `<section class="hero sales-hero"><h1>Sales</h1><p class="lead">The people we’re building relationships with for your new-build and refit work.</p><p>${people.filter(i=>i.connection.startsWith("Already connected")).length} connections confirmed · ${people.filter(i=>i.connection.startsWith("Invitation")).length} invitations last recorded as pending. Personal messages are being prepared for review.</p></section>
-    <section class="sales-controls"><form data-sales-search><label for="sales-search">Find a person or company</label><div class="btns"><input id="sales-search" name="q" type="search" value="${esc(salesQuery)}" placeholder="Name, company or role"><button class="btn pri" type="submit">Search</button></div></form></section>
-    <p class="dim">${selected.length} of ${people.length} people · Listings checked December 1, 2026</p>
-    <div class="sales-directory">${selected.map(i=>`<article class="sales-person"><div class="sales-person-who"><h2>${esc(i.name)}</h2><p>${esc(i.company)}<br><span class="dim">${esc(i.clientRole || i.role)}</span></p><small>${connectionLabel(i)}</small>${i.profile?`<a href="${esc(i.profile)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`:""}</div><div class="sales-person-context"><p>${esc(i.clientSummary || i.commercial)}</p>${(i.listings||[]).length?`<ul class="sales-yachts">${i.listings.map(l=>`<li><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a><small>${esc(l.clientDetail || l.detail)}${/histor|sold|show/i.test(l.status||"")?` · ${esc(l.status)}`:""}</small></li>`).join("")}</ul>`:""}</div></article>`).join("") || '<p class="empty">No matching people.</p>'}</div>`);
+    const people = items().filter(i => i.sales && i.recordType === "Person");
+    const available = !!A().salesAsOf;
+    const views = available ? salesViews : salesViews.slice(0, 1);
+    const active = views.find(([id]) => id === salesFilter) || views[0];
+    const query = salesQuery.toLowerCase();
+    const matches = people.filter(i => [i.name,i.company,i.clientRole,i.role,i.fit,i.clientSummary].some(v => v && v.toLowerCase().includes(query)));
+    const selected = matches.filter(active[2]).sort((a,b) =>
+      (salesRank[a.outreachStage] ?? 6) - (salesRank[b.outreachStage] ?? 6) || a.name.localeCompare(b.name));
+    return shell("ch:Sales", `<section class="hero sales-hero"><h1>Sales</h1>
+      <p class="lead">Your introductions, replies and meetings.</p>
+      <p>${available ? `Last reviewed ${esc(fmt(A().salesAsOf, {month:"long",day:"numeric",year:"numeric"}))}. Contacted counts people we personally messaged. A meeting is accepted when someone agrees to meet or speak. Scheduling is shown on each record.` : "Outreach history is unavailable. Saved research profiles are shown below."}</p></section>
+      <section class="sales-controls"><form data-sales-search><label for="sales-search">Find a person or company</label><div class="btns"><input id="sales-search" name="q" type="search" value="${esc(salesQuery)}" placeholder="Name, company or role"><button class="btn pri" type="submit">Search</button>${salesQuery ? '<button class="btn tx" type="button" data-sales-clear>Clear</button>' : ""}</div></form>
+      <div class="sales-filters" role="group" aria-label="Filter by outreach status">${views.map(([id,label,test]) => `<button type="button" class="btn sm ${id === active[0] ? "pri" : "ghost"}" data-sales-filter="${id}" aria-pressed="${id === active[0]}">${label} (${matches.filter(test).length})</button>`).join("")}</div></section>
+      <p class="dim" role="status">${selected.length} of ${people.length} people</p>
+      <div class="sales-directory">${selected.map(personCard).join("") || '<p class="empty">No people match this search and filter.</p>'}</div>`);
   }
   function salesProfile(it) {
     const section = (title, text) => text ? `<section class="doc"><h2>${esc(title)}</h2><p>${esc(text)}</p></section>` : "";
-    return `<section class="doc"><dl class="facts">${[["Company",it.company],["Role",it.role],["Location",it.location],["Verification",it.verification],["Relationship",it.relationship],["Connection",it.connection],["Evidence checked",it.checked]].filter(x=>x[1]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>
-    ${section("Commercial context",it.commercial)}${section("Decision they influence",it.decision)}${section("Relevant Ryan experience",it.ryan)}
-    <section class="doc"><h2>Listings and projects</h2>${(it.listings||[]).map(l=>`<article class="sales-listing"><h3><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></h3><p>${esc(l.detail)}</p><p class="dim">${esc(l.status)} · ${esc(l.attribution)} · Checked ${esc(l.checked)}</p></article>`).join("")}${it.listingGap?`<p>${esc(it.listingGap)}</p>`:""}</section>
-    ${section("First useful content or topic",it.content)}${section("Ryan’s review",it.review)}${section("Next step",it.next)}${section("Approach development",it.strategyStage)}`;
+    const facts = [["Company",it.company],["Role",it.clientRole || it.role],["Location",it.location],["LinkedIn connection",connectionLabel(it)],["Outreach",outreachLabels[it.outreachStage]]];
+    return `<section class="doc"><dl class="facts">${facts.filter(x=>x[1]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>
+    ${section("Conversation",it.activityNote)}${section("Why this contact",it.fit || it.clientSummary || it.commercial)}
+    ${section("Decision they influence",it.decision)}
+    ${(it.listings||[]).length ? `<section class="doc"><h2>Listings and projects</h2>${it.listings.map(l=>`<article class="sales-listing"><h3><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></h3><p>${esc(l.detail)}</p><p class="dim">${esc(l.status)} · ${esc(l.attribution)} · Checked ${esc(l.checked)}</p></article>`).join("")}</section>` : ""}
+    ${section("Discussion topic",it.content)}${section("Ryan’s review",it.review)}`;
   }
 
   function preview(it) {
@@ -474,6 +522,7 @@
   }
 
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-sales-clear]")) { salesQuery = ""; render(false); return; }
     const sf = e.target.closest("[data-sales-filter]");
     if (sf) { salesFilter = sf.dataset.salesFilter; render(false); return; }
     const g = e.target.closest("[data-go]");

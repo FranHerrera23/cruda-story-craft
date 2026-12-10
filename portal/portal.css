@@ -377,3 +377,8 @@ html[data-dir="prev"]::view-transition-new(root) { animation-name: vt-in-l; }
 .sales-hero{padding-bottom:24px}.sales-hero p:not(.lead){max-width:760px;color:var(--muted,#777);font-size:15px}
 .sales-directory{margin:24px 0 64px}.sales-person{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr);gap:40px;padding:28px 0;border-top:1px solid #e6e4e0}.sales-person h2{font-size:22px;margin:0 0 8px}.sales-person p{font-size:16px;line-height:1.55;margin:0 0 12px}.sales-person-who small{display:block;color:#777;font-size:13px;margin:12px 0 8px}.sales-person-who>a{font-size:14px}.sales-yachts{list-style:none;padding:0;margin:16px 0 0}.sales-yachts li{margin:0 0 12px;font-size:15px}.sales-yachts small{display:block;color:#777;font-size:13px;line-height:1.5;margin-top:3px}.sales-controls{margin-bottom:20px}.sales-controls input{max-width:440px;width:100%;min-width:0}
 @media(max-width:640px){.sales-person{grid-template-columns:1fr;gap:14px;padding:24px 0}.sales-person-who p{margin-bottom:6px}.sales-person-who small{display:inline-block;margin:4px 16px 4px 0}.sales-controls .btns{display:flex}.sales-hero h1{font-size:42px}}
+
+.sales-stage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px; }
+.sales-stage span { color: var(--grey); font-size: 14px; }
+.sales-person-who h2 a { color: inherit; text-underline-offset: 3px; }
+.sales-person-context summary { cursor: pointer; }

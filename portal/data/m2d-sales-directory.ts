@@ -16,14 +16,21 @@ type SalesPerson = {
   outreachStage: OutreachStage
 }
 type Directory = { asOf: string; people: SalesPerson[] }
+type StoredPerson = Partial<SalesPerson> & Pick<SalesPerson, 'connectionState' | 'outreachStage'> & { linkedinSlug?: string }
 
 function loadDirectory(): Directory | undefined {
   const packet = process.env.M2D_SALES_DIRECTORY
   if (!packet) return
   try {
-    const parsed: Directory = JSON.parse(brotliDecompressSync(Buffer.from(packet, 'base64')).toString('utf8'))
+    const parsed: { asOf: string; people: StoredPerson[] } = JSON.parse(brotliDecompressSync(Buffer.from(packet, 'base64')).toString('utf8'))
     if (!Array.isArray(parsed.people) || !parsed.asOf) throw Error('Invalid sales directory')
-    return { ...parsed, people: parsed.people.map(person => ({ ...person, fit: person.fit || topics[person.topic] })) }
+    const people = parsed.people.map(({ linkedinSlug, ...person }) => {
+      const id = person.id || (linkedinSlug && 'sales-' + linkedinSlug)
+      if (!id) throw Error('Missing person ID')
+      const profile = linkedinSlug ? 'https://www.linkedin.com/in/' + encodeURIComponent(linkedinSlug) + '/' : person.profile
+      return { ...person, id, ...(profile ? { profile } : {}), fit: person.fit || topics[person.topic] }
+    })
+    return { asOf: parsed.asOf, people }
   } catch {
     console.error('M2D Sales directory could not be opened.')
   }

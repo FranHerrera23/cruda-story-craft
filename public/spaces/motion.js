@@ -9,6 +9,7 @@ window.CrudaMotion = (() => {
  const galleryStates = new WeakMap();
  const arrival = document.getElementById('arrival');
  let lenis, revealObserver, arrivalFinished = false, arrivalClosing = false;
+ let arrivalExitTimer;
  let scrollFrame = 0;
 
  function animate(element, frames, options = {}) {
@@ -31,41 +32,50 @@ window.CrudaMotion = (() => {
 
  function releaseArrival() {
   window.releaseArrival();
-  clearTimeout(window.arrivalFallback);
+ }
+ window.addEventListener('arrival:released', () => {
   arrivalFinished = true;
-  arrival.getAnimations({subtree: true}).forEach(animation => animation.cancel());
+  clearTimeout(arrivalExitTimer);
   resumeScroll();
   lenis?.resize();
- }
- function revealHero() {
-  animate(document.querySelector('.hero-image'), [{transform:'scale(1.09)'},{transform:'scale(1)'}], {duration:2000});
-  const items = [document.querySelector('.hero .eyebrow'), ...document.querySelectorAll('.hero-line > span'), document.querySelector('.hero-body'), document.querySelector('.hero .button')];
-  items.forEach((el, i) => animate(el, [{opacity:0,transform:`translateY(${el.parentElement.classList.contains('hero-line')?'110%':'22px'})`},{opacity:1,transform:'translateY(0)'}], {duration:1150,delay:i*105,fill:'backwards'}));
-  animate(document.querySelector('.site-header'), [{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}], {duration:900,delay:250,fill:'backwards'});
-  animate(document.querySelector('.hero-footer'), [{opacity:0},{opacity:1}], {duration:1000,delay:600,fill:'backwards'});
- }
- async function closeArrival(skip = false) {
+ });
+ function closeArrival(skip = false) {
   if (arrivalFinished) return;
   if (skip || reduced.matches) { releaseArrival(); return; }
   if (arrivalClosing) return;
   arrivalClosing = true;
-  animate(arrival.querySelector('.arrival-inner'), [{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-28px)'}], {duration:350,fill:'forwards'});
-  // The opening and hero choreography overlap, so arrival feels continuous.
-  revealHero();
-  await animate(arrival, [{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}], {duration:1000,delay:120,fill:'forwards'});
-  releaseArrival();
+  // One state controls the veil and the hero, including CSS-only fallbacks.
+  root.classList.add('arrival-opening');
+  arrivalExitTimer = setTimeout(releaseArrival, 1350);
  }
+ arrival.addEventListener('transitionend', event => {
+  if (event.target === arrival && event.propertyName === 'opacity' && arrivalClosing && !arrivalFinished) releaseArrival();
+ });
  async function enter() {
   if (!root.classList.contains('is-arriving')) { arrivalFinished = true; return; }
-  document.querySelectorAll('body > header, body > main, body > footer').forEach(el => {el.inert = true; el.setAttribute('data-arrival-inert','');});
-  animate(arrival.querySelector('.arrival-inner'), [{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}], {duration:700});
+  document.querySelectorAll('body > header, body > main, body > footer').forEach(el => {
+   if (!el.inert) { el.inert = true; el.setAttribute('data-arrival-inert',''); }
+  });
   const hero = document.querySelector('.hero-image');
   const ready = Promise.allSettled([hero.decode(), document.fonts.ready]);
-  await Promise.all([Promise.race([ready,pause(2400)]), pause(Math.max(0,1150-(performance.now()-(window.arrivalStarted || 0))))]);
+  const brandReady = Promise.allSettled([arrival.querySelector('img').decode(), document.fonts.ready]);
+  await Promise.race([brandReady, pause(1200)]);
+  if (arrivalFinished || !root.classList.contains('is-arriving')) return;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  if (arrivalFinished || !root.classList.contains('is-arriving')) return;
+  const brand = arrival.querySelector('.arrival-inner');
+  const presented = new Promise(resolve => {
+   const finish = () => { clearTimeout(fallback); brand.removeEventListener('transitionend', onEnd); resolve(); };
+   const onEnd = event => { if (event.target === brand && event.propertyName === 'opacity') finish(); };
+   const fallback = setTimeout(finish, 1000);
+   brand.addEventListener('transitionend', onEnd);
+   root.classList.add('arrival-presented');
+  });
+  // Reading time begins when the brand finishes appearing, not at navigation.
+  await Promise.all([presented.then(() => pause(1450)), Promise.race([ready, pause(2400)])]);
   closeArrival();
  }
  document.getElementById('skip-arrival').addEventListener('click', () => {closeArrival(true);document.querySelector('.hero .button').focus({preventScroll:true});});
- window.addEventListener('arrival:timeout', releaseArrival);
  window.addEventListener('pageshow', event => { if (event.persisted) {releaseArrival();lenis?.resize();} });
 
  function goTo(target) {

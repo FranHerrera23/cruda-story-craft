@@ -90,6 +90,25 @@ function nextArticleReviewItems() {
   } catch { return []; }
 }
 const nextArticleReviews = nextArticleReviewItems();
+
+function januaryEditorialReview() {
+  const raw = process.env.M2D_JANUARY_2027_REVIEW;
+  if (!raw) return [];
+  let packet;
+  try { packet = JSON.parse(raw); } catch { return []; }
+  const { article, plan } = packet || {};
+  if (!Array.isArray(article?.sections) || !Array.isArray(plan?.sections)) return [];
+  const review = { channel: "Website", owner: "Ryan", status: "Needs approval", version: 1, reviewStage: "first" };
+  return [
+    { ...review, id: "editorial-plan-jan27-v1", kind: "Editorial plan", title: plan.title,
+      reviewSections: plan.sections, why: "Approval applies to the calendar and channel cadence. Each article has its own review." },
+    { ...review, id: "article-next-17-v1", kind: "Article", series: "17 · For owners and captains",
+      title: article.title, excerpt: article.excerpt, why: article.why,
+      reviewSections: [...article.sections, { heading: "Source", links: [article.source] }] },
+  ];
+}
+const januaryReviews = januaryEditorialReview();
+
 const publishedArticles: Record<string, any> = {
   "article-b01-v3": { url: "https://www.m2develop.com/stories/what-it-takes-to-make-it-yours/", at: "2026-11-30" },
   "article-b02-v3": { url: "https://www.m2develop.com/stories/from-finishing-touch-to-second-chapter/", at: "2026-11-30" },
@@ -138,7 +157,7 @@ const socialReviews = library ? library.articles.map((a: any) => ({
   reviewStage: a.reviewStage || "first",
   post: a.linkedin, xPost: a.x,
   publicationSchedule: scheduledLinkedIn[`social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`],
-  why: "Review both versions here. Approval covers the LinkedIn post and its X version. Once approved, the two posts accompany the article on its publication day.",
+  why: "Review both versions here. Approval covers the LinkedIn post and its X version. Selected editions go out on the day their website article is published.",
   assets: [...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : []), { label: "Read accompanying article", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(a.linkedinUrl ? [{ label: "Read revised LinkedIn", href: a.linkedinUrl }, { label: "Read revised X", href: a.xUrl }] : a.socialDriveId ? [{ label: "Open LinkedIn + X document", href: `https://drive.google.com/file/d/${a.socialDriveId}/view` }] : [])],
 })) : [];
@@ -367,7 +386,7 @@ export const m2d = {
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-12-01T15:53:01Z",
+  updatedAt: "2026-12-10T10:52:26Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",
@@ -375,11 +394,11 @@ export const m2d = {
   channels: {
     Sales: { label: "SALES", blurb: "Account-based relationship development. Review each person’s commercial context, yacht evidence and connection status. All LinkedIn activity is from Ryan’s account, with no invitation notes. Messages are developed separately after review." },
     Instagram: { label: "IG Carousels", blurb: "Carousels 1–7 were approved on November 28 and are scheduled, starting November 30 and December 2. Carousels 8–14 await your first feedback round. All times below are Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
-    "IG Reels": { blurb: "Six videos from The Sanctuary Series. Open each Google Drive link, read the matching caption, then approve that reel or leave your comments. First feedback round pending. One reel per week after approval." },
-    LinkedIn: { label: "LinkedIn / X", blurb: "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },
+    "IG Reels": { blurb: "Six videos from The Sanctuary Series. Open each Google Drive link, read the matching caption, then approve that reel or leave your comments. First feedback round pending. Reels and carousels share the Instagram limit of two posts a week." },
+    LinkedIn: { label: "LinkedIn / X", blurb: januaryReviews.length ? "One post on each channel in a usual week, on the day the lead article goes live. A second post on either channel is optional with your agreement, up to two per channel per week." : "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },
     X: { label: "Earlier X posts", blurb: "Earlier X posts and feedback. New X versions are paired with their LinkedIn posts in LinkedIn / X." },
     "Hull Notes": { blurb: "Your newsletter, sent from Beehiiv to your list. The show issue goes out the Friday of show week." },
-    Website: { label: "Articles", blurb: nextArticleReviews.length ? "Four new December articles are ready for your first feedback round. Each manuscript includes a short Notes for Ryan section. Earlier articles and their review history remain below." : articleReviews.length ? "Read each current article, then approve it or request changes here." : "Articles on m2develop.com/stories and the case studies." },
+    Website: { label: "Articles", links: januaryReviews.length ? [{ label: "Review the editorial plan through January", go: "item:editorial-plan-jan27-v1" }] : [], blurb: nextArticleReviews.length ? "Four new December articles are ready for your first feedback round. Each manuscript includes a short Notes for Ryan section. Earlier articles and their review history remain below." : articleReviews.length ? "Read each current article, then approve it or request changes here." : "Articles on m2develop.com/stories and the case studies." },
   },
   scope: {
     title: "Build, agreed 31 August",
@@ -435,6 +454,7 @@ export const m2d = {
       askHow: "A reply by email or a ten-minute voice note is enough. Send it to fran@thecruda.com." },
     { id: "cases", channel: "Website", kind: "Input", title: "Five case studies: one 45 minute call per project", owner: "Ryan", status: "Needs input", version: 1,
       why: "The case studies and the next articles come from these conversations. You talk, we write. Open since 13 October.", askHow: "Reply to Fran with five times that work for you, one per project." },
+    ...januaryReviews,
     ...nextArticleReviews,
     ...articleReviews,
     { id: "a-two-oceans", channel: "Website", kind: "Article", title: "One yacht, two oceans", date: "2026-10-19", owner: null, status: "Live", version: 1, story: "two-oceans", assets: [{ label: "Read the article", href: "https://www.m2develop.com/stories/one-yacht-two-oceans/" }], result: "Read at month end" },

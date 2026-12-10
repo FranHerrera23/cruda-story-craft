@@ -8,7 +8,11 @@
   const viewer = P.viewer;
   let acct = P.team ? Object.keys(ACC)[0] : P.account, route = P.team ? "studio" : (location.hash === "#sales" && ACC[P.account]?.items.some(i=>i.sales) ? "ch:Sales" : "overview"), queue = [], toastTimer = null, skipAnim = false;
   if (!P.team && location.hash !== "#sales") {
-    try { const initial = decodeURIComponent(location.hash.slice(1)); if (["overview","ch:Instagram","ch:IG Reels","ch:LinkedIn","ch:Website","ch:Sales"].includes(initial)) route = initial; } catch {}
+    try {
+      const initial = decodeURIComponent(location.hash.slice(1));
+      const knownItem = ACC[acct]?.items.some(it => initial === "item:" + it.id);
+      if (knownItem || ["overview","ch:Instagram","ch:IG Reels","ch:LinkedIn","ch:Website","ch:Sales"].includes(initial)) route = initial;
+    } catch {}
   }
   const api = (method, body) => fetch(P.api + "?k=" + encodeURIComponent(P.key), { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
   const root = document.getElementById("root");
@@ -212,7 +216,7 @@
     if (c === "Sales") return salesPage();
     const its = items();
     c = navChannel(c);
-    const info = A().reviewHub && c === "Website" ? {blurb:"Articles and Hull Notes. Read and review each piece here."} : A().channels[c] || {};
+    const info = A().reviewHub && c === "Website" ? {links: A().channels[c]?.links, blurb:"Articles and Hull Notes. Read and review each piece here."} : A().channels[c] || {};
     const all = its.filter((i) => navChannel(i.channel) === c);
     const scheduled = all.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
     const archived = A().reviewHub ? all.filter(i => !i.publicationSchedule && i.status !== "Live" && (i.status === "On hold" || i.decided)) : [];
@@ -277,6 +281,11 @@
 
   function preview(it) {
     if (it.sales) return salesProfile(it);
+    if (it.reviewSections) return `<div class="doc">${it.reviewSections.map(section => [
+      section.heading ? `<h2>${esc(section.heading)}</h2>` : "",
+      ...(section.paragraphs || []).map(text => `<p>${esc(text)}</p>`),
+      ...(section.links || []).map(link => `<p>${aLink(link)}</p>`),
+    ].join("")).join("")}</div>`;
     const block = (label, body) => `<div class="tb"><p class="lbl">${label}</p><div class="tb-b">${esc(body)}</div></div>`;
     const sLine = (x, n) => `<li><span class="sn">${n}</span><span>${x.type === "photo" ? `<span class="dim">Photo · ${esc(x.photo)}</span>${x.caption ? `<br>${esc(x.caption)}` : ""}` : `${esc(x.headline || "")}${x.body ? `<br><span class="dim">${esc(x.body)}</span>` : ""}${x.photo ? `<br><span class="dim">Photo · ${esc(x.photo)}</span>` : ""}`}</span></li>`;
     if (it.kind === "Carousel" && it.caption && !it.slides) return block("Instagram caption", it.caption);

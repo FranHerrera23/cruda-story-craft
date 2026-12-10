@@ -7,7 +7,7 @@ document.querySelectorAll('a[href*="#"]').forEach(link => link.addEventListener(
   const target = document.getElementById(destination.hash.slice(1));
   if (!target) return;
   event.preventDefault();
-  history.pushState(null, '', destination.hash);
+  history.pushState(null, '', location.pathname+location.search+destination.hash);
   window.CrudaMotion.goTo(target);
 }));
 const header = document.querySelector('#site-header');
@@ -66,9 +66,10 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
   current=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/width)));
   title.textContent=slides[current].dataset.title;
   count.textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+  previous.setAttribute('aria-disabled',String(current===0));next.setAttribute('aria-disabled',String(current===slides.length-1));
  }
  function goTo(index) {
-  intended=(index+slides.length)%slides.length;
+  intended=Math.max(0,Math.min(slides.length-1,index));
   track.scrollTo({left:intended*track.clientWidth,behavior:reducedMotion.matches?'instant':'smooth'});
  }
  previous.addEventListener('click',()=>goTo(intended-1));
@@ -90,4 +91,23 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
  }
  new ResizeObserver(()=>{track.scrollTo({left:current*track.clientWidth,behavior:'instant'});}).observe(track);
  update();
+});
+
+// Native disclosure semantics remain intact; only its measured height is animated.
+document.querySelectorAll('.questions details').forEach(details=>{
+ const summary=details.querySelector('summary');let animation,expanded=details.open;
+ summary.addEventListener('click',event=>{
+  if(reducedMotion.matches || !details.animate)return;
+  event.preventDefault();
+  const start=details.getBoundingClientRect().height;
+  animation?.cancel();expanded=!expanded;
+  details.dataset.expanded=String(expanded);summary.setAttribute('aria-expanded',String(expanded));
+  details.open=true;
+  const end=expanded?details.getBoundingClientRect().height:summary.getBoundingClientRect().height+1;
+  details.style.overflow='hidden';
+  animation=details.animate([{height:`${start}px`},{height:`${end}px`}],{duration:420,easing:'cubic-bezier(.22,.68,0,1)'});
+  animation.onfinish=()=>{details.open=expanded;details.style.overflow='';animation=null;window.CrudaMotion?.resume();};
+ });
+ details.addEventListener('toggle',()=>{if(!animation){expanded=details.open;details.dataset.expanded=String(expanded);summary.setAttribute('aria-expanded',String(expanded));}});
+ reducedMotion.addEventListener('change',()=>{if(animation){animation.cancel();animation=null;details.open=expanded;details.style.overflow='';}});
 });

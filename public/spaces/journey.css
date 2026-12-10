@@ -1,0 +1,6 @@
+/* The same quiet veil joins both documents. No motion is required to navigate. */
+html::after{content:'';position:fixed;inset:0;z-index:200;background:#181e18;opacity:0;pointer-events:none;transition:opacity 440ms cubic-bezier(.4,0,.2,1)}
+html.journey-entering::after,html.journey-leaving::after{opacity:1}
+html.journey-leaving::after{pointer-events:auto}
+html.journey-restoring::after{transition:none}
+@media(prefers-reduced-motion:reduce){html::after{display:none;transition:none}}

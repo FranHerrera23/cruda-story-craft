@@ -76,12 +76,12 @@ window.CrudaMotion = (() => {
   closeArrival();
  }
  document.getElementById('skip-arrival').addEventListener('click', () => {closeArrival(true);document.querySelector('.hero .button').focus({preventScroll:true});});
- window.addEventListener('pageshow', event => { if (event.persisted) {releaseArrival();lenis?.resize();} });
+ window.addEventListener('pageshow', event => { if (event.persisted) {releaseArrival();lenis?.resize();requestAnimationFrame(()=>lenis?.scrollTo(scrollY,{immediate:true,force:true}));} });
 
  function goTo(target) {
   if (!arrivalFinished) releaseArrival();
-  if (lenis) lenis.scrollTo(target, {immediate:true});
-  else target.scrollIntoView({behavior:'instant'});
+  if (lenis) lenis.scrollTo(target.getBoundingClientRect().top+scrollY-document.querySelector('.site-header').offsetHeight-24, {duration:1.05,easing:t=>1-Math.pow(1-t,3)});
+  else target.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
  }
  document.addEventListener('keydown', event => {
@@ -138,16 +138,22 @@ window.CrudaMotion = (() => {
   }
   const request = ++state.request;
   const isCurrent = () => request === state.request;
-  image.getAnimations().forEach(animation=>animation.cancel());
   panel.setAttribute('aria-busy','true');state.status.textContent='';
   try {
    await preload(source);
    if (!isCurrent()) return false;
+   state.previous?.getAnimations().forEach(animation=>animation.cancel());
+   state.previous?.remove();
+   const previous=image.cloneNode();
+   previous.removeAttribute('id');previous.alt='';previous.setAttribute('aria-hidden','true');previous.className='scene-previous';
+   image.parentElement.append(previous);state.previous=previous;
    if(source.srcset) image.srcset=source.srcset;else image.removeAttribute('srcset');
    image.src=source.src;image.alt=source.alt;
    caption.textContent=text;
    commit?.();
-   await animate(image,[{opacity:.7},{opacity:1}],{duration:500});
+   await animate(previous,[{opacity:1},{opacity:0}],{duration:680});
+   previous.remove();
+   if(state.previous===previous)state.previous=null;
    return true;
   } catch {
    if(isCurrent()) state.status.textContent='This view could not be loaded. The previous view is still available. Please try again.';
@@ -162,5 +168,5 @@ window.CrudaMotion = (() => {
   configureScroll();setUpReveals();paintScroll();
  });
  configureScroll();setUpReveals();paintScroll();enter();
- return {goTo,swapImage,preload,stop:()=>lenis?.stop(),resume:resumeScroll,animate};
+ return {goTo,swapImage,preload,restoreScroll:y=>{if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else window.scrollTo({top:y,behavior:'instant'});},stop:()=>lenis?.stop(),resume:resumeScroll,animate};
 })();

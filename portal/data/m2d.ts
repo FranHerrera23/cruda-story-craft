@@ -102,7 +102,10 @@ function januaryEditorialReview() {
   const artwork = nextArticleReviews.find(item => item.id === "article-next-16-v2");
   return [
     { ...review, id: "editorial-plan-jan27-v1", kind: "Editorial plan", title: plan.title,
-      reviewSections: plan.sections, why: "Approval applies to the calendar and channel cadence. Each article has its own review." },
+      reviewSections: plan.sections,
+      ...(plan.locked ? { status: "Locked", owner: "Fran", reviewStage: undefined,
+        why: "Fran has locked the sequence. You can comment here on the plan and review each manuscript in its own entry." }
+        : { why: "Approval applies to the calendar and channel cadence. Each article has its own review." }) },
     { ...review, id: "article-next-17-v1", kind: "Article", series: "17 · For owners and captains",
       title: article.title, excerpt: article.excerpt, why: article.why,
       reviewSections: [...article.sections, { heading: "Source", links: [article.source] }] },
@@ -388,12 +391,37 @@ const reelReviews = [
   }
 ];
 
+function numberEditorialItems(items: any[]) {
+  const plan = items.find(item => item.kind === "Editorial plan");
+  if (plan?.status !== "Locked") return items;
+
+  const slots = new Map<string, { number: number; month: string }>();
+  for (const section of plan.reviewSections) {
+    for (const link of section.links || []) {
+      if (link.articleNumber) slots.set(link.go.slice(5), { number: link.articleNumber, month: section.editorialMonth });
+    }
+  }
+  const articleByStory = new Map<string, string>();
+  for (const article of items.filter(item => item.kind === "Article" && item.story)) {
+    articleByStory.set(article.story, article.id);
+    if (publishedArticles[article.id]) {
+      slots.set(article.id, { number: Number(article.story.slice(1)), month: "November 2026" });
+    }
+  }
+  return items.map(item => {
+    const id = item.kind === "LinkedIn + X" ? articleByStory.get(item.story) : item.id;
+    const slot = slots.get(id);
+    if (!slot) return item;
+    return { ...item, articleNumber: slot.number, series: `Article ${String(slot.number).padStart(2, "0")} · ${slot.month}` };
+  });
+}
+
 export const m2d = {
   slug: "m2d",
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-12-10T11:03:24Z",
+  updatedAt: "2026-12-10T14:39:11Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",
@@ -405,7 +433,7 @@ export const m2d = {
     LinkedIn: { label: "LinkedIn / X", blurb: januaryReviews.length ? "One post on each channel in a usual week, on the day the lead article goes live. A second post on either channel is optional with your agreement, up to two per channel per week." : "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },
     X: { label: "Earlier X posts", blurb: "Earlier X posts and feedback. New X versions are paired with their LinkedIn posts in LinkedIn / X." },
     "Hull Notes": { blurb: "Your newsletter, sent from Beehiiv to your list. The show issue goes out the Friday of show week." },
-    Website: { label: "Articles", links: januaryReviews.length ? [{ label: "Review the editorial plan through January", go: "item:editorial-plan-jan27-v1" }] : [], blurb: nextArticleReviews.length ? "Four new December articles are ready for your first feedback round. Each manuscript includes a short Notes for Ryan section. Earlier articles and their review history remain below." : articleReviews.length ? "Read each current article, then approve it or request changes here." : "Articles on m2develop.com/stories and the case studies." },
+    Website: { label: "Articles", links: januaryReviews.length ? [{ label: "Open the editorial calendar through January", go: "item:editorial-plan-jan27-v1" }] : [], blurb: nextArticleReviews.length ? "Four new December articles are ready for your first feedback round. Each manuscript includes a short Notes for Ryan section. Earlier articles and their review history remain below." : articleReviews.length ? "Read each current article, then approve it or request changes here." : "Articles on m2develop.com/stories and the case studies." },
   },
   scope: {
     title: "Build, agreed 31 August",
@@ -423,7 +451,7 @@ export const m2d = {
     { value: "1 November", label: "First monthly read: comments, saves and conversations started." },
     { value: "Hull Notes", label: "Subscribers and opens, read from the first issue onward." },
   ],
-  items: [
+  items: numberEditorialItems([
     ...m2dSales,
     ...socialReviews,
     ...carouselReviews,
@@ -469,5 +497,5 @@ export const m2d = {
     { id: "a-studios", channel: "Website", kind: "Article", title: "Two Studios, One Vision", date: "2026-10-09", owner: null, status: "Live", version: 1, assets: [{ label: "Read the article", href: "https://www.m2develop.com/stories/two-studios-one-vision/" }] },
     { id: "a-letter", channel: "Website", kind: "Article", title: "Are you building this to be looked at, or to be lived in?", date: "2026-10-07", owner: null, status: "Live", version: 1, assets: [{ label: "Read the article", href: "https://www.m2develop.com/stories/founder-letter/" }] },
 
-  ],
+  ]),
 };

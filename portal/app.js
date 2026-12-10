@@ -56,7 +56,8 @@
   }
   const canUndo = (it) => !it.publicationSchedule && !it.publication && !!(it.decided && (it.decided.who === viewer || team()));
   const canAct = (it) => it.owner === viewer || (team() && it.owner && isClient(it.owner));
-  const sortDate = (a, b) => ((a.date || "9999") + (a.at || "")).localeCompare((b.date || "9999") + (b.at || ""));
+  const sortDate = (a, b) => ((a.date || "9999") + (a.at || "")).localeCompare((b.date || "9999") + (b.at || ""))
+    || (a.articleNumber ?? Number.MAX_SAFE_INTEGER) - (b.articleNumber ?? Number.MAX_SAFE_INTEGER);
   const toApprove = (its) => its.filter((i) => i.status === "Needs approval" && canAct(i)).sort(sortDate);
   const toInput = (its) => its.filter((i) => i.status === "Needs input" && canAct(i)).sort(sortDate);
   const decidedHere = (its) => its.filter((i) => i.decided && i.decided.kind !== "sent");
@@ -79,6 +80,7 @@
     return `<span class="tick none" aria-hidden="true"></span>`;
   }
   function stateText(it) {
+    if (it.status === "Locked") return "Calendar locked";
     if (it.publicationSchedule) return it.publicationSchedule.network === "LinkedIn" ? "LinkedIn scheduled · X pending" : "Scheduled";
     if (it.status === "Live") return `Live`;
     if (it.status === "On hold") return `On hold`;
@@ -99,7 +101,8 @@
 
   /* one row, used everywhere */
   function row(it, opt = {}) {
-    const meta = it.publication ? `Published · ${fmt(it.publication.at, {month:"short",day:"numeric",year:"numeric"})}` : it.publicationSchedule ? `${it.publicationSchedule.network === "LinkedIn" ? "LinkedIn scheduled · X not scheduled" : "Scheduled"} · ${etStamp(Date.parse(it.publicationSchedule.at))} · Fort Lauderdale` : opt.meta ?? [opt.channel ? chLabel(it.channel) : null, when(it) || null].filter(Boolean).join(" · ");
+    const detail = it.publication ? `Published · ${fmt(it.publication.at, {month:"short",day:"numeric",year:"numeric"})}` : it.publicationSchedule ? `${it.publicationSchedule.network === "LinkedIn" ? "LinkedIn scheduled · X not scheduled" : "Scheduled"} · ${etStamp(Date.parse(it.publicationSchedule.at))} · Fort Lauderdale` : opt.meta ?? [opt.channel ? chLabel(it.channel) : null, when(it) || null].filter(Boolean).join(" · ");
+    const meta = [it.articleNumber ? esc(it.series) : "", detail].filter(Boolean).join(" · ");
     const right = opt.state ? `<span class="r-s ${it.owner === viewer && !it.decided ? "you" : ""}">${esc(stateText(it))}</span>` : "";
     return `<div class="r ${it.decided ? "is-done" : ""}">
       ${tick(it)}

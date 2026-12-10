@@ -24,6 +24,7 @@ const BASE = 'https://www.thecruda.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    { url: `${BASE}/spaces`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/narrative-sparring`, changeFrequency: 'weekly', priority: 0.8 },
     // Home
     {

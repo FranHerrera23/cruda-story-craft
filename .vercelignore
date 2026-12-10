@@ -1,0 +1,56 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.next
+tsconfig.tsbuildinfo
+
+# Env — nunca versionar secrets locales. Solo .env.example (versionable).
+.env
+.env.*
+!.env.example
+
+# Scripts · outputs de verificación (no versionar).
+scripts/.shots
+scripts/.lh
+scripts/.evidence
+scripts/.f30-shots
+scripts/.f57-shots
+scripts/.f57-thinking-shots
+scripts/.emigrar-shots
+scripts/.f52-home-cls
+scripts/.f52-lh
+scripts/.f54
+scripts/.f55-shots
+scripts/.f56-qa
+scripts/.f56-diff
+scripts/.f56-lh
+scripts/.diff
+.vercel
+
+# Private local reference renders and verification files.
+tmp/
+
+# Keep local reference materials and generated reports off deployments.
+output/
+.git/

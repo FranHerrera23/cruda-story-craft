@@ -38,10 +38,20 @@ const nextConfig = {
      public/p/{slug}/index.html. Fuera de nav y sitemap; noindex y
      contraseña opcional en middleware.ts. */
   async rewrites() {
-    return [{ source: '/p/:slug', destination: '/p/:slug/index.html' }]
+    return [
+      { source: '/spaces', destination: '/spaces/index.html' },
+      { source: '/spaces/residence', destination: '/spaces/residence/index.html' },
+      { source: '/p/:slug', destination: '/p/:slug/index.html' },
+    ]
   },
   async redirects() {
     return [
+      // CRUDA SPACES: preserve existing links after the specialty rename.
+      { source: '/visual', destination: '/spaces', permanent: true },
+      { source: '/visual/index.html', destination: '/spaces', permanent: true },
+      { source: '/visual-residence', destination: '/spaces/residence', permanent: true },
+      { source: '/visual-residence/index.html', destination: '/spaces/residence', permanent: true },
+      { source: '/visual/:path*', destination: '/spaces/:path*', permanent: true },
       // ============ Case studies → /work/{slug} (Task 2 + Task 3) ============
       // /clients/* y /resources/case-studies/* iban a /resources/case-studies
       // (cadena). Ahora TODAS apuntan directo a /work.

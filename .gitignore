@@ -46,3 +46,8 @@ scripts/.f56-qa
 scripts/.f56-diff
 scripts/.f56-lh
 scripts/.diff
+
+# Local deployment state and generated checks
+.vercel/
+tmp/
+.vercel

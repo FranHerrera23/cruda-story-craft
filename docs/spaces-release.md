@@ -10,4 +10,7 @@ This change restores that content under the user-approved SPACES name on top
 of commit 4d384b2, preserving the latest portal and main website.
 
 Scope: name, routes, canonical/social metadata, demo links and restored assets.
-Commercial content and existing pricing are preserved.
+Existing prices are preserved. The Connected Spaces scope is aligned to the
+approved 8 December offer: two connected spaces on one level, up to 30 seconds,
+scroll presentation, Full HD film and two social clips. The reconstructed
+plan image is excluded from the release to honor the confidentiality rule.

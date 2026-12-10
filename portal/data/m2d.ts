@@ -1,5 +1,6 @@
 /* eslint-disable */
 // @ts-nocheck
+import { brotliDecompressSync } from 'node:zlib';
 import { m2dSales } from './m2d-sales';
 // M2Develop review library. Draft copy and Drive IDs stay in deployment configuration.
 const STRATEGY_PDF = "https://drive.google.com/file/d/1tJDbxw2zzMUZQbjRkDLvYfeQRzCQNG_V/view";
@@ -95,7 +96,12 @@ function januaryEditorialReview() {
   const raw = process.env.M2D_JANUARY_2027_REVIEW;
   if (!raw) return [];
   let packet;
-  try { packet = JSON.parse(raw); } catch { return []; }
+  try {
+    const json = raw.startsWith("br:")
+      ? brotliDecompressSync(Buffer.from(raw.slice(3), "base64")).toString("utf8")
+      : raw;
+    packet = JSON.parse(json);
+  } catch { return []; }
   const { article, plan, social16 } = packet || {};
   if (!Array.isArray(article?.sections) || !Array.isArray(plan?.sections)) return [];
   const review = { channel: "Website", owner: "Ryan", status: "Needs approval", version: 1, reviewStage: "first" };

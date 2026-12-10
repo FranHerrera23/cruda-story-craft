@@ -96,15 +96,22 @@ function januaryEditorialReview() {
   if (!raw) return [];
   let packet;
   try { packet = JSON.parse(raw); } catch { return []; }
-  const { article, plan } = packet || {};
+  const { article, plan, social16 } = packet || {};
   if (!Array.isArray(article?.sections) || !Array.isArray(plan?.sections)) return [];
   const review = { channel: "Website", owner: "Ryan", status: "Needs approval", version: 1, reviewStage: "first" };
+  const artwork = nextArticleReviews.find(item => item.id === "article-next-16-v2");
   return [
     { ...review, id: "editorial-plan-jan27-v1", kind: "Editorial plan", title: plan.title,
       reviewSections: plan.sections, why: "Approval applies to the calendar and channel cadence. Each article has its own review." },
     { ...review, id: "article-next-17-v1", kind: "Article", series: "17 · For owners and captains",
       title: article.title, excerpt: article.excerpt, why: article.why,
       reviewSections: [...article.sections, { heading: "Source", links: [article.source] }] },
+    ...(artwork && social16?.linkedin && social16?.x ? [{
+      ...review, id: "social-next-16-v1", channel: "LinkedIn", kind: "LinkedIn + X",
+      title: artwork.title, story: artwork.story, post: social16.linkedin, xPost: social16.x,
+      why: "Review both drafts together. On the article’s publication day, its live link goes in the first LinkedIn comment and at the end of the X post.",
+      assets: [{ label: "Read accompanying article", go: "item:" + artwork.id }],
+    }] : []),
   ];
 }
 const januaryReviews = januaryEditorialReview();
@@ -386,7 +393,7 @@ export const m2d = {
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-12-10T10:52:26Z",
+  updatedAt: "2026-12-10T11:03:24Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",

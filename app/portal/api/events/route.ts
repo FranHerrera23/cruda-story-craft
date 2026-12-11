@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server'
 import { viewerForKey } from '../../../../portal/server/keys'
 import { accountsFor } from '../../../../portal/server/accounts'
-import { addEvent, listEvents, storeReady, type PortalEvent } from '../../../../portal/server/store'
+import { addEvent, listEvents, saveSalesReview, storeReady, type PortalEvent } from '../../../../portal/server/store'
 
 export const dynamic = 'force-dynamic'
 const NO_STORE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }
-const KINDS = new Set(['approve', 'changes', 'sent', 'note', 'undo'])
+const KINDS = new Set(['approve', 'changes', 'sent', 'note', 'undo', 'sales'])
 const ID = /^[A-Za-z0-9-]{8,64}$/
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status, headers: NO_STORE })
 
@@ -35,6 +35,37 @@ export async function POST(req: Request) {
   if (!ID.test(String(b?.id ?? ''))) return fail(400, 'Bad id.')
   const item = accounts[acct].items.find((i: any) => i.id === b.itemId)
   if (!item) return fail(404, 'This piece no longer exists.')
+  if (b.kind === 'sales') {
+    if (v.team || v.account !== 'm2d' || v.name !== 'Ryan' || !item.sales || item.recordType !== 'Person')
+      return fail(403, 'Only Ryan can decide on a contact.')
+    if (item.known || (b.ref && !ID.test(b.ref))) return fail(400, 'Review unavailable.')
+    if (!item.reviewVersion || b.reviewVersion !== item.reviewVersion)
+      return fail(409, 'The profile or introduction has changed.')
+    if (!['approve', 'draft', 'known', 'skip', 'handle', 'reset'].includes(b.decision))
+      return fail(400, 'Choose a review decision.')
+    const usesMessage = b.decision === 'approve' || b.decision === 'draft'
+    if (usesMessage && (!item.reviewMessage || item.known || item.connectionState !== 'connected'))
+      return fail(409, 'This contact is not available for an introduction.')
+    if (usesMessage && (typeof b.text !== 'string' || !b.text.trim() || b.text.length > 3000))
+      return fail(400, 'A complete message of up to 3,000 characters is required.')
+    const saved = await saveSalesReview({
+      id: b.id, acct, itemId: item.id, who: v.name, kind: 'sales',
+      decision: b.decision, reviewVersion: item.reviewVersion,
+      text: usesMessage ? b.text : undefined, ref: b.ref || undefined,
+      at: new Date().toISOString(),
+    })
+    if (!saved) return fail(409, 'A newer decision has already been saved.')
+    return NextResponse.json({ ok: true, event: saved }, { headers: NO_STORE })
+  }
+  if (item.channel === 'IG Reels' && item.owner === 'Fran' && b.kind !== 'note')
+    return fail(409, 'This video is waiting for a revision.')
+  if (item.captionSource && b.kind === 'approve') {
+    const history = await listEvents(acct)
+    const caption = history.find(e => e.id === item.captionSource && e.itemId === item.historyItemId && e.kind === 'changes' && e.who === 'Ryan')
+    if (!caption?.text?.includes('#m2develop')) return fail(409, 'The caption is unavailable.')
+  }
+  if (item.sales && item.recordType === 'Person' && b.kind !== 'note')
+    return fail(400, 'Use the individual contact review in Sales.')
   const text = typeof b.text === 'string' ? b.text.trim().slice(0, 4000) : undefined
   if ((b.kind === 'note' || b.kind === 'changes') && !text) return fail(400, 'Write something first.')
   if (b.kind === 'undo' && !ID.test(String(b.ref ?? ''))) return fail(400, 'Nothing to take back.')

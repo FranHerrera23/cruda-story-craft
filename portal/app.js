@@ -4,13 +4,17 @@
   const ACC = window.PORTAL_ACCOUNTS;
   let events = [];
   let salesQuery = "";
-  let salesFilter = "all";
+  let salesFilter = "review", salesId = "", salesBrowsing = false;
+  let salesLoaded = false, salesLoadError = false, salesSaving = false;
+  const salesEdits = new Map();
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const viewer = P.viewer;
   let acct = P.team ? Object.keys(ACC)[0] : P.account, route = P.team ? "studio" : (location.hash === "#sales" && ACC[P.account]?.items.some(i=>i.sales) ? "ch:Sales" : "overview"), queue = [], toastTimer = null, skipAnim = false;
   if (!P.team && location.hash !== "#sales") {
     try {
       const initial = decodeURIComponent(location.hash.slice(1));
+      const revised = ACC[acct]?.items.find(it => it.captionSource && initial === "item:" + it.historyItemId);
+      if (revised) route = "item:" + revised.id;
       const knownItem = ACC[acct]?.items.some(it => initial === "item:" + it.id);
       if (knownItem || ["overview","ch:Instagram","ch:IG Reels","ch:LinkedIn","ch:Website","ch:Sales"].includes(initial)) route = initial;
     } catch {}
@@ -43,10 +47,20 @@
   /* ── state */
   function items() {
     return A().items.map((it) => {
+      if (it.sales && it.recordType === "Person") {
+        const history = events.filter(e => e.acct === acct && e.itemId === it.id && e.kind === "sales");
+        return salesReview(it, history);
+      }
       let c = { ...it };
+      if (it.captionSource) {
+        const source = events.find(e => e.acct === acct && e.itemId === it.historyItemId && e.id === it.captionSource && e.kind === "changes" && e.who === "Ryan");
+        const caption = source?.text?.split(/please use this caption:\s*/i).at(-1).trim().split(/\n\nThanks\./)[0];
+        if (!caption?.endsWith("#m2develop")) return { ...c, status: "On hold", owner: "Fran" };
+        c.caption = caption;
+      }
       for (const e of events) {
         if (e.acct !== acct || e.itemId !== it.id) continue;
-        if (e.kind === "undo") { if (c.decided && c.decided.id === e.ref) c = { ...it }; continue; }
+        if (e.kind === "undo") { if (c.decided && c.decided.id === e.ref) c = { ...it, caption: c.caption }; continue; }
         if (e.kind === "approve" && c.status === "Needs approval") c = { ...c, owner: "Fran", status: c.sales ? "Reviewed" : "Scheduling", decided: e };
         if (e.kind === "changes" && c.status === "Needs approval") c = { ...c, owner: "Fran", status: "Revising", decided: e };
         if (e.kind === "sent" && c.status === "Needs input") c = { ...c, owner: "Fran", status: "Drafting", decided: e };
@@ -117,7 +131,7 @@
     const its = items();
     const channels = [...new Set(ORDER().filter(c => its.some(i=>i.channel===c)).map(navChannel))];
     active = active.startsWith("ch:") ? "ch:" + navChannel(active.slice(3)) : active;
-    const t = [["overview", A().reviewHub ? "Review" : "Overview", false]].concat(channels.map(c => [`ch:${c}`, c === "Sales" ? "Sales" : chLabel(c), c !== "Sales" && its.some(i=>navChannel(i.channel)===c && canAct(i) && i.status==="Needs approval")]));
+    const t = [["overview", A().reviewHub ? "Review" : "Overview", false]].concat(channels.map(c => [`ch:${c}`, c === "Sales" ? "Sales" : chLabel(c), c === "Sales" ? its.some(reviewPeople) : its.some(i=>navChannel(i.channel)===c && canAct(i) && i.status==="Needs approval")]));
     return t.map(([r, l, dot]) => `<a href="#" data-go="${r}" ${active === r ? 'aria-current="page"' : ""}>${esc(l)}${dot ? `<i class="dot" aria-label="needs you"></i>` : ""}</a>`).join("");
   }
   /* last update: the most recent touch, ours or theirs, always in Fort Lauderdale time */
@@ -144,18 +158,18 @@
     const t = lastTouch();
     if (!t) return "";
     const who = t.who === viewer ? "You" : t.who;
-    const what = t.kind ? `${VERB[t.kind] || "updated"} a piece` : "updated this";
+    const what = t.kind === "sales" ? "reviewed a contact" : t.kind ? `${VERB[t.kind] || "updated"} a piece` : "updated this";
     return `<p class="stamp"><i></i><b>Last update</b> ${esc(who)} ${esc(what)}, ${esc(etStamp(t.ms))} Fort Lauderdale time</p>`;
   }
 
   const shell = (active, body) => `${demobar()}
-    <div class="app">
+    <div class="app ${active === "ch:Sales" ? "sales-app" : ""}">
       <header class="top"><div class="topin">
         <a href="#" class="brand" data-go="overview"><b>${esc(A().name)}</b></a>
         <nav class="tabs" aria-label="Sections">${tabs(active)}</nav>
         <span class="me"><span class="av" title="${esc(viewer)}">${esc(viewer[0])}</span></span>
       </div></header>
-      <main class="in">${stamp()}${body}</main>
+      <main class="in">${active === "ch:Sales" ? "" : stamp()}${body}</main>
       <footer class="foot"><span>CRUDA</span><span>Nothing goes out without your yes.</span></footer>
     </div>`;
 
@@ -167,7 +181,7 @@
     if (A().reviewHub) {
       const scheduled = its.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
       const sections = [
-        ["Sales", "Sales", "The people we’re connecting with, their yachts and their relevance to your work.", "sales-"],
+        ["Sales", "Sales", "Review the person and edit the LinkedIn message before you approve it.", "sales-"],
         ["Website", "Articles", "Articles and Hull Notes, together.", "article-"],
         ["IG Reels", "IG Reels", "Review each video individually.", "ig-reel-"],
         ["Instagram", "Carousels", "Review each carousel individually.", "ig-carousel-"],
@@ -175,11 +189,11 @@
       ];
       const cards = sections.map(([ch, label, description, prefix]) => {
         const all = its.filter(i => navChannel(i.channel) === ch && (!i.sales || i.recordType === "Person"));
-        const pending = toApprove(all).length;
+        const pending = ch === "Sales" ? all.filter(reviewPeople).length : toApprove(all).length;
         const finalCount = toApprove(all).filter(i => i.reviewStage === "final").length;
         const firstCount = toApprove(all).filter(i => i.reviewStage === "first").length;
         const rounds = finalCount || firstCount ? `${finalCount} revised by Fran · Final approval<br>${firstCount} first feedback round · Pending Ryan` : description;
-        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${ch === "Sales" ? all.filter(i=>i.recordType === "Person").length : pending}<small>${ch === "Sales" ? "people" : "to approve"}</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Sales" ? "people" : ch === "Website" ? "articles" : ch === "IG Reels" ? "reels" : ch === "Instagram" ? "carousels" : "posts"} ${CHEV}</span></a>`;
+        return `<a href="#" class="approval-card" data-go="ch:${ch}"><span class="approval-count">${pending}<small>${ch === "Sales" ? "to review" : "to approve"}</small></span><h2>${label}</h2><p>${rounds}</p><span class="approval-open">Open ${all.length} ${ch === "Sales" ? "people" : ch === "Website" ? "articles" : ch === "IG Reels" ? "reels" : ch === "Instagram" ? "carousels" : "posts"} ${CHEV}</span></a>`;
       }).join("");
       return shell("overview", `<section class="hero"><p class="eyebrow">YOUR REVIEW DESK</p><h1>Ready when you are, Ryan.</h1><p class="lead">Choose a section to review content or commercial relationships.</p></section>
         <section class="approval-hub" aria-label="To approve">${cards}</section>
@@ -279,47 +293,209 @@
     not_accepted: "Connection not accepted", unresolved: "LinkedIn identity unverified",
     unknown: "Connection status unconfirmed",
   };
-  const salesViews = [
-    ["all", "All people", () => true],
-    ["contacted", "Contacted", i => ["sent","replied","meeting"].includes(i.outreachStage)],
-    ["replied", "Replied", i => ["replied","meeting"].includes(i.outreachStage)],
-    ["meeting", "Meeting accepted", i => i.outreachStage === "meeting"],
-    ["invited", "Invitation only", i => i.outreachStage === "invited"],
-    ["inbound", "Incoming introductions", i => i.outreachStage === "inbound"],
-  ];
-  const salesRank = {meeting: 0, replied: 1, sent: 2, inbound: 3, invited: 4, research: 5};
   const connectionLabel = i => connectionLabels[i.connectionState] || i.connection || "";
-  function personCard(i) {
-    const link = i.profile || i.profileSearch;
-    const why = i.fit || i.clientSummary || i.commercial;
-    return `<article class="sales-person"><div class="sales-person-who">
-      <h2><a href="#item:${esc(i.id)}" data-go="item:${esc(i.id)}">${esc(i.name)}</a></h2>
-      <p>${esc([i.clientRole || i.role,i.company].filter(Boolean).join(" · "))}</p>
-      ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${i.profile ? "LinkedIn profile" : "Search LinkedIn"} ↗</a>` : ""}
-    </div><div class="sales-person-context">
-      <p class="sales-stage"><strong>${esc(outreachLabels[i.outreachStage] || "Research record")}</strong>${connectionLabel(i) ? `<span>${esc(connectionLabel(i))}</span>` : ""}</p>
-      ${i.activityNote ? `<p>${esc(i.activityNote)}</p>` : ""}
-      ${why ? `<p><b>Why this contact</b> ${esc(why)}</p>` : ""}
-      ${(i.listings||[]).length ? `<details><summary>Yachts and projects (${i.listings.length})</summary><ul class="sales-yachts">${i.listings.map(l=>`<li><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ↗</a><small>${esc(l.clientDetail || l.detail)}${/histor|sold|show/i.test(l.status||"") ? ` · ${esc(l.status)}` : ""}</small></li>`).join("")}</ul></details>` : ""}
-    </div></article>`;
+  const reviewLabels = {
+    approve: "Approved", draft: "Draft saved", known: "Already know", skip: "Do not contact",
+    handle: "Ryan following up", reset: "Reopened", review: "To review",
+  };
+  const reviewPeople = i => i.reviewState === "review" || i.reviewState === "draft";
+  const salesViews = [
+    ["review", "To review", reviewPeople],
+    ["approve", "Approved", i => i.reviewState === "approve"],
+    ["known", "Already know", i => i.reviewState === "known"],
+    ["skip", "Do not contact", i => i.reviewState === "skip"],
+    ["handle", "My follow-ups", i => i.reviewState === "handle"],
+    ["all", "All people", () => true],
+  ];
+  const activityViews = [
+    ["connected", "Connected", i => i.connectionState === "connected"],
+    ["contacted", "Contacted", i => ["sent", "replied", "meeting"].includes(i.outreachStage)],
+    ["replied", "Replied", i => ["replied", "meeting"].includes(i.outreachStage)],
+    ["meeting", "Meeting accepted", i => i.outreachStage === "meeting"],
+    ["pending", "Invitations pending", i => i.connectionState === "pending"],
+    ["inbound", "Incoming introductions", i => i.outreachStage === "inbound"],
+    ["invited", "Invitation only", i => i.outreachStage === "invited"],
+  ];
+
+  function salesReview(person, history) {
+    const last = history.at(-1);
+    const current = last && last.reviewVersion === person.reviewVersion;
+    const held = ["known", "skip", "handle"].includes(last?.decision);
+    const decision = held || current ? last?.decision : null;
+    let reviewState = person.reviewMessage ? "review" : "";
+    if (decision && decision !== "reset") reviewState = decision;
+    if (person.known) reviewState = "known";
+    const saved = history.findLast(e => e.reviewVersion === person.reviewVersion && e.text);
+    return { ...person, reviewState, reviewRef: last?.id || "", message: saved?.text || person.reviewMessage };
   }
+
+  function personDetail(i, list) {
+    const pos = list.indexOf(i);
+    const link = i.profile || i.profileSearch;
+    const edit = salesEdits.get(i.id);
+    const review = reviewPeople(i);
+    const approved = i.reviewState === "approve";
+    const locked = !!i.reviewState && !review;
+    const canReview = !team() && viewer === "Ryan" && i.reviewVersion && !i.known;
+    const action = (id, label, style = "ghost") =>
+      `<button type="button" class="btn sm ${style}" data-review-action="${id}" ${salesSaving ? "disabled" : ""}>${label}</button>`;
+    const move = (target, label, arrow) =>
+      `<button type="button" data-person="${esc(target?.id)}" aria-label="${label}" ${target ? "" : "disabled"}>${arrow}</button>`;
+    const note = i.activityNote || (["sent", "replied", "meeting", "inbound"].includes(i.outreachStage) ? outreachLabels[i.outreachStage] : "");
+    const why = i.reviewReason || i.fit || i.clientSummary || i.commercial;
+    const missing = i.connectionState !== "connected" ? "A confirmed LinkedIn connection is needed for an introduction." :
+      "Review the conversation before planning a follow-up.";
+    return `<article class="person-detail" data-review-id="${esc(i.id)}" data-ref="${esc(i.reviewRef)}">
+      <div class="people-nav">
+        <button type="button" class="people-back" data-browse>‹ People</button>
+        <span class="review-state">${esc(reviewLabels[i.reviewState] || outreachLabels[i.outreachStage] || "Research")}</span>
+        <div class="people-pager"><span>${pos + 1} of ${list.length}</span>${move(list[pos-1], "Previous person", "‹")}${move(list[pos+1], "Next person", "›")}</div>
+      </div>
+      <div class="person-heading">
+        <div><h2>${esc(i.name)}</h2><p>${esc([i.clientRole || i.role, i.company].filter(Boolean).join(" · "))}</p></div>
+        ${link ? `<a class="profile-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${i.profile ? "LinkedIn" : "Find on LinkedIn"} ↗</a>` : ""}
+      </div>
+      <p class="person-connection">${esc(connectionLabel(i))}</p>
+      ${why ? `<div class="person-context"><h3>Why this person</h3><p>${esc(why)}</p></div>` : ""}
+      ${note ? `<div class="person-context"><h3>Conversation</h3><p>${esc(note)}</p></div>` : ""}
+      ${review || approved ? `<section class="message-sheet">
+        <div><h3>${approved ? "Approved LinkedIn message" : "LinkedIn message"}</h3>
+        ${canReview && review ? action(edit ? "cancel" : "edit", edit ? "Cancel edit" : "Edit", "tx") : ""}</div>
+        ${edit ? `<textarea aria-label="LinkedIn message" rows="9" id="sales-draft" maxlength="3000" ${salesSaving ? "readonly" : ""}>${esc(edit.text)}</textarea>` : `<p class="message-copy">${esc(i.message)}</p>`}
+      </section>` : `<p class="person-hold">${esc(locked ? ({known:"You already know this person. Outreach is on hold.", skip:"You asked to exclude this person from outreach.", handle:"You’re handling the next conversation directly."})[i.reviewState] : missing)}</p>`}
+      ${canReview ? `<div class="person-actions">
+        ${review ? action("approve", "Approve person & message", "pri") : ""}
+        ${edit ? action("draft", "Save draft") : ""}
+        ${locked ? action("reset", "Reopen review") : edit ? "" : action("known", "I know them") + action("skip", "Do not contact") + (!review || note ? action("handle", "I’ll follow up", "tx") : "")}
+      </div>` : ""}
+      <button type="button" class="history-link" data-go="item:${esc(i.id)}">Full profile &amp; history ↗</button>
+    </article>`;
+  }
+
   function salesPage() {
     const people = items().filter(i => i.sales && i.recordType === "Person");
-    const available = !!A().salesAsOf;
-    const views = available ? salesViews : salesViews.slice(0, 1);
-    const active = views.find(([id]) => id === salesFilter) || views[0];
-    const query = salesQuery.toLowerCase();
-    const matches = people.filter(i => [i.name,i.company,i.clientRole,i.role,i.fit,i.clientSummary].some(v => v && v.toLowerCase().includes(query)));
-    const selected = matches.filter(active[2]).sort((a,b) =>
-      (salesRank[a.outreachStage] ?? 6) - (salesRank[b.outreachStage] ?? 6) || a.name.localeCompare(b.name));
-    return shell("ch:Sales", `<section class="hero sales-hero"><h1>Sales</h1>
-      <p class="lead">Your introductions, replies and meetings.</p>
-      <p>${available ? `Last reviewed ${esc(fmt(A().salesAsOf, {month:"long",day:"numeric",year:"numeric"}))}. Contacted counts people we personally messaged. A meeting is accepted when someone agrees to meet or speak. Scheduling is shown on each record.` : "Outreach history is unavailable. Saved research profiles are shown below."}</p></section>
-      <section class="sales-controls"><form data-sales-search><label for="sales-search">Find a person or company</label><div class="btns"><input id="sales-search" name="q" type="search" value="${esc(salesQuery)}" placeholder="Name, company or role"><button class="btn pri" type="submit">Search</button>${salesQuery ? '<button class="btn tx" type="button" data-sales-clear>Clear</button>' : ""}</div></form>
-      <div class="sales-filters" role="group" aria-label="Filter by outreach status">${views.map(([id,label,test]) => `<button type="button" class="btn sm ${id === active[0] ? "pri" : "ghost"}" data-sales-filter="${id}" aria-pressed="${id === active[0]}">${label} (${matches.filter(test).length})</button>`).join("")}</div></section>
-      <p class="dim" role="status">${selected.length} of ${people.length} people</p>
-      <div class="sales-directory">${selected.map(personCard).join("") || '<p class="empty">No people match this search and filter.</p>'}</div>`);
+    const views = A().salesAsOf ? salesViews : salesViews.slice(-1);
+    const active = [...views, ...activityViews].find(v => v[0] === salesFilter) || views[0];
+    const query = salesQuery.trim().toLowerCase();
+    const matches = people.filter(i => [i.name, i.company, i.role, i.clientRole].join(" ").toLowerCase().includes(query));
+    const list = matches.filter(active[2]).sort((a,b) =>
+      Number(!!a.known) - Number(!!b.known) || (a.reviewRank ?? 99) - (b.reviewRank ?? 99) || a.name.localeCompare(b.name));
+    const person = list.find(i => i.id === salesId) || list[0];
+    salesId = person?.id || "";
+    const row = i => {
+      const initials = i.name.trim().split(/\s+/).map(n => n[0]);
+      const subtitle = i.company || i.clientRole || i.role || connectionLabel(i);
+      return `<button type="button" class="person-row" data-person="${esc(i.id)}" aria-current="${person === i}">
+        <span class="person-avatar">${esc(initials[0] + (initials.length > 1 ? initials.at(-1) : ""))}</span>
+        <span class="min0"><b>${esc(i.name)}</b><small>${esc(subtitle)}</small></span>
+        ${salesEdits.has(i.id) || i.reviewState === "draft" ? '<span class="draft-flag">Draft</span>' : ""}
+      </button>`;
+    };
+    const tabs = views.map(([id,label,test]) => `<button type="button" data-sales-filter="${id}" aria-pressed="${active[0] === id}">${label} <span>${matches.filter(test).length}</span></button>`).join("");
+    const activities = activityViews.map(([id,label,test]) => `<option value="${id}" ${active[0] === id ? "selected" : ""}>${label} (${matches.filter(test).length})</option>`).join("");
+    const fault = salesLoadError || !A().salesAsOf;
+    return shell("ch:Sales", `<section class="people" aria-label="Contact review">
+      <div class="people-heading"><div><h1>Sales</h1><p>Review each person and message together. Approval saves your decision only.</p></div>
+      <label class="people-search"><svg class="ln" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+        <input type="search" aria-label="Search all people" placeholder="Search people or companies" value="${esc(salesQuery)}" data-sales-search></label>
+      </div>
+      ${fault ? `<p role="alert" class="people-empty">We couldn’t load the latest decisions. <button class="lnk" data-sales-retry>Try again</button></p>` :
+        !salesLoaded ? '<p role="status" class="people-empty">Loading your reviews…</p>' : `
+      <div class="people-controls">
+        <div class="people-tabs" role="group" aria-label="Review status">${tabs}</div>
+        <select aria-label="Filter all people by activity" data-sales-activity><option value="all">All activity</option>${activities}</select>
+      </div>
+      ${person ? `<div class="people-frame ${salesBrowsing ? "browsing" : ""}">
+        <aside class="people-list" aria-label="People">${list.map(row).join("")}</aside>
+        ${personDetail(person, list)}
+      </div>` : `<div class="people-empty"><p>${query ? "No matches for this search." : active[0] === "review" ? "You’re caught up on introductions." : "No people in this view yet."}</p><button type="button" class="lnk" data-sales-clear>See all people</button></div>`}
+      <p class="people-asof">Activity checked ${esc(fmt(A().salesAsOf, {month:"long",day:"numeric",year:"numeric"}))} · Meeting accepted includes conversations awaiting a time.</p>`}
+    </section>`);
   }
+
+  function selectPerson(id, browse = false) {
+    salesId = id;
+    salesBrowsing = browse;
+    render(false);
+    if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+  }
+
+  async function reviewAction(button) {
+    if (team() || salesSaving || !salesLoaded) return;
+    if (salesLoadError) {
+      toast("Reconnecting. Check your draft before saving again.");
+      sync();
+      return;
+    }
+    const card = button.closest("[data-review-id]");
+    const id = card.dataset.reviewId;
+    const person = items().find(i => i.id === id);
+    const decision = button.dataset.reviewAction;
+    const edit = salesEdits.get(id);
+    if (decision === "cancel") {
+      salesEdits.delete(id);
+      render(false);
+      return;
+    }
+    if (card.dataset.ref !== person.reviewRef || (edit && edit.ref !== person.reviewRef)) {
+      render(false);
+      toast("This review changed elsewhere. Copy any edits and reopen the latest draft.");
+      return;
+    }
+    if (decision === "edit") {
+      salesEdits.set(id, { text: person.message, ref: person.reviewRef });
+      render(false);
+      root.querySelector("#sales-draft").focus();
+      return;
+    }
+    const text = ["draft", "approve"].includes(decision) ? edit?.text ?? person.message : undefined;
+    if (text !== undefined && !text.trim()) {
+      toast("Enter a message before saving.");
+      return;
+    }
+    const next = root.querySelector(".person-row[aria-current=true]")?.nextElementSibling;
+    salesSaving = true;
+    card.querySelectorAll("[data-review-action]").forEach(el => el.disabled = true);
+    if (edit) card.querySelector("textarea").readOnly = true;
+    try {
+      const result = await api("POST", {id: uid(), acct, itemId: id, kind: "sales", decision, text, ref: person.reviewRef, reviewVersion: person.reviewVersion});
+      if (!events.some(e => e.id === result.event.id)) events.push(result.event);
+      salesEdits.delete(id);
+      if (route === "ch:Sales" && salesId === id && decision !== "draft" && salesFilter === "review") {
+        salesId = next?.dataset.person || "";
+        if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+      }
+      toast(`${person.name} · ${reviewLabels[decision]}`);
+    } catch (error) {
+      if (error.message === "409") {
+        sync();
+        toast("This review has changed. Check the latest version before deciding again.");
+      } else toast("Couldn’t save this decision. Please try again.");
+    } finally {
+      salesSaving = false;
+      if (route === "ch:Sales") render(false);
+    }
+  }
+
+  document.addEventListener("input", e => {
+    if (e.target.id === "sales-draft") salesEdits.get(salesId).text = e.target.value;
+    if (!e.target.matches("[data-sales-search]")) return;
+    const cursor = e.target.selectionStart;
+    salesQuery = e.target.value;
+    salesId = "";
+    salesFilter = "all";
+    salesBrowsing = true;
+    render(false);
+    const field = root.querySelector("[data-sales-search]");
+    field.focus({ preventScroll: true });
+    field.setSelectionRange(cursor, cursor);
+  });
+  document.addEventListener("change", e => {
+    if (!e.target.matches("[data-sales-activity]")) return;
+    salesFilter = e.target.value;
+    selectPerson("");
+  });
+
   function salesProfile(it) {
     const section = (title, text) => text ? `<section class="doc"><h2>${esc(title)}</h2><p>${esc(text)}</p></section>` : "";
     const facts = [["Company",it.company],["Role",it.clientRole || it.role],["Location",it.location],["LinkedIn connection",connectionLabel(it)],["Outreach",outreachLabels[it.outreachStage]]];
@@ -327,7 +503,7 @@
     ${section("Conversation",it.activityNote)}${section("Why this contact",it.fit || it.clientSummary || it.commercial)}
     ${section("Decision they influence",it.decision)}
     ${(it.listings||[]).length ? `<section class="doc"><h2>Listings and projects</h2>${it.listings.map(l=>`<article class="sales-listing"><h3><a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></h3><p>${esc(l.detail)}</p><p class="dim">${esc(l.status)} · ${esc(l.attribution)} · Checked ${esc(l.checked)}</p></article>`).join("")}</section>` : ""}
-    ${section("Discussion topic",it.content)}${section("Ryan’s review",it.review)}`;
+    ${section("Discussion topic",it.content)}`;
   }
 
   function preview(it) {
@@ -360,13 +536,14 @@
     if (!it) return overview();
     const historyIds = new Set([id, it.historyItemId, ...(it.historyItemIds || [])].filter(Boolean));
     const th = events.filter(e => e.acct === acct && historyIds.has(e.itemId)).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
-    const priorDecisions = th.filter(e => e.itemId === it.historyItemId && (e.kind === "approve" || e.kind === "changes"));
+    const priorDecisions = th.filter(e => !it.captionSource && e.itemId === it.historyItemId && (e.kind === "approve" || e.kind === "changes"));
     const notes = th.filter((e) => e.kind === "note" || e.kind === "changes");
     const sibs = it.story ? its.filter((i) => i.story === it.story && i.id !== id) : [];
     const qi = queue.indexOf(id);
     const d = it.decided;
     let panel = "";
-    if (canAct(it) && it.status === "Needs approval") panel = `<div class="decide" data-decide>
+    if (it.sales && it.recordType === "Person") panel = `<button class="btn pri" data-sales-open="${esc(it.id)}">Review in Sales</button>`;
+    else if (canAct(it) && it.status === "Needs approval") panel = `<div class="decide" data-decide>
         <button class="btn pri wide" type="button" data-act="approve:${id}">${it.sales ? "Mark as relevant" : "Approve"}</button>
         <button class="btn tx" type="button" data-act="open:${id}">${it.sales ? "Hold or correct" : "Request changes"}</button>
       </div>`;
@@ -381,7 +558,7 @@
       </div>`;
     else panel = `<div class="done quiet"><p>${esc(stateText(it))}.</p></div>`;
     const files = (it.assets || []).filter((a) => a.go !== "item:" + id).map(aLink).filter(Boolean);
-    const threadText = e => ({ note: e.text, changes: `Requested changes: ${e.text}`, approve: it.sales ? "Marked this commercial record as relevant." : "Approved this version.", undo: "Withdrew an earlier decision. The original decision remains in this history.", sent: "Marked the requested input as sent." }[e.kind] || e.text || e.kind);
+    const threadText = e => ({ sales: [reviewLabels[e.decision], e.text].filter(Boolean).join("\n\n"), note: e.text, changes: `Requested changes: ${e.text}`, approve: it.sales ? "Marked this commercial record as relevant." : "Approved this version.", undo: "Withdrew an earlier decision. The original decision remains in this history.", sent: "Marked the requested input as sent." }[e.kind] || e.text || e.kind);
     const thread = `<section class="comment-thread" aria-label="Comments and history"><h2>Comments and history</h2><p class="thread-help">Leave feedback on this ${it.sales ? "commercial record" : "piece"}. Comments and decisions stay here across revisions. Times are shown in Fort Lauderdale time.</p>
       <div class="thread-entries">${th.length ? th.map(e => `<article class="msg"><header><b>${esc(e.who)}</b><time datetime="${esc(e.at)}">${esc(fmtT(e.at))}</time>${e.itemId !== id ? `<span>Earlier version</span>` : e.version ? `<span>Version ${esc(e.version)}</span>` : ""}</header><p>${esc(threadText(e))}</p></article>`).join("") : `<p class="empty">No comments yet. Start the conversation below.</p>`}</div>
       <form data-note="${id}"><label for="n-${id}">Your comment</label><textarea id="n-${id}" rows="4" maxlength="4000" placeholder="What would you like us to keep, change or clarify?" required></textarea><button class="btn pri" type="submit">Post comment</button><p class="comment-status" role="status" aria-live="polite"></p></form></section>`;
@@ -405,7 +582,7 @@
           ${it.why ? `<p class="why">${esc(it.why)}</p>` : ""}
           ${files.length ? `<div class="files">${files.join("")}</div>` : ""}
           ${sibs.length ? `<div class="sibs"><p class="lbl">Same story elsewhere</p>${sibs.map((s) => `<a href="#" class="sib" data-go="item:${s.id}"><span>${esc(s.title)}</span><small>${esc(chLabel(s.channel))}</small></a>`).join("")}</div>` : ""}
-          ${priorDecisions.length ? `<p class="why">Earlier version history: ${priorDecisions.map(e => `${esc(e.who)} ${e.kind === "approve" ? "approved" : "requested changes"} on ${fmtT(e.at)}`).join("; ")}. This revised manuscript needs a new decision.</p>` : ""}
+          ${priorDecisions.length ? `<p class="why">Earlier version history: ${priorDecisions.map(e => `${esc(e.who)} ${e.kind === "approve" ? "approved" : "requested changes"} on ${fmtT(e.at)}`).join("; ")}. ${it.status === "Needs approval" ? "This version needs a new decision." : ""}</p>` : ""}
           ${team() ? `<details class="notes"><summary>For CRUDA</summary><dl class="facts"><dt>Owner</dt><dd>${esc(it.owner || "None")}</dd><dt>Status</dt><dd>${esc(it.status)}</dd><dt>Version</dt><dd>${it.version}</dd>${it.eden ? `<dt>Eden</dt><dd>${esc(it.eden)}</dd>` : ""}<dt>History</dt><dd>${th.length ? th.map((e) => `${esc(e.who)} ${e.kind}, ${fmtT(e.at)}`).join("<br>") : "None"}</dd></dl></details>` : ""}
         </aside>
       </div>
@@ -420,7 +597,7 @@
       const a = ACC[k]; const evs = events.filter((e) => e.acct === k);
       const onC = its.filter((i) => i.owner && a.clients.includes(i.owner)).length;
       return `<section class="sec"><div class="grp-h big"><span>${esc(a.name)} <span class="dim">· ${onC} with ${esc(a.clients[0])}</span></span><a href="#" data-open="${k}">Open as ${esc(a.clients[0])}</a></div>
-        ${evs.length ? [...evs].reverse().map((e) => { const it = its.find((i) => i.id === e.itemId); return `<div class="act"><span><b>${esc(e.who)}</b> ${verb[e.kind]} ${esc(it ? it.title : "")}</span>${e.text ? `<q>${esc(e.text)}</q>` : ""}<small>${fmtT(e.at)}</small></div>`; }).join("") : `<p class="empty">Nothing yet.</p>`}</section>`;
+        ${evs.length ? [...evs].reverse().map((e) => { const it = its.find((i) => i.id === e.itemId); return `<div class="act"><span><b>${esc(e.who)}</b> ${e.kind === "sales" ? esc(reviewLabels[e.decision]) : verb[e.kind]} ${esc(it ? it.title : "")}</span>${e.text ? `<q>${esc(e.text)}</q>` : ""}<small>${fmtT(e.at)}</small></div>`; }).join("") : `<p class="empty">Nothing yet.</p>`}</section>`;
     }).join("");
     return `${demobar()}<div class="app"><header class="top"><div class="topin"><span class="brand"><b>CRUDA</b> <span class="dim">Studio</span></span><span class="me"><span class="av">${esc(viewer[0])}</span></span></div></header>
       <main class="in"><section class="hero"><p class="eyebrow">Studio</p><h1>What clients did.</h1><p class="lead">Every decision and note, newest first. This page replaces notifications.</p></section>${blocks}</main></div>`;
@@ -435,7 +612,18 @@
     else h = overview();
     root.classList.toggle("anim", top && !skipAnim);
     skipAnim = false;
+    const peopleScroll = root.querySelector(".people-list")?.scrollTop || 0;
     root.innerHTML = h;
+    const people = root.querySelector(".people-list");
+    if (people) {
+      people.scrollTop = peopleScroll;
+      const current = people.querySelector('[aria-current="true"]');
+      if (current.offsetTop < people.scrollTop) people.scrollTop = current.offsetTop;
+      else if (current.offsetTop + current.offsetHeight > people.scrollTop + people.clientHeight)
+        people.scrollTop = current.offsetTop + current.offsetHeight - people.clientHeight;
+    }
+    const tab = root.querySelector(".people-tabs [aria-pressed=true]");
+    if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 12;
     document.body.classList.toggle("has-bar", !!root.querySelector("[data-decide]"));
     const tr = root.querySelector("[data-track]");
     if (tr) {
@@ -472,12 +660,25 @@
   const sync = () => {
     if (syncing) return; syncing = true;
     api("GET").then((r) => {
+      const firstLoad = !salesLoaded || salesLoadError;
+      salesLoaded = true;
+      salesLoadError = false;
       const local = events.filter((e) => !r.events.some((x) => x.id === e.id) && Date.now() - Date.parse(e.at) < 15000);
       events = r.events.concat(local);
       const busy = document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
-      if (!busy) render(false);
-    }).catch(() => {}).finally(() => { syncing = false; });
+      if (!busy || (firstLoad && route === "ch:Sales")) render(false);
+    }).catch(() => {
+      salesLoadError = true;
+      if (route === "ch:Sales" && !salesEdits.has(salesId)) render(false);
+    }).finally(() => { syncing = false; });
   };
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#sales" && A().items.some(i => i.sales)) {
+      route = "ch:Sales";
+      salesBrowsing = false;
+      render();
+    }
+  });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
   setInterval(() => { if (document.visibilityState === "visible") sync(); }, 45000);
   const takeBack = (ids) => ids.forEach((id) => { const e = events.find((x) => x.id === id); if (e) { const s0 = acct; acct = e.acct; add(e.itemId, "undo", "", id); acct = s0; } });
@@ -522,9 +723,22 @@
   }
 
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-sales-clear]")) { salesQuery = ""; render(false); return; }
-    const sf = e.target.closest("[data-sales-filter]");
-    if (sf) { salesFilter = sf.dataset.salesFilter; render(false); return; }
+    const target = e.target;
+    const decision = target.closest("[data-review-action]");
+    if (decision) { reviewAction(decision); return; }
+    const open = target.closest("[data-sales-open]");
+    if (open) {
+      salesFilter = "all"; salesQuery = ""; salesId = open.dataset.salesOpen; salesBrowsing = false;
+      toRoute("ch:Sales");
+      return;
+    }
+    if (target.closest("[data-sales-retry]")) { location.reload(); return; }
+    if (target.closest("[data-sales-clear]")) { salesQuery = ""; salesFilter = "all"; selectPerson("", true); return; }
+    if (target.closest("[data-browse]")) { selectPerson(salesId, true); return; }
+    const person = target.closest("[data-person]");
+    if (person) { selectPerson(person.dataset.person); return; }
+    const sf = target.closest("[data-sales-filter]");
+    if (sf) { salesFilter = sf.dataset.salesFilter; selectPerson("", salesFilter === "all"); return; }
     const g = e.target.closest("[data-go]");
     if (g) { e.preventDefault(); toRoute(g.dataset.go); return; }
     const op = e.target.closest("[data-open]");
@@ -551,7 +765,6 @@
   document.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
-    if (f.hasAttribute("data-sales-search")) { salesQuery = f.elements.q.value.trim(); render(false); return; }
     if (f.dataset.note) {
       const ta = f.querySelector("textarea"), button = f.querySelector("button"), status = f.querySelector(".comment-status");
       const text = ta.value.trim(); if (!text) { ta.focus(); return; }

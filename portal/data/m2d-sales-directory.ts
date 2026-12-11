@@ -1,6 +1,7 @@
 import { brotliDecompressSync } from 'node:zlib'
 import topics from './sales-topics.json'
 import { m2dSales } from './m2d-sales'
+import { prepareSalesReview } from './m2d-messages'
 
 type OutreachStage = 'research' | 'invited' | 'inbound' | 'sent' | 'replied' | 'meeting'
 type SalesPerson = {
@@ -9,6 +10,8 @@ type SalesPerson = {
   company?: string
   role?: string
   profile?: string
+  intro?: string
+  known?: boolean
   topic?: keyof typeof topics
   fit?: string
   activityNote?: string
@@ -41,7 +44,7 @@ export const salesAsOf = directory?.asOf
 const byId = new Map(directory?.people.map(person => [person.id, person]) || [])
 const originalIds = new Set(m2dSales.map(item => item.id))
 
-export const salesItems = [
+const records = [
   ...m2dSales.map(item => ({ ...item, ...byId.get(item.id) })),
   ...(directory?.people || []).filter(person => !originalIds.has(person.id)).map(person => ({
     ...person,
@@ -51,3 +54,8 @@ export const salesItems = [
     assets: person.profile ? [{ label: 'LinkedIn profile', href: person.profile }] : [],
   })),
 ]
+
+export const salesItems = records.map(item => {
+  if (item.recordType !== 'Person' || !item.connectionState || !item.name) return item
+  return { ...item, ...prepareSalesReview({ ...item, name: item.name }), status: 'Tracking', owner: 'Fran' }
+})

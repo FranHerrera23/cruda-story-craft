@@ -3,7 +3,7 @@
    Upstash Redis over REST. In Vercel: Storage → Upstash for Redis → connect to this project;
    it sets KV_REST_API_URL and KV_REST_API_TOKEN (UPSTASH_REDIS_REST_* also accepted). */
 
-export type PortalEvent = { id: string; acct: string; itemId: string; who: string; kind: string; text?: string; ref?: string; at: string; version?: number }
+export type PortalEvent = { id: string; acct: string; itemId: string; who: string; kind: string; text?: string; ref?: string; at: string; version?: number; decision?: string; reviewVersion?: string }
 
 const url = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
 const token = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
@@ -30,4 +30,32 @@ export async function listEvents(acct: string): Promise<PortalEvent[]> {
 
 export async function addEvent(e: PortalEvent) {
   await redis(['RPUSH', key(e.acct), JSON.stringify(e)])
+}
+
+// Compare the last decision and append atomically. A second tab must not replace
+// a more recent decision with the text of an older draft.
+const saveReview = `
+local previous = ''
+local last
+for _, raw in ipairs(redis.call('LRANGE', KEYS[1], 0, -1)) do
+  local event = cjson.decode(raw)
+  if event.kind == 'sales' and event.itemId == ARGV[1] then
+    if event.id == ARGV[2] then return raw end
+    previous = event.id
+    last = event
+  end
+end
+if previous ~= ARGV[3] then return false end
+local nextReview = cjson.decode(ARGV[4])
+if last and nextReview.decision ~= 'reset' then
+  if last.decision == 'skip' or last.decision == 'known' or last.decision == 'handle' then return false end
+  if last.decision == 'approve' and last.reviewVersion == nextReview.reviewVersion then return false end
+end
+redis.call('RPUSH', KEYS[1], ARGV[4])
+return ARGV[4]
+`
+
+export async function saveSalesReview(event: PortalEvent) {
+  const { result } = await redis(['EVAL', saveReview, 1, key(event.acct), event.itemId, event.id, event.ref || '', JSON.stringify(event)])
+  return typeof result === 'string' ? JSON.parse(result) as PortalEvent : null
 }

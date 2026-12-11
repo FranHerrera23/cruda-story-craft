@@ -397,6 +397,40 @@ const reelReviews = [
   }
 ];
 
+// Keep the video and all previous feedback. The caption comes from Ryan’s
+// matching review event in his portal, with a fresh decision for the pair.
+const captionReviews = [
+  [5, '8a111ec8-a18a-4343-8fe1-cc904046ca66'],
+  [6, '974a10b6-07cb-42d8-abac-28418fce236a'],
+  [3, '5f1d5c61-027b-483b-94f1-4f93c9a163aa'],
+] as const
+
+const revisedReels = captionReviews.map(([number, captionSource]) => {
+  const reel = reelReviews[number - 1]
+  return {
+    ...reel,
+    id: reel.id.replace('-v2', '-v3'),
+    version: 3,
+    historyItemId: reel.id,
+    historyItemIds: [...reel.historyItemIds, reel.id],
+    captionSource,
+    assets: reel.assets.slice(0, 1),
+    reviewStage: 'final',
+    reviewDetail: number === 3 ? 'Your caption is in place. Check the video and text together.' : 'Video accepted. Your exact caption is below.',
+    excerpt: 'Watch the reel and review the caption together.',
+    why: 'Approval covers this video and caption together.',
+  }
+})
+const heldReels = [2, 4, 1].map(number => ({
+  ...reelReviews[number - 1],
+  owner: 'Fran',
+  status: number === 1 ? 'On hold' : 'Revising',
+  reviewStage: undefined,
+  assets: reelReviews[number - 1].assets.slice(0, 1),
+  excerpt: number === 1 ? 'Set aside for a different room.' : number === 2 ? 'Remove the steam or cut the espresso shot.' : 'Repair or cut the page turn.',
+  why: 'Your notes are in the review history.',
+}))
+
 function numberEditorialItems(items: any[]) {
   const plan = items.find(item => item.kind === "Editorial plan");
   if (plan?.status !== "Locked") return items;
@@ -434,9 +468,9 @@ export const m2d = {
   phase: "Articles and social content ready for individual review.",
   reviewHub: true,
   channels: {
-    Sales: { label: "SALES", blurb: "Account-based relationship development. Review each person’s commercial context, yacht evidence and connection status. All LinkedIn activity is from Ryan’s account, with no invitation notes. Messages are developed separately after review." },
-    Instagram: { label: "IG Carousels", blurb: "Carousels 1–7 were approved on November 28 and are scheduled, starting November 30 and December 2. Carousels 8–14 await your first feedback round. All times below are Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
-    "IG Reels": { blurb: "Six videos from The Sanctuary Series. Open each Google Drive link, read the matching caption, then approve that reel or leave your comments. First feedback round pending. Reels and carousels share the Instagram limit of two posts a week." },
+    Sales: { label: "SALES", blurb: "Review each person and their LinkedIn message together." },
+    Instagram: { label: "IG Carousels", blurb: "One carousel and one reel each week. Use fresh images and keep #m2develop as the only hashtag. All times are in Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
+    "IG Reels": { blurb: "One reel and one carousel each week. Start with Dinner moves up and The last light. Both videos have your go-ahead and now use your captions." },
     LinkedIn: { label: "LinkedIn / X", blurb: januaryReviews.length ? "One post on each channel in a usual week, on the day the lead article goes live. A second post on either channel is optional with your agreement, up to two per channel per week." : "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },
     X: { label: "Earlier X posts", blurb: "Earlier X posts and feedback. New X versions are paired with their LinkedIn posts in LinkedIn / X." },
     "Hull Notes": { blurb: "Your newsletter, sent from Beehiiv to your list. The show issue goes out the Friday of show week." },
@@ -465,7 +499,8 @@ export const m2d = {
     { id: "car-all", channel: "Instagram", kind: "Carousels", forWho: "For owners and brokers", title: "Earlier carousel folder and feedback", owner: "Fran", status: library ? "On hold" : "Needs approval", version: 1,
       why: "Fourteen pieces, nine slides each, built from M2D’s own photography. Real photographs, no animation, and no AI content label on any of them. Open the folder, go through them, and tell me which ones go out and in what order.",
       assets: [{ label: "Open the folder", href: CAROUSELS }], eden: "Not scheduled yet" },
-    ...reelReviews,
+    ...revisedReels,
+    ...heldReels,
 
     // ── LinkedIn
 

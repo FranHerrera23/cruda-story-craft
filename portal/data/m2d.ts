@@ -179,31 +179,25 @@ const socialReviews = library ? library.articles.map((a: any) => ({
   assets: [...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : []), { label: "Read accompanying article", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(a.linkedinUrl ? [{ label: "Read revised LinkedIn", href: a.linkedinUrl }, { label: "Read revised X", href: a.xUrl }] : a.socialDriveId ? [{ label: "Open LinkedIn + X document", href: `https://drive.google.com/file/d/${a.socialDriveId}/view` }] : [])],
 })) : [];
-const scheduledCarousels: Record<string, any> = {
+const publishedCarousels: Record<string, {at: string; url: string}> = {
   "ig-carousel-01-v2": {
-    "at": "2026-11-30T14:30:00-05:00",
-    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-2624982102294118277",
-    "verifiedAt": "2026-11-30",
-    "postId": 448249050
+    "at": "2026-11-30",
+    "url": "https://www.instagram.com/p/DgYKWxZlZA4/"
   },
   "ig-carousel-02-v2": {
-    "at": "2026-12-02T14:30:00-05:00",
-    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-8542653901176813764",
-    "verifiedAt": "2026-11-30",
-    "postId": 448249139
+    "at": "2026-12-02",
+    "url": "https://www.instagram.com/p/DgdUC3XClVv/"
   },
   "ig-carousel-03-v2": {
-    "at": "2026-12-08T14:30:00-05:00",
-    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-8676050395457828326",
-    "verifiedAt": "2026-11-30",
-    "postId": 448170546
+    "at": "2026-12-08",
+    "url": "https://www.instagram.com/p/DgswuLhDX4Q/"
   },
   "ig-carousel-04-v2": {
-    "at": "2026-12-10T10:00:00-05:00",
-    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=5089394705159900049",
-    "verifiedAt": "2026-11-30",
-    "postId": 448170687
-  },
+    "at": "2026-12-10",
+    "url": "https://www.instagram.com/p/DgxcSK-Deol/"
+  }
+};
+const scheduledCarousels: Record<string, any> = {
   "ig-carousel-05-v2": {
     "at": "2026-12-15T10:00:00-05:00",
     "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-3187516324382554729",
@@ -223,21 +217,26 @@ const scheduledCarousels: Record<string, any> = {
     "postId": 464884138
   }
 };
-const carouselReviews = library ? library.carousels.map((a: any) => ({
-  id: a.version > 1 ? `${a.id}-v${a.version}` : a.id, historyItemIds: a.version > 1 ? [a.id] : [], title: a.title, channel: "Instagram", kind: "Carousel", owner: "Ryan", status: "Needs approval", version: a.version || 1,
-  publicationSchedule: scheduledCarousels[a.version > 1 ? `${a.id}-v${a.version}` : a.id],
-  caption: a.caption,
-  reviewNote: a.reviewNote,
-  reviewStage: a.reviewStage || "first",
-  reviewDetail: a.brandAdapted ? "Brand guidelines applied" : "",
-  excerpt: "Open this carousel to review its slides and caption. Approve this carousel or request changes here.",
-  why: "Your decision applies to this carousel only. Publication order is set after approval.",
-  assets: [
-    ...(a.pdfUrl ? [{ label: "Review carousel PDF", href: a.pdfUrl }] : []),
-    { label: "Open slides and caption", href: `https://drive.google.com/drive/folders/${a.driveId}` },
-    ...(a.previousDriveId ? [{ label: "Previous version", href: `https://drive.google.com/drive/folders/${a.previousDriveId}` }] : []),
-  ],
-})) : [];
+const carouselReviews = library ? library.carousels.map((a: any) => {
+  const id = a.version > 1 ? `${a.id}-v${a.version}` : a.id;
+  const publication = publishedCarousels[id];
+  return {
+    id, historyItemIds: a.version > 1 ? [a.id] : [], title: a.title, channel: "Instagram", kind: "Carousel", owner: "Ryan", status: "Needs approval", version: a.version || 1,
+    publication, publicationSchedule: scheduledCarousels[id],
+    caption: a.caption,
+    reviewNote: a.reviewNote,
+    reviewStage: a.reviewStage || "first",
+    reviewDetail: a.brandAdapted ? "Brand guidelines applied" : "",
+    excerpt: "Open this carousel to review its slides and caption. Approve this carousel or request changes here.",
+    why: "Your decision applies to this carousel only. Publication order is set after approval.",
+    assets: [
+      ...(publication ? [{ label: "View on Instagram", href: publication.url }] : []),
+      ...(a.pdfUrl ? [{ label: "Review carousel PDF", href: a.pdfUrl }] : []),
+      { label: "Open slides and caption", href: `https://drive.google.com/drive/folders/${a.driveId}` },
+      ...(a.previousDriveId ? [{ label: "Previous version", href: `https://drive.google.com/drive/folders/${a.previousDriveId}` }] : []),
+    ],
+  };
+}) : [];
 
 
 const reelReviews = [

@@ -252,7 +252,7 @@
     const list = groups[active].sort((a,b) => active === "pending" ? Number(b.reviewStage === "final") - Number(a.reviewStage === "final") || sortDate(a,b) : sortDate(a,b));
     const tabs = contentGroups.map(([id,label]) => `<button type="button" data-content-filter="${id}" aria-pressed="${active === id}">${label} <span>${groups[id].length}</span></button>`).join("");
     function renderPiece(i) {
-      const meta = [i.articleNumber ? i.series : i.kind, i.publicationSchedule ? etStamp(Date.parse(i.publicationSchedule.at)) : null].filter(Boolean).join(" · ");
+      const meta = [i.articleNumber ? i.series : i.kind, i.publication ? fmt(i.publication.at, {month:"short", day:"numeric"}) : i.publicationSchedule ? etStamp(Date.parse(i.publicationSchedule.at)) : null].filter(Boolean).join(" · ");
       const status = active === "pending" ? (i.reviewStage === "final" ? "Final approval" : "First review") :
         active === "changes" ? "With Fran" : active === "approved" ? "Approved by Ryan" : stateText(i);
       return `<a href="#${encodeURIComponent("item:" + i.id)}" data-go="item:${esc(i.id)}" class="content-piece"><span><small>${esc(meta)}</small><strong>${esc(i.title)}</strong></span><span class="content-status">${esc(status)}</span>${CHEV}</a>`;
@@ -699,6 +699,8 @@
       else if (current.offsetTop + current.offsetHeight > people.scrollTop + people.clientHeight)
         people.scrollTop = current.offsetTop + current.offsetHeight - people.clientHeight;
     }
+    const section = root.querySelector(".tabs [aria-current=page]");
+    if (section && section.parentElement.scrollWidth > section.parentElement.clientWidth) section.parentElement.scrollLeft = Math.max(0, section.offsetLeft - section.parentElement.offsetLeft - 12);
     const tab = root.querySelector(".people-tabs [aria-pressed=true]");
     if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 12;
     document.body.classList.toggle("has-bar", !!root.querySelector("[data-decide]"));

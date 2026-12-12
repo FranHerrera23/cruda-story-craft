@@ -38,22 +38,27 @@ export async function POST(req: Request) {
   if (b.kind === 'sales') {
     if (v.team || v.account !== 'm2d' || v.name !== 'Ryan' || !item.sales || item.recordType !== 'Person')
       return fail(403, 'Only Ryan can decide on a contact.')
-    if (item.known || (b.ref && !ID.test(b.ref))) return fail(400, 'Review unavailable.')
+    if (b.ref && !ID.test(b.ref)) return fail(400, 'Review unavailable.')
     if (!item.reviewVersion || b.reviewVersion !== item.reviewVersion)
       return fail(409, 'The profile or introduction has changed.')
-    if (!['approve', 'draft', 'known', 'skip', 'handle', 'reset'].includes(b.decision))
+    if (!['approve', 'draft', 'known', 'skip', 'handle', 'reset', 'personalDraft', 'personalApprove', 'take', 'release'].includes(b.decision))
       return fail(400, 'Choose a review decision.')
-    const usesMessage = b.decision === 'approve' || b.decision === 'draft'
-    if (usesMessage && (!item.reviewMessage || item.known || item.connectionState !== 'connected'))
+    const handoff = b.decision === 'take' || b.decision === 'release'
+    if (handoff && (!item.meetingQueue || item.excluded)) return fail(409, 'Meeting handoff unavailable.')
+    const personal = b.decision === 'personalDraft' || b.decision === 'personalApprove'
+    const usesMessage = personal || b.decision === 'approve' || b.decision === 'draft'
+    if (usesMessage && (item.excluded || item.crmHold || item.connectionState !== 'connected' || !item.profile || (!personal && (!item.reviewMessage || item.known))))
       return fail(409, 'This contact is not available for an introduction.')
     if (usesMessage && (typeof b.text !== 'string' || !b.text.trim() || b.text.length > 3000))
       return fail(400, 'A complete message of up to 3,000 characters is required.')
+    if (personal && b.text.trim() === item.reviewMessage?.trim())
+      return fail(400, 'Write a personal version before saving.')
     const saved = await saveSalesReview({
-      id: b.id, acct, itemId: item.id, who: v.name, kind: 'sales',
+      id: b.id, acct, itemId: item.id, who: v.name, kind: handoff ? 'handoff' : 'sales',
       decision: b.decision, reviewVersion: item.reviewVersion,
       text: usesMessage ? b.text : undefined, ref: b.ref || undefined,
       at: new Date().toISOString(),
-    })
+    }, !!item.known)
     if (!saved) return fail(409, 'A newer decision has already been saved.')
     return NextResponse.json({ ok: true, event: saved }, { headers: NO_STORE })
   }

@@ -37,25 +37,37 @@ export async function addEvent(e: PortalEvent) {
 const saveReview = `
 local previous = ''
 local last
+local lastSales
+local personal = ARGV[6] == 'yes'
 for _, raw in ipairs(redis.call('LRANGE', KEYS[1], 0, -1)) do
   local event = cjson.decode(raw)
-  if event.kind == 'sales' and event.itemId == ARGV[1] then
+  if event.kind == 'sales' and event.itemId == ARGV[1] then lastSales = event.decision end
+  if event.kind == ARGV[5] and event.itemId == ARGV[1] then
     if event.id == ARGV[2] then return raw end
     previous = event.id
+    if event.decision == 'known' then personal = true end
+    if event.decision == 'reset' and last and last.decision == 'known' then personal = ARGV[6] == 'yes' end
     last = event
   end
 end
 if previous ~= ARGV[3] then return false end
 local nextReview = cjson.decode(ARGV[4])
-if last and nextReview.decision ~= 'reset' then
-  if last.decision == 'skip' or last.decision == 'known' or last.decision == 'handle' then return false end
-  if last.decision == 'approve' and last.reviewVersion == nextReview.reviewVersion then return false end
+local action = nextReview.decision
+if ARGV[5] == 'handoff' and (lastSales == 'skip' or (action == 'release' and (not last or last.decision ~= 'take')) or (action == 'take' and last and last.decision == 'take')) then return false end
+if action == 'personalDraft' or action == 'personalApprove' then
+  if not personal then return false end
+elseif (action == 'draft' or action == 'approve') and personal then
+  return false
+end
+if last and action ~= 'reset' and ARGV[5] == 'sales' then
+  if last.decision == 'skip' or last.decision == 'handle' then return false end
+  if (last.decision == 'approve' or last.decision == 'personalApprove') and last.reviewVersion == nextReview.reviewVersion then return false end
 end
 redis.call('RPUSH', KEYS[1], ARGV[4])
 return ARGV[4]
 `
 
-export async function saveSalesReview(event: PortalEvent) {
-  const { result } = await redis(['EVAL', saveReview, 1, key(event.acct), event.itemId, event.id, event.ref || '', JSON.stringify(event)])
+export async function saveSalesReview(event: PortalEvent, known: boolean) {
+  const { result } = await redis(['EVAL', saveReview, 1, key(event.acct), event.itemId, event.id, event.ref || '', JSON.stringify(event), event.kind, known ? 'yes' : 'no'])
   return typeof result === 'string' ? JSON.parse(result) as PortalEvent : null
 }

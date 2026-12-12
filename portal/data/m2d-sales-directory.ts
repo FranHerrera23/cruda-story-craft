@@ -12,20 +12,25 @@ type SalesPerson = {
   profile?: string
   intro?: string
   known?: boolean
+  crmStatus?: string
+  crmHold?: boolean
+  excluded?: boolean
+  crmRecord?: string
+  meetingQueue?: 'coordinate' | 'check' | 'waiting'
   topic?: keyof typeof topics
   fit?: string
   activityNote?: string
   connectionState: string
   outreachStage: OutreachStage
 }
-type Directory = { asOf: string; people: SalesPerson[] }
+type Directory = { asOf: string; crmAsOf?: string; people: SalesPerson[] }
 type StoredPerson = Partial<SalesPerson> & Pick<SalesPerson, 'connectionState' | 'outreachStage'> & { linkedinSlug?: string }
 
 function loadDirectory(): Directory | undefined {
   const packet = process.env.M2D_SALES_DIRECTORY
   if (!packet) return
   try {
-    const parsed: { asOf: string; people: StoredPerson[] } = JSON.parse(brotliDecompressSync(Buffer.from(packet, 'base64')).toString('utf8'))
+    const parsed: { asOf: string; crmAsOf?: string; people: StoredPerson[] } = JSON.parse(brotliDecompressSync(Buffer.from(packet, 'base64')).toString('utf8'))
     if (!Array.isArray(parsed.people) || !parsed.asOf) throw Error('Invalid sales directory')
     const people = parsed.people.map(({ linkedinSlug, ...person }) => {
       const id = person.id || (linkedinSlug && 'sales-' + linkedinSlug)
@@ -33,7 +38,7 @@ function loadDirectory(): Directory | undefined {
       const profile = linkedinSlug ? 'https://www.linkedin.com/in/' + encodeURIComponent(linkedinSlug) + '/' : person.profile
       return { ...person, id, ...(profile ? { profile } : {}), fit: person.fit || topics[person.topic] }
     })
-    return { asOf: parsed.asOf, people }
+    return { asOf: parsed.asOf, crmAsOf: parsed.crmAsOf, people }
   } catch {
     console.error('M2D Sales directory could not be opened.')
   }
@@ -41,6 +46,7 @@ function loadDirectory(): Directory | undefined {
 
 const directory = loadDirectory()
 export const salesAsOf = directory?.asOf
+export const crmAsOf = directory?.crmAsOf
 const byId = new Map(directory?.people.map(person => [person.id, person]) || [])
 const originalIds = new Set(m2dSales.map(item => item.id))
 

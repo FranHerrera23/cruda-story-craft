@@ -1,7 +1,7 @@
 /* eslint-disable */
 // @ts-nocheck
 import { brotliDecompressSync } from 'node:zlib';
-import { salesAsOf, salesItems } from './m2d-sales-directory';
+import { crmAsOf, salesAsOf, salesItems } from './m2d-sales-directory';
 // M2Develop review library. Draft copy and Drive IDs stay in deployment configuration.
 const STRATEGY_PDF = "https://drive.google.com/file/d/1tJDbxw2zzMUZQbjRkDLvYfeQRzCQNG_V/view";
 const IG_FOLDER = "https://drive.google.com/drive/folders/1kBa9RjNErZB7mWZ-UmRA_fuR9HOWWXtJ";
@@ -61,7 +61,8 @@ function reviewLibrary() {
     // Later review packages keep new manuscripts and their decisions separate from earlier versions.
     let revisions;
     try {
-      revisions = JSON.parse(process.env.M2D_MANUSCRIPT_REVISIONS || "{}");
+      const raw = process.env.M2D_MANUSCRIPT_REVISIONS || "{}";
+      revisions = JSON.parse(raw.startsWith("br:") ? brotliDecompressSync(Buffer.from(raw.slice(3), "base64")).toString("utf8") : raw);
     } catch {
       return library;
     }
@@ -132,7 +133,8 @@ const publishedArticles: Record<string, any> = {
 };
 const articleReviews = library ? library.articles.map((a: any) => ({
   id: `article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`,
-  historyItemIds: a.articleVersion > 2 ? [`article-${a.code.toLowerCase()}-v2`] : [],
+  historyItemIds: Array.from({length: Math.max(0, (a.articleVersion || 2) - 2)}, (_, i) => `article-${a.code.toLowerCase()}-v${i+2}`),
+  reviewSections: a.reviewSections,
   historyItemId: a.code === "B06" ? "brokers" : `article-${a.code.toLowerCase()}`,
   channel: "Website", kind: "Article", story: a.code, title: a.title,
   series: a.code.startsWith("B") ? "Build · revised manuscript" : "Monthly · Oct 20 to Nov 20 · revised manuscript",
@@ -435,6 +437,12 @@ function numberEditorialItems(items: any[]) {
   const plan = items.find(item => item.kind === "Editorial plan");
   if (plan?.status !== "Locked") return items;
 
+  for (const section of plan.reviewSections || []) {
+    for (const link of section.links || []) {
+      const latest = items.find(item => item.historyItemIds?.includes(link.go?.replace(/^item:/, "")));
+      if (latest && link.go?.startsWith("item:")) link.go = "item:" + latest.id;
+    }
+  }
   const slots = new Map<string, { number: number; month: string }>();
   for (const section of plan.reviewSections) {
     for (const link of section.links || []) {
@@ -457,7 +465,7 @@ function numberEditorialItems(items: any[]) {
 }
 
 export const m2d = {
-  salesAsOf,
+  salesAsOf, crmAsOf,
   slug: "m2d",
   name: "M2Develop",
   clients: ["Ryan"],
@@ -468,7 +476,7 @@ export const m2d = {
   phase: "Articles and social content ready for individual review.",
   reviewHub: true,
   channels: {
-    Sales: { label: "SALES", blurb: "Review each person and their LinkedIn message together." },
+    Sales: { label: "SALES", blurb: "Coordinate meetings and review messages after a connection is accepted." },
     Instagram: { label: "IG Carousels", blurb: "One carousel and one reel each week. Use fresh images and keep #m2develop as the only hashtag. All times are in Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
     "IG Reels": { blurb: "One reel and one carousel each week. Start with Dinner moves up and The last light. Both videos have your go-ahead and now use your captions." },
     LinkedIn: { label: "LinkedIn / X", blurb: januaryReviews.length ? "One post on each channel in a usual week, on the day the lead article goes live. A second post on either channel is optional with your agreement, up to two per channel per week." : "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },

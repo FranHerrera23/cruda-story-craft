@@ -4,16 +4,18 @@
   const ACC = window.PORTAL_ACCOUNTS;
   let events = [];
   let salesQuery = "";
-  let salesFilter = "review", salesId = "", salesBrowsing = false;
+  let salesMeetingOpen = false;
+  let salesFilter = "meetings", salesId = "", salesBrowsing = false;
   let salesLoaded = false, salesLoadError = false, salesSaving = false;
   const salesEdits = new Map();
+  const contentFilters = new Map();
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const viewer = P.viewer;
   let acct = P.team ? Object.keys(ACC)[0] : P.account, route = P.team ? "studio" : (location.hash === "#sales" && ACC[P.account]?.items.some(i=>i.sales) ? "ch:Sales" : "overview"), queue = [], toastTimer = null, skipAnim = false;
   if (!P.team && location.hash !== "#sales") {
     try {
       const initial = decodeURIComponent(location.hash.slice(1));
-      const revised = ACC[acct]?.items.find(it => it.captionSource && initial === "item:" + it.historyItemId);
+      const revised = ACC[acct]?.items.find(it => [it.historyItemId, ...(it.historyItemIds || [])].some(id => id && initial === "item:" + id));
       if (revised) route = "item:" + revised.id;
       const knownItem = ACC[acct]?.items.some(it => initial === "item:" + it.id);
       if (knownItem || ["overview","ch:Instagram","ch:IG Reels","ch:LinkedIn","ch:Website","ch:Sales"].includes(initial)) route = initial;
@@ -48,7 +50,7 @@
   function items() {
     return A().items.map((it) => {
       if (it.sales && it.recordType === "Person") {
-        const history = events.filter(e => e.acct === acct && e.itemId === it.id && e.kind === "sales");
+        const history = events.filter(e => e.acct === acct && e.itemId === it.id && ["sales","handoff"].includes(e.kind));
         return salesReview(it, history);
       }
       let c = { ...it };
@@ -158,18 +160,18 @@
     const t = lastTouch();
     if (!t) return "";
     const who = t.who === viewer ? "You" : t.who;
-    const what = t.kind === "sales" ? "reviewed a contact" : t.kind ? `${VERB[t.kind] || "updated"} a piece` : "updated this";
+    const what = t.kind === "handoff" ? "updated a meeting handoff" : t.kind === "sales" ? "reviewed a message" : t.kind ? `${VERB[t.kind] || "updated"} a piece` : "updated this";
     return `<p class="stamp"><i></i><b>Last update</b> ${esc(who)} ${esc(what)}, ${esc(etStamp(t.ms))} Fort Lauderdale time</p>`;
   }
 
   const shell = (active, body) => `${demobar()}
-    <div class="app ${active === "ch:Sales" ? "sales-app" : ""}">
+    <div class="app ${(active === "ch:Sales" || (A().reviewHub && active.startsWith("ch:"))) ? "sales-app" : ""}">
       <header class="top"><div class="topin">
         <a href="#" class="brand" data-go="overview"><b>${esc(A().name)}</b></a>
         <nav class="tabs" aria-label="Sections">${tabs(active)}</nav>
         <span class="me"><span class="av" title="${esc(viewer)}">${esc(viewer[0])}</span></span>
       </div></header>
-      <main class="in">${active === "ch:Sales" ? "" : stamp()}${body}</main>
+      <main class="in">${A().reviewHub && active.startsWith("ch:") ? "" : stamp()}${body}</main>
       <footer class="foot"><span>CRUDA</span><span>Nothing goes out without your yes.</span></footer>
     </div>`;
 
@@ -181,7 +183,7 @@
     if (A().reviewHub) {
       const scheduled = its.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
       const sections = [
-        ["Sales", "Sales", "Review the person and edit the LinkedIn message before you approve it.", "sales-"],
+        ["Sales", "Sales", "Take over a meeting or review a post-connection message.", "sales-"],
         ["Website", "Articles", "Articles and Hull Notes, together.", "article-"],
         ["IG Reels", "IG Reels", "Review each video individually.", "ig-reel-"],
         ["Instagram", "Carousels", "Review each carousel individually.", "ig-carousel-"],
@@ -230,12 +232,44 @@
   }
 
   /* ── channel */
+
+  const contentGroups = [
+    ["pending", "Pending review"], ["approved", "Approved"], ["changes", "Changes requested"],
+    ["scheduled", "Scheduled"], ["live", "Published"], ["other", "Other work"]
+  ];
+  function contentGroup(i) {
+    if (i.publication || i.status === "Live") return "live";
+    if (i.publicationSchedule) return "scheduled";
+    if (i.decided?.kind === "approve" || i.status === "Approved") return "approved";
+    if (i.decided?.kind === "changes" || i.status === "Revising") return "changes";
+    return i.status === "Needs approval" ? "pending" : "other";
+  }
+  function contentPage(c, all) {
+    const plan = all.find(i => i.kind === "Editorial plan");
+    const pieces = all.filter(i => i !== plan);
+    const groups = Object.fromEntries(contentGroups.map(([id]) => [id, pieces.filter(i => contentGroup(i) === id)]));
+    const active = contentFilters.get(c) || (groups.pending.length ? "pending" : contentGroups.find(([id]) => groups[id].length)?.[0] || "pending");
+    const list = groups[active].sort((a,b) => active === "pending" ? Number(b.reviewStage === "final") - Number(a.reviewStage === "final") || sortDate(a,b) : sortDate(a,b));
+    const tabs = contentGroups.map(([id,label]) => `<button type="button" data-content-filter="${id}" aria-pressed="${active === id}">${label} <span>${groups[id].length}</span></button>`).join("");
+    function renderPiece(i) {
+      const meta = [i.articleNumber ? i.series : i.kind, i.publicationSchedule ? etStamp(Date.parse(i.publicationSchedule.at)) : null].filter(Boolean).join(" · ");
+      const status = active === "pending" ? (i.reviewStage === "final" ? "Final approval" : "First review") :
+        active === "changes" ? "With Fran" : active === "approved" ? "Approved by Ryan" : stateText(i);
+      return `<a href="#${encodeURIComponent("item:" + i.id)}" data-go="item:${esc(i.id)}" class="content-piece"><span><small>${esc(meta)}</small><strong>${esc(i.title)}</strong></span><span class="content-status">${esc(status)}</span>${CHEV}</a>`;
+    }
+    const body = salesLoadError ? '<p class="people-empty" role="alert">Couldn’t load the latest decisions. <button type="button" class="lnk" data-sales-retry>Try again</button></p>' :
+      !salesLoaded ? '<p class="people-empty" role="status">Loading decisions…</p>' :
+      `<nav class="people-tabs content-tabs" aria-label="Filter by review status">${tabs}</nav><section class="content-list" aria-label="${esc(contentGroups.find(([id]) => id === active)[1])}">${list.length ? list.map(renderPiece).join("") : '<p class="people-empty">No pieces with this status.</p>'}</section>`;
+    return shell("ch:" + c, `<section class="people content-review"><div class="people-heading"><h1>${esc(chLabel(c))}</h1>${plan ? `<a class="lnk" href="#${encodeURIComponent("item:" + plan.id)}" data-go="item:${esc(plan.id)}">Editorial calendar ↗</a>` : ""}</div>${body}</section>`);
+  }
+
   function channel(c) {
     if (c === "Sales") return salesPage();
     const its = items();
     c = navChannel(c);
     const info = A().reviewHub && c === "Website" ? {links: A().channels[c]?.links, blurb:"Articles and Hull Notes. Read and review each piece here."} : A().channels[c] || {};
     const all = its.filter((i) => navChannel(i.channel) === c);
+    if (A().reviewHub) return contentPage(c, all);
     const scheduled = all.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
     const archived = A().reviewHub ? all.filter(i => !i.publicationSchedule && i.status !== "Live" && (i.status === "On hold" || i.decided)) : [];
     const planned = all.filter((i) => !i.publicationSchedule && i.status !== "Live" && !archived.includes(i)).sort(sortDate);
@@ -295,17 +329,21 @@
   };
   const connectionLabel = i => connectionLabels[i.connectionState] || i.connection || "";
   const reviewLabels = {
-    approve: "Approved", draft: "Draft saved", known: "Already know", skip: "Do not contact",
-    handle: "Ryan following up", reset: "Reopened", review: "To review",
+    approve: "Approved", draft: "Draft saved", known: "Personal message needed", skip: "Do not contact",
+    handle: "Ryan following up", reset: "Reopened", review: "To review", take: "Taken over by Ryan",
+    release: "Returned to queue", personalDraft: "Personal draft saved", personalApprove: "Personal message approved",
   };
-  const reviewPeople = i => i.reviewState === "review" || i.reviewState === "draft";
+  const reviewPeople = i => ["review", "draft", "personalDraft"].includes(i.reviewState) ||
+    (i.reviewState === "known" && i.connectionState === "connected" && !i.crmHold);
   const salesViews = [
-    ["review", "To review", reviewPeople],
-    ["approve", "Approved", i => i.reviewState === "approve"],
-    ["known", "Already know", i => i.reviewState === "known"],
-    ["skip", "Do not contact", i => i.reviewState === "skip"],
-    ["handle", "My follow-ups", i => i.reviewState === "handle"],
+    ["meetings", "Meetings", i => !!i.meetingQueue && i.reviewState !== "skip"],
+    ["review", "Messages", reviewPeople],
+    ["approve", "Approved", i => ["approve","personalApprove"].includes(i.reviewState)],
     ["all", "All people", () => true],
+    ["known", "People I know", i => i.personal && i.reviewState !== "skip"],
+    ["skip", "Do not contact", i => i.reviewState === "skip"],
+    ["handle", "My follow-ups", i => i.taken || i.reviewState === "handle"],
+    ["crm", "In Attio", i => !!i.crmStatus],
   ];
   const activityViews = [
     ["connected", "Connected", i => i.connectionState === "connected"],
@@ -317,58 +355,92 @@
     ["invited", "Invitation only", i => i.outreachStage === "invited"],
   ];
 
+  const meetingLabels = {coordinate: "Ready to coordinate", check: "Check outcome", waiting: "Awaiting their reply"};
   function salesReview(person, history) {
-    const last = history.at(-1);
+    const handoff = history.findLast(e => e.kind === "handoff");
+    const decisions = history.filter(e => e.kind === "sales");
+    const last = decisions.at(-1);
+    let personal = !!person.known;
+    let previous;
+    let message = person.reviewMessage || "";
+    for (const e of decisions) {
+      if (e.decision === "known") { personal = true; message = ""; }
+      if (e.decision === "reset" && previous === "known") personal = !!person.known;
+      if (e.reviewVersion === person.reviewVersion && e.text) message = e.text;
+      previous = e.decision;
+    }
     const current = last && last.reviewVersion === person.reviewVersion;
-    const held = ["known", "skip", "handle"].includes(last?.decision);
-    const decision = held || current ? last?.decision : null;
-    let reviewState = person.reviewMessage ? "review" : "";
-    if (decision && decision !== "reset") reviewState = decision;
-    if (person.known) reviewState = "known";
-    const saved = history.findLast(e => e.reviewVersion === person.reviewVersion && e.text);
-    return { ...person, reviewState, reviewRef: last?.id || "", message: saved?.text || person.reviewMessage };
+    let reviewState = personal ? "known" : person.reviewMessage && !person.crmHold ? "review" : "";
+    if (last && last.decision !== "reset" && (current || ["skip","known","handle"].includes(last.decision))) reviewState = last.decision;
+    if (person.excluded) reviewState = "skip";
+    if (person.crmHold && ["approve","draft","personalApprove","personalDraft"].includes(reviewState)) reviewState = "";
+    return {...person, reviewState, reviewRef: last?.id || "", handoffRef: handoff?.id || "",
+      taken: handoff?.decision === "take" || last?.decision === "handle", personal, message};
+  }
+
+  function meetingList(list) {
+    const groups = [
+      ["coordinate", "Ready for you to coordinate"],
+      ["check", "Check what happened"],
+      ["waiting", "Waiting for their reply"],
+    ];
+    return `<section class="meeting-list" aria-label="Meeting handoffs">${groups.map(([key,label]) => {
+      const group = list.filter(i => i.meetingQueue === key);
+      if (!group.length) return "";
+      return `<section><h2>${label} <small>${group.length}</small></h2>
+        ${group.map(i => `<div class="meeting-row">
+          <button class="meeting-name" data-meeting-person="${esc(i.id)}">${esc(i.name)}<small>${esc(i.company || i.role)}</small></button>
+          <p>${esc(i.activityNote)}</p>
+          <button class="meeting-link" data-meeting-person="${esc(i.id)}">${i.taken ? "Your follow-up" : "Review handoff"} ↗</button>
+        </div>`).join("")}</section>`;
+    }).join("")}</section>`;
   }
 
   function personDetail(i, list) {
     const pos = list.indexOf(i);
     const link = i.profile || i.profileSearch;
     const edit = salesEdits.get(i.id);
-    const review = reviewPeople(i);
-    const approved = i.reviewState === "approve";
-    const locked = !!i.reviewState && !review;
-    const canReview = !team() && viewer === "Ryan" && i.reviewVersion && !i.known;
-    const action = (id, label, style = "ghost") =>
-      `<button type="button" class="btn sm ${style}" data-review-action="${id}" ${salesSaving ? "disabled" : ""}>${label}</button>`;
-    const move = (target, label, arrow) =>
-      `<button type="button" data-person="${esc(target?.id)}" aria-label="${label}" ${target ? "" : "disabled"}>${arrow}</button>`;
-    const note = i.activityNote || (["sent", "replied", "meeting", "inbound"].includes(i.outreachStage) ? outreachLabels[i.outreachStage] : "");
+    const approved = ["approve","personalApprove"].includes(i.reviewState);
+    const blocked = i.reviewState === "skip" || i.crmHold || i.reviewState === "handle";
+    const editable = !approved && !blocked && i.connectionState === "connected" && i.profile && (i.personal || i.reviewMessage);
+    const canAct = !team() && viewer === "Ryan" && i.reviewVersion;
+    const action = (id, label, style = "ghost") => `<button type="button" class="btn sm ${style}" data-review-action="${id}" ${salesSaving ? "disabled" : ""}>${label}</button>`;
+    const move = (target, label, arrow) => `<button type="button" data-person="${esc(target?.id)}" aria-label="${label}" ${target ? "" : "disabled"}>${arrow}</button>`;
     const why = i.reviewReason || i.fit || i.clientSummary || i.commercial;
-    const missing = i.connectionState !== "connected" ? "A confirmed LinkedIn connection is needed for an introduction." :
-      "Review the conversation before planning a follow-up.";
-    return `<article class="person-detail" data-review-id="${esc(i.id)}" data-ref="${esc(i.reviewRef)}">
+    const note = i.activityNote;
+    const handoff = salesFilter === "meetings";
+    const text = edit?.text ?? i.message;
+    let holdText = i.crmStatus || "Check the latest conversation before preparing a follow-up.";
+    if (i.reviewState === "skip") holdText = "Excluded from invitations and messages.";
+    else if (i.connectionState !== "connected") holdText = i.personal ? "When they accept, write a personal message here." : "The message review opens once they accept on LinkedIn.";
+    else if (i.reviewState === "handle") holdText = "You’re handling the conversation directly.";
+    return `<article class="person-detail" data-review-id="${esc(i.id)}" data-ref="${esc(i.reviewRef)}" data-handoff-ref="${esc(i.handoffRef)}">
       <div class="people-nav">
-        <button type="button" class="people-back" data-browse>‹ People</button>
-        <span class="review-state">${esc(reviewLabels[i.reviewState] || outreachLabels[i.outreachStage] || "Research")}</span>
+        ${handoff ? '<button type="button" class="history-link" data-sales-filter="meetings">‹ All meetings</button>' : '<button type="button" class="people-back" data-browse>‹ People</button>'}
         <div class="people-pager"><span>${pos + 1} of ${list.length}</span>${move(list[pos-1], "Previous person", "‹")}${move(list[pos+1], "Next person", "›")}</div>
       </div>
-      <div class="person-heading">
-        <div><h2>${esc(i.name)}</h2><p>${esc([i.clientRole || i.role, i.company].filter(Boolean).join(" · "))}</p></div>
-        ${link ? `<a class="profile-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${i.profile ? "LinkedIn" : "Find on LinkedIn"} ↗</a>` : ""}
-      </div>
-      <p class="person-connection">${esc(connectionLabel(i))}</p>
-      ${why ? `<div class="person-context"><h3>Why this person</h3><p>${esc(why)}</p></div>` : ""}
-      ${note ? `<div class="person-context"><h3>Conversation</h3><p>${esc(note)}</p></div>` : ""}
-      ${review || approved ? `<section class="message-sheet">
-        <div><h3>${approved ? "Approved LinkedIn message" : "LinkedIn message"}</h3>
-        ${canReview && review ? action(edit ? "cancel" : "edit", edit ? "Cancel edit" : "Edit", "tx") : ""}</div>
-        ${edit ? `<textarea aria-label="LinkedIn message" rows="9" id="sales-draft" maxlength="3000" ${salesSaving ? "readonly" : ""}>${esc(edit.text)}</textarea>` : `<p class="message-copy">${esc(i.message)}</p>`}
-      </section>` : `<p class="person-hold">${esc(locked ? ({known:"You already know this person. Outreach is on hold.", skip:"You asked to exclude this person from outreach.", handle:"You’re handling the next conversation directly."})[i.reviewState] : missing)}</p>`}
-      ${canReview ? `<div class="person-actions">
-        ${review ? action("approve", "Approve person & message", "pri") : ""}
-        ${edit ? action("draft", "Save draft") : ""}
-        ${locked ? action("reset", "Reopen review") : edit ? "" : action("known", "I know them") + action("skip", "Do not contact") + (!review || note ? action("handle", "I’ll follow up", "tx") : "")}
+      <div class="person-heading"><div><h2>${esc(i.name)}</h2><p>${esc([i.clientRole || i.role, i.company].filter(Boolean).join(" · "))}</p></div>
+        ${link ? `<a class="profile-link" href="${esc(link)}" target="_blank" rel="noreferrer">LinkedIn ↗</a>` : ""}</div>
+      ${i.meetingQueue ? `<section class="meeting-next"><h3>${meetingLabels[i.meetingQueue]}</h3><p>${esc(note)}</p>
+        <div>${canAct && i.reviewState !== "skip" ? action(i.taken ? "release" : "take",i.taken ? "Release handoff" : "I’ll take over",i.taken ? "ghost" : "pri") : ""}
+        ${i.taken ? '<span>Owner · Ryan</span>' : ""}${i.crmRecord ? `<a class="profile-link" href="https://app.attio.com/m-2-develop/people/record/${esc(i.crmRecord)}" target="_blank" rel="noreferrer">Open in Attio ↗</a>` : ""}</div>
+      </section>` : ""}
+      ${!handoff && (editable || approved) ? `<section class="message-sheet"><div><h3>${approved ? "Approved message" : i.personal ? "Your personal message" : "LinkedIn message"}</h3>
+        ${editable && canAct ? action(edit ? "cancel" : "edit",edit ? "Cancel" : i.personal && !text ? "Write message" : "Edit","tx") : ""}</div>
+        ${i.personal && !approved ? '<p class="personal-help">You know this person. Write in your own words and approve the exact message.</p>' : ""}
+        ${edit ? `<textarea id="sales-draft" aria-label="LinkedIn message" rows="7" maxlength="3000">${esc(text)}</textarea>` : text ? `<p class="message-copy">${esc(text)}</p>` : ""}
+      </section>` : !handoff ? `<p class="person-hold">${esc(holdText)}</p>` : ""}
+      ${canAct && !handoff ? `<div class="person-actions">
+        ${editable && (edit || text) ? action(i.personal ? "personalApprove" : "approve","Approve message","pri") : ""}
+        ${edit ? action(i.personal ? "personalDraft" : "draft","Save draft") : ""}
+        ${!edit && !i.excluded && !i.crmHold ? (approved || ["skip","handle"].includes(i.reviewState) ? action("reset","Reopen review") : (!i.personal ? action("known","I know them","tx") : "") + action("skip","Do not contact","tx")) : ""}
       </div>` : ""}
-      <button type="button" class="history-link" data-go="item:${esc(i.id)}">Full profile &amp; history ↗</button>
+      <details class="person-notes"><summary>Contact context &amp; history</summary>
+        ${why ? `<p><b>Why this person</b> ${esc(why)}</p>` : ""}
+        ${note && !i.meetingQueue ? `<p><b>Conversation</b> ${esc(note)}</p>` : ""}
+        <p><b>LinkedIn</b> ${esc(connectionLabel(i))}</p>
+        <p><b>Attio</b> ${esc(i.crmStatus || "Outside the reconciled CRM list")}</p>
+        <button type="button" class="history-link" data-go="item:${esc(i.id)}">Full profile &amp; decision history ↗</button></details>
     </article>`;
   }
 
@@ -391,11 +463,11 @@
         ${salesEdits.has(i.id) || i.reviewState === "draft" ? '<span class="draft-flag">Draft</span>' : ""}
       </button>`;
     };
-    const tabs = views.map(([id,label,test]) => `<button type="button" data-sales-filter="${id}" aria-pressed="${active[0] === id}">${label} <span>${matches.filter(test).length}</span></button>`).join("");
-    const activities = activityViews.map(([id,label,test]) => `<option value="${id}" ${active[0] === id ? "selected" : ""}>${label} (${matches.filter(test).length})</option>`).join("");
+    const tabs = views.slice(0,4).map(([id,label,test]) => `<button type="button" data-sales-filter="${id}" aria-pressed="${active[0] === id}">${label} <span>${matches.filter(test).length}</span></button>`).join("");
+    const activities = [...views.slice(4), ...activityViews].map(([id,label,test]) => `<option value="${id}" ${active[0] === id ? "selected" : ""}>${label} (${matches.filter(test).length})</option>`).join("");
     const fault = salesLoadError || !A().salesAsOf;
     return shell("ch:Sales", `<section class="people" aria-label="Contact review">
-      <div class="people-heading"><div><h1>Sales</h1><p>Review each person and message together. Approval saves your decision only.</p></div>
+      <div class="people-heading"><div><h1>Sales</h1><p>Coordinate meetings and review messages after people connect.</p></div>
       <label class="people-search"><svg class="ln" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
         <input type="search" aria-label="Search all people" placeholder="Search people or companies" value="${esc(salesQuery)}" data-sales-search></label>
       </div>
@@ -403,13 +475,13 @@
         !salesLoaded ? '<p role="status" class="people-empty">Loading your reviews…</p>' : `
       <div class="people-controls">
         <div class="people-tabs" role="group" aria-label="Review status">${tabs}</div>
-        <select aria-label="Filter all people by activity" data-sales-activity><option value="all">All activity</option>${activities}</select>
+        <select aria-label="More contact views" data-sales-activity><option value="all">More views</option>${activities}</select>
       </div>
-      ${person ? `<div class="people-frame ${salesBrowsing ? "browsing" : ""}">
+      ${person && active[0] === "meetings" && !salesMeetingOpen ? meetingList(list) : person ? `<div class="people-frame ${active[0] === "meetings" ? "meeting-detail-frame" : salesBrowsing ? "browsing" : ""}">
         <aside class="people-list" aria-label="People">${list.map(row).join("")}</aside>
         ${personDetail(person, list)}
       </div>` : `<div class="people-empty"><p>${query ? "No matches for this search." : active[0] === "review" ? "You’re caught up on introductions." : "No people in this view yet."}</p><button type="button" class="lnk" data-sales-clear>See all people</button></div>`}
-      <p class="people-asof">Activity checked ${esc(fmt(A().salesAsOf, {month:"long",day:"numeric",year:"numeric"}))} · Meeting accepted includes conversations awaiting a time.</p>`}
+      <p class="people-asof">Attio checked ${esc(fmt(A().crmAsOf || A().salesAsOf, {month:"long",day:"numeric",year:"numeric"}))} · ${people.filter(i=>i.crmStatus).length} CRM matches out of ${people.length} people.</p>`}
     </section>`);
   }
 
@@ -437,18 +509,19 @@
       render(false);
       return;
     }
-    if (card.dataset.ref !== person.reviewRef || (edit && edit.ref !== person.reviewRef)) {
+    const meetingAction = decision === "take" || decision === "release";
+    if ((meetingAction && card.dataset.handoffRef !== person.handoffRef) || card.dataset.ref !== person.reviewRef || (edit && edit.ref !== person.reviewRef)) {
       render(false);
       toast("This review changed elsewhere. Copy any edits and reopen the latest draft.");
       return;
     }
     if (decision === "edit") {
-      salesEdits.set(id, { text: person.message, ref: person.reviewRef });
+      salesEdits.set(id, { text: person.message || "", ref: person.reviewRef });
       render(false);
       root.querySelector("#sales-draft").focus();
       return;
     }
-    const text = ["draft", "approve"].includes(decision) ? edit?.text ?? person.message : undefined;
+    const text = ["draft", "approve","personalDraft","personalApprove"].includes(decision) ? edit?.text ?? person.message : undefined;
     if (text !== undefined && !text.trim()) {
       toast("Enter a message before saving.");
       return;
@@ -458,10 +531,14 @@
     card.querySelectorAll("[data-review-action]").forEach(el => el.disabled = true);
     if (edit) card.querySelector("textarea").readOnly = true;
     try {
-      const result = await api("POST", {id: uid(), acct, itemId: id, kind: "sales", decision, text, ref: person.reviewRef, reviewVersion: person.reviewVersion});
+      const result = await api("POST", {id: uid(), acct, itemId: id, kind: "sales", decision, text, ref: meetingAction ? person.handoffRef : person.reviewRef, reviewVersion: person.reviewVersion});
       if (!events.some(e => e.id === result.event.id)) events.push(result.event);
       salesEdits.delete(id);
-      if (route === "ch:Sales" && salesId === id && decision !== "draft" && salesFilter === "review") {
+      if (decision === "known" && person.connectionState === "connected" && !person.crmHold) {
+        salesEdits.set(id, {text:"", ref:result.event.id});
+        salesFilter = "known";
+      }
+      if (route === "ch:Sales" && salesId === id && !["draft","personalDraft","known"].includes(decision) && salesFilter === "review") {
         salesId = next?.dataset.person || "";
         if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
       }
@@ -558,7 +635,7 @@
       </div>`;
     else panel = `<div class="done quiet"><p>${esc(stateText(it))}.</p></div>`;
     const files = (it.assets || []).filter((a) => a.go !== "item:" + id).map(aLink).filter(Boolean);
-    const threadText = e => ({ sales: [reviewLabels[e.decision], e.text].filter(Boolean).join("\n\n"), note: e.text, changes: `Requested changes: ${e.text}`, approve: it.sales ? "Marked this commercial record as relevant." : "Approved this version.", undo: "Withdrew an earlier decision. The original decision remains in this history.", sent: "Marked the requested input as sent." }[e.kind] || e.text || e.kind);
+    const threadText = e => ({ handoff: reviewLabels[e.decision], sales: [reviewLabels[e.decision], e.text].filter(Boolean).join("\n\n"), note: e.text, changes: `Requested changes: ${e.text}`, approve: it.sales ? "Marked this commercial record as relevant." : "Approved this version.", undo: "Withdrew an earlier decision. The original decision remains in this history.", sent: "Marked the requested input as sent." }[e.kind] || e.text || e.kind);
     const thread = `<section class="comment-thread" aria-label="Comments and history"><h2>Comments and history</h2><p class="thread-help">Leave feedback on this ${it.sales ? "commercial record" : "piece"}. Comments and decisions stay here across revisions. Times are shown in Fort Lauderdale time.</p>
       <div class="thread-entries">${th.length ? th.map(e => `<article class="msg"><header><b>${esc(e.who)}</b><time datetime="${esc(e.at)}">${esc(fmtT(e.at))}</time>${e.itemId !== id ? `<span>Earlier version</span>` : e.version ? `<span>Version ${esc(e.version)}</span>` : ""}</header><p>${esc(threadText(e))}</p></article>`).join("") : `<p class="empty">No comments yet. Start the conversation below.</p>`}</div>
       <form data-note="${id}"><label for="n-${id}">Your comment</label><textarea id="n-${id}" rows="4" maxlength="4000" placeholder="What would you like us to keep, change or clarify?" required></textarea><button class="btn pri" type="submit">Post comment</button><p class="comment-status" role="status" aria-live="polite"></p></form></section>`;
@@ -597,7 +674,7 @@
       const a = ACC[k]; const evs = events.filter((e) => e.acct === k);
       const onC = its.filter((i) => i.owner && a.clients.includes(i.owner)).length;
       return `<section class="sec"><div class="grp-h big"><span>${esc(a.name)} <span class="dim">· ${onC} with ${esc(a.clients[0])}</span></span><a href="#" data-open="${k}">Open as ${esc(a.clients[0])}</a></div>
-        ${evs.length ? [...evs].reverse().map((e) => { const it = its.find((i) => i.id === e.itemId); return `<div class="act"><span><b>${esc(e.who)}</b> ${e.kind === "sales" ? esc(reviewLabels[e.decision]) : verb[e.kind]} ${esc(it ? it.title : "")}</span>${e.text ? `<q>${esc(e.text)}</q>` : ""}<small>${fmtT(e.at)}</small></div>`; }).join("") : `<p class="empty">Nothing yet.</p>`}</section>`;
+        ${evs.length ? [...evs].reverse().map((e) => { const it = its.find((i) => i.id === e.itemId); return `<div class="act"><span><b>${esc(e.who)}</b> ${["sales","handoff"].includes(e.kind) ? esc(reviewLabels[e.decision]) : verb[e.kind]} ${esc(it ? it.title : "")}</span>${e.text ? `<q>${esc(e.text)}</q>` : ""}<small>${fmtT(e.at)}</small></div>`; }).join("") : `<p class="empty">Nothing yet.</p>`}</section>`;
     }).join("");
     return `${demobar()}<div class="app"><header class="top"><div class="topin"><span class="brand"><b>CRUDA</b> <span class="dim">Studio</span></span><span class="me"><span class="av">${esc(viewer[0])}</span></span></div></header>
       <main class="in"><section class="hero"><p class="eyebrow">Studio</p><h1>What clients did.</h1><p class="lead">Every decision and note, newest first. This page replaces notifications.</p></section>${blocks}</main></div>`;
@@ -615,7 +692,7 @@
     const peopleScroll = root.querySelector(".people-list")?.scrollTop || 0;
     root.innerHTML = h;
     const people = root.querySelector(".people-list");
-    if (people) {
+    if (people && people.querySelector('[aria-current="true"]')) {
       people.scrollTop = peopleScroll;
       const current = people.querySelector('[aria-current="true"]');
       if (current.offsetTop < people.scrollTop) people.scrollTop = current.offsetTop;
@@ -669,7 +746,7 @@
       if (!busy || (firstLoad && route === "ch:Sales")) render(false);
     }).catch(() => {
       salesLoadError = true;
-      if (route === "ch:Sales" && !salesEdits.has(salesId)) render(false);
+      if (route.startsWith("ch:") && (route !== "ch:Sales" || !salesEdits.has(salesId))) render(false);
     }).finally(() => { syncing = false; });
   };
   window.addEventListener("hashchange", () => {
@@ -724,6 +801,10 @@
 
   document.addEventListener("click", (e) => {
     const target = e.target;
+    const meeting = target.closest("[data-meeting-person]");
+    if (meeting) { salesMeetingOpen = true; selectPerson(meeting.dataset.meetingPerson); return; }
+    const contentFilter = target.closest("[data-content-filter]");
+    if (contentFilter) { contentFilters.set(route.slice(3), contentFilter.dataset.contentFilter); render(false); root.querySelector(".content-tabs [aria-pressed=true]")?.focus({preventScroll:true}); return; }
     const decision = target.closest("[data-review-action]");
     if (decision) { reviewAction(decision); return; }
     const open = target.closest("[data-sales-open]");
@@ -738,9 +819,9 @@
     const person = target.closest("[data-person]");
     if (person) { selectPerson(person.dataset.person); return; }
     const sf = target.closest("[data-sales-filter]");
-    if (sf) { salesFilter = sf.dataset.salesFilter; selectPerson("", salesFilter === "all"); return; }
+    if (sf) { salesMeetingOpen = false; salesFilter = sf.dataset.salesFilter; selectPerson("", salesFilter === "all"); return; }
     const g = e.target.closest("[data-go]");
-    if (g) { e.preventDefault(); toRoute(g.dataset.go); return; }
+    if (g) { e.preventDefault(); if (g.dataset.go === "ch:Sales" && route !== "ch:Sales" && salesFilter === "meetings") salesMeetingOpen = false; toRoute(g.dataset.go); return; }
     const op = e.target.closest("[data-open]");
     if (op) { e.preventDefault(); acct = op.dataset.open; route = "overview"; render(); return; }
     const u = e.target.closest("[data-undo]");

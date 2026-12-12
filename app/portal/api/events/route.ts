@@ -62,6 +62,8 @@ export async function POST(req: Request) {
     if (!saved) return fail(409, 'A newer decision has already been saved.')
     return NextResponse.json({ ok: true, event: saved }, { headers: NO_STORE })
   }
+  if (item.status === 'Approved' && b.kind !== 'note')
+    return fail(409, 'Ryan already supplied final copy for this version.')
   if (item.channel === 'IG Reels' && item.owner === 'Fran' && b.kind !== 'note')
     return fail(409, 'This video is waiting for a revision.')
   if (item.captionSource && b.kind === 'approve') {

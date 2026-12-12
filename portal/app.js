@@ -90,6 +90,7 @@
     return `<span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" class="ln"><path d="M4 2.5h5.5L12.5 5.5v8H4z"/><path d="M9.5 2.5v3h3"/></svg></span>`;
   }
   function tick(it) {
+    if (it.status === "Approved") return `<span class="tick done" aria-label="Final copy received">${CHECK}</span>`;
     if (it.status === "Needs approval" && canAct(it)) return `<button type="button" class="tick" data-act="approve:${it.id}" aria-label="Approve ${esc(it.title)}" title="Approve">${CHECK}</button>`;
     if (it.decided && it.decided.kind === "approve") return canUndo(it) ? `<button type="button" class="tick done" data-act="undo:${it.id}" aria-label="Undo approval of ${esc(it.title)}" title="Undo">${CHECK}</button>` : `<span class="tick done">${CHECK}</span>`;
     if (it.decided && it.decided.kind === "changes") return `<span class="tick sent" title="Changes requested"><i></i></span>`;
@@ -97,6 +98,7 @@
     return `<span class="tick none" aria-hidden="true"></span>`;
   }
   function stateText(it) {
+    if (it.status === "Approved") return "Final copy received";
     if (it.status === "Locked") return "Calendar locked";
     if (it.publicationSchedule) return it.publicationSchedule.network === "LinkedIn" ? "LinkedIn scheduled · X pending" : "Scheduled";
     if (it.status === "Live") return `Live`;
@@ -254,7 +256,7 @@
     function renderPiece(i) {
       const meta = [i.articleNumber ? i.series : i.kind, i.publication ? fmt(i.publication.at, {month:"short", day:"numeric"}) : i.publicationSchedule ? etStamp(Date.parse(i.publicationSchedule.at)) : null].filter(Boolean).join(" · ");
       const status = active === "pending" ? (i.reviewStage === "final" ? "Final approval" : "First review") :
-        active === "changes" ? "With Fran" : active === "approved" ? "Approved by Ryan" : stateText(i);
+        active === "changes" ? "With Fran" : active === "approved" && i.decided ? "Approved by Ryan" : stateText(i);
       return `<a href="#${encodeURIComponent("item:" + i.id)}" data-go="item:${esc(i.id)}" class="content-piece"><span><small>${esc(meta)}</small><strong>${esc(i.title)}</strong></span><span class="content-status">${esc(status)}</span>${CHEV}</a>`;
     }
     const body = salesLoadError ? '<p class="people-empty" role="alert">Couldn’t load the latest decisions. <button type="button" class="lnk" data-sales-retry>Try again</button></p>' :
@@ -391,7 +393,7 @@
         ${group.map(i => `<div class="meeting-row">
           <button class="meeting-name" data-meeting-person="${esc(i.id)}">${esc(i.name)}<small>${esc(i.company || i.role)}</small></button>
           <p>${esc(i.activityNote)}</p>
-          <button class="meeting-link" data-meeting-person="${esc(i.id)}">${i.taken ? "Your follow-up" : "Review handoff"} ↗</button>
+          <button class="meeting-link" data-meeting-person="${esc(i.id)}">${i.taken ? "Your follow-up" : key === "waiting" ? "View conversation" : "Review handoff"} ↗</button>
         </div>`).join("")}</section>`;
     }).join("")}</section>`;
   }
@@ -422,7 +424,7 @@
       <div class="person-heading"><div><h2>${esc(i.name)}</h2><p>${esc([i.clientRole || i.role, i.company].filter(Boolean).join(" · "))}</p></div>
         ${link ? `<a class="profile-link" href="${esc(link)}" target="_blank" rel="noreferrer">LinkedIn ↗</a>` : ""}</div>
       ${i.meetingQueue ? `<section class="meeting-next"><h3>${meetingLabels[i.meetingQueue]}</h3><p>${esc(note)}</p>
-        <div>${canAct && i.reviewState !== "skip" ? action(i.taken ? "release" : "take",i.taken ? "Release handoff" : "I’ll take over",i.taken ? "ghost" : "pri") : ""}
+        <div>${canAct && i.reviewState !== "skip" ? action(i.taken ? "release" : "take",i.taken ? "Release handoff" : i.meetingQueue === "waiting" ? "Manage this thread" : "I’ll take over",i.taken || i.meetingQueue === "waiting" ? "ghost" : "pri") : ""}
         ${i.taken ? '<span>Owner · Ryan</span>' : ""}${i.crmRecord ? `<a class="profile-link" href="https://app.attio.com/m-2-develop/people/record/${esc(i.crmRecord)}" target="_blank" rel="noreferrer">Open in Attio ↗</a>` : ""}</div>
       </section>` : ""}
       ${!handoff && (editable || approved) ? `<section class="message-sheet"><div><h3>${approved ? "Approved message" : i.personal ? "Your personal message" : "LinkedIn message"}</h3>

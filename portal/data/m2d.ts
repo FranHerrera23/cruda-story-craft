@@ -131,6 +131,14 @@ const publishedArticles: Record<string, any> = {
   "article-b02-v3": { url: "https://www.m2develop.com/stories/from-finishing-touch-to-second-chapter/", at: "2026-11-30" },
   "article-b03-v3": { url: "https://www.m2develop.com/stories/when-to-bring-in-a-designer-for-a-new-build/", at: "2026-11-30" },
 };
+// A client-supplied final clears review only for the version it belongs to.
+function editorialReviewState(version: number, suppliedFinalVersion: number | undefined, stage: string | undefined, why: string) {
+  if (version === suppliedFinalVersion) {
+    return { owner: "Fran", status: "Approved", why: "Ryan supplied the final wording. Fran coordinates publication." };
+  }
+  return { owner: "Ryan", status: "Needs approval", reviewStage: stage || "first", why };
+}
+
 const articleReviews = library ? library.articles.map((a: any) => ({
   id: `article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`,
   historyItemIds: Array.from({length: Math.max(0, (a.articleVersion || 2) - 2)}, (_, i) => `article-${a.code.toLowerCase()}-v${i+2}`),
@@ -138,11 +146,10 @@ const articleReviews = library ? library.articles.map((a: any) => ({
   historyItemId: a.code === "B06" ? "brokers" : `article-${a.code.toLowerCase()}`,
   channel: "Website", kind: "Article", story: a.code, title: a.title,
   series: a.code.startsWith("B") ? "Build · revised manuscript" : "Monthly · Oct 20 to Nov 20 · revised manuscript",
-  owner: "Ryan", status: "Needs approval", version: a.articleVersion || 2,
-  reviewStage: a.reviewStage || "first",
+  version: a.articleVersion || 2,
   publication: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`],
   excerpt: a.subtitle || "Read the revised manuscript below, then approve this article or request changes. Each article has its own decision.",
-  why: a.reviewNote || "This is the rewritten version. Earlier decisions remain in the history and do not approve this manuscript.",
+  ...editorialReviewState(a.articleVersion || 2, a.finalArticleVersion, a.reviewStage, a.reviewNote || "This manuscript is ready for review."),
   assets: [{ label: "Read manuscript", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : [])],
 })) : articleReviewItems();
@@ -171,11 +178,10 @@ const scheduledLinkedIn: Record<string, any> = {
 };
 const socialReviews = library ? library.articles.map((a: any) => ({
   id: `social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`, historyItemIds: a.socialVersion > 1 ? [`social-${a.code.toLowerCase()}-v1`] : [], channel: "LinkedIn", kind: "LinkedIn + X", story: a.code,
-  title: a.title, owner: "Ryan", status: "Needs approval", version: a.socialVersion || 1,
-  reviewStage: a.reviewStage || "first",
+  title: a.title, version: a.socialVersion || 1,
   post: a.linkedin, xPost: a.x,
   publicationSchedule: scheduledLinkedIn[`social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`],
-  why: "Review both versions here. Approval covers the LinkedIn post and its X version. Selected editions go out on the day their website article is published.",
+  ...editorialReviewState(a.socialVersion || 1, a.finalSocialVersion, a.reviewStage, "Review both versions here. Approval covers the LinkedIn post and its X version. Selected editions go out on the day their website article is published."),
   assets: [...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : []), { label: "Read accompanying article", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(a.linkedinUrl ? [{ label: "Read revised LinkedIn", href: a.linkedinUrl }, { label: "Read revised X", href: a.xUrl }] : a.socialDriveId ? [{ label: "Open LinkedIn + X document", href: `https://drive.google.com/file/d/${a.socialDriveId}/view` }] : [])],
 })) : [];
@@ -442,7 +448,16 @@ function numberEditorialItems(items: any[]) {
   for (const section of plan.reviewSections || []) {
     for (const link of section.links || []) {
       const latest = items.find(item => item.historyItemIds?.includes(link.go?.replace(/^item:/, "")));
-      if (latest && link.go?.startsWith("item:")) link.go = "item:" + latest.id;
+      if (latest && link.go?.startsWith("item:")) {
+        link.go = "item:" + latest.id;
+        if (latest.kind === "Article" && latest.status === "Approved" && link.articleNumber) {
+          const parts = link.label.split(" · ");
+          if (parts.length === 4) {
+            parts[2] = latest.title;
+            link.label = parts.join(" · ");
+          }
+        }
+      }
     }
   }
   const slots = new Map<string, { number: number; month: string }>();

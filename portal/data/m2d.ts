@@ -207,20 +207,20 @@ const scheduledCarousels: Record<string, any> = {
   "ig-carousel-05-v2": {
     "at": "2026-12-15T10:00:00-05:00",
     "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-3187516324382554729",
-    "verifiedAt": "2026-11-30",
-    "postId": 448170807
+    "verifiedAt": "2026-12-12",
+    "postId": 461393450
   },
   "ig-carousel-06-v2": {
-    "at": "2026-12-17T14:30:00-05:00",
+    "at": "2026-12-22T14:30:00-05:00",
     "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=3225587492225764766",
-    "verifiedAt": "2026-11-30",
-    "postId": 448170940
+    "verifiedAt": "2026-12-12",
+    "postId": 464884275
   },
   "ig-carousel-07-v2": {
-    "at": "2026-12-22T14:30:00-05:00",
+    "at": "2026-12-29T14:30:00-05:00",
     "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-7744920094768806375",
-    "verifiedAt": "2026-11-30",
-    "postId": 448171101
+    "verifiedAt": "2026-12-12",
+    "postId": 464884138
   }
 };
 const carouselReviews = library ? library.carousels.map((a: any) => ({
@@ -401,7 +401,10 @@ const reelReviews = [
 
 // Keep the video and all previous feedback. The caption comes from Ryan’s
 // matching review event in his portal, with a fresh decision for the pair.
+const revisedVideoFiles: Record<number, string> = {2: "1U-h5WiXsJUQEfKQ5lRCx5YIp9Q_ST_r5", 4: "1TPG2182lyPl7hYnCBGncVfJULWJQXdnc"}
 const captionReviews = [
+  [2, '2af4f062-166b-44b2-baed-962fcd4d125a'],
+  [4, '1d5f3b1d-b4ad-406d-b8d5-5678ab8c28d7'],
   [5, '8a111ec8-a18a-4343-8fe1-cc904046ca66'],
   [6, '974a10b6-07cb-42d8-abac-28418fce236a'],
   [3, '5f1d5c61-027b-483b-94f1-4f93c9a163aa'],
@@ -416,14 +419,14 @@ const revisedReels = captionReviews.map(([number, captionSource]) => {
     historyItemId: reel.id,
     historyItemIds: [...reel.historyItemIds, reel.id],
     captionSource,
-    assets: reel.assets.slice(0, 1),
+    assets: revisedVideoFiles[number] ? [{label: "Watch revised reel", href: `https://drive.google.com/file/d/${revisedVideoFiles[number]}/view`}] : reel.assets.slice(0, 1),
     reviewStage: 'final',
-    reviewDetail: number === 3 ? 'Your caption is in place. Check the video and text together.' : 'Video accepted. Your exact caption is below.',
+    reviewDetail: number === 2 ? "The espresso steam has been cropped out. Review the new cut with your caption." : number === 4 ? "The cut ends before the page turns. Review the new cut with your caption." : number === 3 ? 'Your caption is in place. Check the video and text together.' : 'Video accepted. Your exact caption is below.',
     excerpt: 'Watch the reel and review the caption together.',
     why: 'Approval covers this video and caption together.',
   }
 })
-const heldReels = [2, 4, 1].map(number => ({
+const heldReels = [1].map(number => ({
   ...reelReviews[number - 1],
   owner: 'Fran',
   status: number === 1 ? 'On hold' : 'Revising',

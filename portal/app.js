@@ -56,7 +56,7 @@
       let c = { ...it };
       if (it.captionSource) {
         const source = events.find(e => e.acct === acct && e.itemId === it.historyItemId && e.id === it.captionSource && e.kind === "changes" && e.who === "Ryan");
-        const caption = source?.text?.split(/please use this caption:\s*/i).at(-1).trim().split(/\n\nThanks\./)[0];
+        const caption = source?.text?.split(/please use this caption:\s*/i).at(-1).trim().match(/^[\s\S]*?^#m2develop[ \t]*$/m)?.[0]?.trim();
         if (!caption?.endsWith("#m2develop")) return { ...c, status: "On hold", owner: "Fran" };
         c.caption = caption;
       }

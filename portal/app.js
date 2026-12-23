@@ -1,5 +1,7 @@
 (() => {
   // Production: the server embeds only the accounts this person may see.
+  const franDesk = document.body.classList.contains('cr-sales')
+  let clientDesk = null
   const P = window.PORTAL; // { viewer, team, account, key, api }
   const ACC = window.PORTAL_ACCOUNTS;
   let events = [];
@@ -21,6 +23,13 @@
       if (knownItem || ["overview","ch:Instagram","ch:IG Reels","ch:LinkedIn","ch:Website","ch:Sales"].includes(initial)) route = initial;
     } catch {}
   }
+  if (ACC[acct]?.internalSales) salesFilter = "today";
+  if(franDesk){
+    const params = new URLSearchParams(location.search)
+    const person = params.get('person')
+    if(person&&ACC[acct].items.some(o=>o.id===person)){salesId=person;salesFilter='all'}
+    else{salesBrowsing=true;if(['meetings','review','all','today','pending','connected'].includes(params.get('list')))salesFilter=params.get('list')}
+  }
   const api = (method, body) => fetch(P.api + "?k=" + encodeURIComponent(P.key), { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
   const root = document.getElementById("root");
 
@@ -28,12 +37,12 @@
   const A = () => ACC[acct];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const D = (iso) => new Date(iso.length === 10 ? iso + "T12:00:00" : iso);
-  const fmt = (iso, o) => (iso ? D(iso).toLocaleDateString("en-US", o) : "");
-  const fmtT = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  const fmt = (iso, o) => (iso ? D(iso).toLocaleDateString(franDesk?"es-AR":"en-US", o) : "");
+  const fmtT = (iso) => new Date(iso).toLocaleString(franDesk?"es-AR":"en-US", { timeZone: A()?.internalSales ? "Asia/Tashkent" : "America/New_York", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
   const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const TODAY = isoDay(new Date());
   const TOMORROW = isoDay(new Date(Date.now() + 864e5));
-  const day = (iso, long) => (iso === TODAY ? "Today" : iso === TOMORROW ? "Tomorrow" : fmt(iso, long ? { weekday: "long", month: "long", day: "numeric" } : { weekday: "short", month: "short", day: "numeric" }));
+  const day = (iso, long) => (iso === TODAY ? (franDesk?"Hoy":"Today") : iso === TOMORROW ? (franDesk?"Mañana":"Tomorrow") : fmt(iso, long ? { weekday: "long", month: "long", day: "numeric" } : { weekday: "short", month: "short", day: "numeric" }));
   const team = () => !!P.team;
   const isClient = (o) => A().clients.includes(o);
   const ORDER = () => Object.keys(A().channels);
@@ -51,7 +60,9 @@
     return A().items.map((it) => {
       if (it.sales && it.recordType === "Person") {
         const history = events.filter(e => e.acct === acct && e.itemId === it.id && ["sales","handoff"].includes(e.kind));
-        return salesReview(it, history);
+        const ops = events.filter(e=>e.acct===acct && e.itemId===it.id && e.kind==='operation');
+        const latest = ops.at(-1);
+        return salesReview({...it,...(latest?.fields || {}),crmHold:latest?.fields?.reviewReady === "yes" ? false : it.crmHold,operationRef:latest?.id || ""}, history);
       }
       let c = { ...it };
       if (it.captionSource) {
@@ -109,7 +120,7 @@
     if (it.owner === viewer) return it.status === "Needs input" ? "Needs you" : "To approve";
     return `${it.owner} ${it.status.toLowerCase()}`;
   }
-  const etNow = () => { const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()); const g = (t) => p.find((x) => x.type === t).value; return { day: `${g("year")}-${g("month")}-${g("day")}`, min: (+g("hour") % 24) * 60 + +g("minute") }; };
+  const etNow = () => { const p = new Intl.DateTimeFormat("en-CA", { timeZone: A()?.internalSales ? "Asia/Tashkent" : "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()); const g = (t) => p.find((x) => x.type === t).value; return { day: `${g("year")}-${g("month")}-${g("day")}`, min: (+g("hour") % 24) * 60 + +g("minute") }; };
   const toMin = (at) => { const m = /^(\d{1,2}):(\d{2})\s*(am|pm)$/i.exec(at || ""); if (!m) return null; return ((+m[1] % 12) + (m[3].toLowerCase() === "pm" ? 12 : 0)) * 60 + +m[2]; };
   const overdue = (it) => { if (A().noDates || !it.date || it.status !== "Needs approval") return false; const n = etNow(); if (it.date < n.day) return true; if (it.date > n.day) return false; const t = toMin(it.at); return t != null && t <= n.min; };
   const when = (it, long) => overdue(it) ? (long ? "as soon as you approve" : "Ready now · goes out after your yes") : (A().noDates || !it.date ? "" : `${day(it.date, long)}${it.at ? `${long ? " at " : " · "}${esc(it.at)}` : ""}`);
@@ -136,13 +147,14 @@
     const channels = [...new Set(ORDER().filter(c => its.some(i=>i.channel===c)).map(navChannel))];
     active = active.startsWith("ch:") ? "ch:" + navChannel(active.slice(3)) : active;
     const t = [["overview", A().reviewHub ? "Review" : "Overview", false]].concat(channels.map(c => [`ch:${c}`, c === "Sales" ? "Sales" : chLabel(c), c === "Sales" ? its.some(reviewPeople) : its.some(i=>navChannel(i.channel)===c && canAct(i) && i.status==="Needs approval")]));
-    return t.map(([r, l, dot]) => `<a href="#" data-go="${r}" ${active === r ? 'aria-current="page"' : ""}>${esc(l)}${dot ? `<i class="dot" aria-label="needs you"></i>` : ""}</a>`).join("");
+    const meetings = P.account === "cruda" && !P.team && A().internalSales ? '<a href="/portal/fran/meetings">MEETINGS</a>' : "";
+    return t.map(([r, l, dot]) => `<a href="#" data-go="${r}" ${active === r ? 'aria-current="page"' : ""}>${esc(l)}${dot ? `<i class="dot" aria-label="needs you"></i>` : ""}</a>`).join("") + meetings;
   }
   /* last update: the most recent touch, ours or theirs, always in Fort Lauderdale time */
   const VERB = { approve: "approved", changes: "asked for changes on", note: "left a note on", sent: "sent", undo: "took back a decision on" };
   const etStamp = (ms) => {
     const d = new Date(ms);
-    const o = { timeZone: "America/New_York" };
+    const o = { timeZone: A()?.internalSales ? "Asia/Tashkent" : "America/New_York" };
     const t = d.toLocaleTimeString("en-US", { ...o, hour: "numeric", minute: "2-digit" }).toLowerCase();
     if (d.toLocaleDateString("en-CA", o) === etNow().day) return `today at ${t}`;
     return `${d.toLocaleDateString("en-US", { ...o, weekday: "short", month: "short", day: "numeric" })} at ${t}`;
@@ -163,7 +175,7 @@
     if (!t) return "";
     const who = t.who === viewer ? "You" : t.who;
     const what = t.kind === "handoff" ? "updated a meeting handoff" : t.kind === "sales" ? "reviewed a message" : t.kind ? `${VERB[t.kind] || "updated"} a piece` : "updated this";
-    return `<p class="stamp"><i></i><b>Last update</b> ${esc(who)} ${esc(what)}, ${esc(etStamp(t.ms))} Fort Lauderdale time</p>`;
+    return `<p class="stamp"><i></i><b>Last update</b> ${esc(who)} ${esc(what)}, ${esc(etStamp(t.ms))} ${A().internalSales ? "Tashkent" : "Fort Lauderdale"} time</p>`;
   }
 
   const shell = (active, body) => `${demobar()}
@@ -182,6 +194,14 @@
     const its = items();
     const ap = toApprove(its.filter(i=>!i.sales)), inp = toInput(its.filter(i=>!i.sales));
     const done = decidedHere(its.filter(i=>!i.sales)).filter((i) => i.decided.who === viewer || team());
+    if (A().internalSales) {
+      const people = its.filter(i=>i.sales);
+      const cards = crudaViews.slice(0,8).map(([id,label,test])=>`<button class="approval-card" data-cruda-view="${id}"><span class="approval-count">${people.filter(test).length}<small>contacts</small></span><h2>${label}</h2><span class="approval-open">Open ${CHEV}</span></button>`).join("");
+      const accounts = [...new Set(people.map(i=>i.company).filter(Boolean))].sort();
+      return shell("overview",`<section class="hero"><p class="eyebrow">YOUR SALES DESK</p><h1>One next step, Fran.</h1><p class="lead">Choose an account, review its history, then take the next step.</p>${!P.team && P.account === "cruda" ? '<a class="btn ghost sm" style="margin-top:16px" href="/portal/fran/meetings">MEETINGS · Reuniones y piezas ↗</a>' : ""}</section><section class="approval-hub">${cards}</section>
+      <section class="sec"><h2>Priority accounts</h2><div class="cruda-accounts">${["High Meadow Development","The Lookout Group","Cabo Real Estate"].map(c=>`<button class="btn ghost sm" data-company="${esc(c)}">${esc(c)}</button>`).join("")}</div><details class="more"><summary>All accounts · ${accounts.length}</summary><div class="cruda-accounts">${accounts.map(c=>`<button class="btn ghost sm" data-company="${esc(c)}">${esc(c)} · ${people.filter(i=>i.company===c).length}</button>`).join("")}</div></details></section>
+      <section class="sec"><h2>Activity recorded · week of December 14</h2><p>30 invitations verified: 20 Monday + 10 Tuesday. Daily target 20; weekly maximum 100. Reconcile LinkedIn before the next batch.</p><p class="dim">Imported records checked December 15. This portal saves your decisions and updates. LinkedIn, Gmail and Gojiberry are checked separately; no automatic outreach is running here.</p></section>`);
+    }
     if (A().reviewHub) {
       const scheduled = its.filter(i => i.publicationSchedule).sort((a,b)=>a.publicationSchedule.at.localeCompare(b.publicationSchedule.at));
       const sections = [
@@ -324,13 +344,14 @@
     invited: "Connection invitation only",
     research: "No personal outreach recorded",
   };
-  const connectionLabels = {
+  const stepName = v => ({research:'Investigación',invited:'Invitación enviada',sent:'Mensaje enviado',replied:'Respondió',meeting:'Reunión',paused:'En pausa',closed:'Cerrado'})[v]||v
+  const connectionLabels = franDesk ? {connected:'Contacto en LinkedIn',pending:'Invitación pendiente',not_accepted:'Invitación sin aceptar',unresolved:'Perfil sin verificar',unknown:'Conexión sin confirmar'} : {
     connected: "Connected on LinkedIn", pending: "Connection invitation pending",
     not_accepted: "Connection not accepted", unresolved: "LinkedIn identity unverified",
     unknown: "Connection status unconfirmed",
   };
   const connectionLabel = i => connectionLabels[i.connectionState] || i.connection || "";
-  const reviewLabels = {
+  const reviewLabels = franDesk ? {approve:'Aprobado',draft:'Borrador guardado',known:'Mensaje personal pendiente',skip:'Sin contacto',handle:'Seguimiento personal',reset:'Reabierto',review:'Para revisar',take:'Seguimiento asignado',release:'De vuelta en la lista',personalDraft:'Borrador personal guardado',personalApprove:'Mensaje personal aprobado'} : {
     approve: "Approved", draft: "Draft saved", known: "Personal message needed", skip: "Do not contact",
     handle: "Ryan following up", reset: "Reopened", review: "To review", take: "Taken over by Ryan",
     release: "Returned to queue", personalDraft: "Personal draft saved", personalApprove: "Personal message approved",
@@ -356,6 +377,47 @@
     ["inbound", "Incoming introductions", i => i.outreachStage === "inbound"],
     ["invited", "Invitation only", i => i.outreachStage === "invited"],
   ];
+
+  const crudaViews = [
+    ["today","Próximos pasos",i=>i.nextReview && i.nextReview<=TODAY && !["paused","closed"].includes(i.outreachStage) && i.reviewState!=="skip"],
+    ["connected","Aceptadas",i=>i.connectionState==="connected" && ["research","invited"].includes(i.outreachStage)],
+    ["pending","Pendientes",i=>i.connectionState==="pending"],
+    ["all","Todos",()=>true],
+    ["followup","Seguimientos",i=>i.outreachStage==="sent"],
+    ["demo","Con prototipo",i=>!!i.demo],
+    ["review","Mensajes",i=>reviewPeople(i) || (!!i.reviewMessage && i.crmHold)],
+    ["approve","Aprobados",i=>["approve","personalApprove"].includes(i.reviewState)],
+    ["replied","Respondieron",i=>i.outreachStage==="replied"],
+    ["meetings","Meetings",i=>i.outreachStage==="meeting"],
+    ["paused","En pausa",i=>["paused","closed"].includes(i.outreachStage)],
+    ["skip","No contactar",i=>i.reviewState==="skip"],
+  ];
+  function operationPanel(i) {
+    if (!A().internalSales) return "";
+    const peers = items().filter(p=>p.company===i.company && p.id!==i.id);
+    return `<section class="meeting-next cruda-next"><h3>Próximo paso · ${esc(i.owner || "Fran")}</h3><p>${esc(i.nextAction || "Revisar la cuenta antes de contactar.")}</p>${i.meetingId && !i.nextReview ? "" : `<p><b>${i.nextReview ? esc(day(i.nextReview,true)) : "Sin fecha de revisión"}</b> · ${esc(stepName(i.outreachStage))} · ${esc(connectionLabel(i))}</p>`}
+      ${i.meetingId ? `<a class="profile-link" href="/portal/fran/meetings#${esc(i.meetingId)}">Ver reunión →</a>` : ""}
+      <a class="profile-link" href="/portal/fran/meetings?sales=${encodeURIComponent(i.id)}">+ Registrar reunión</a>
+      ${i.demo ? `<a class="profile-link" href="${esc(i.demo)}" target="_blank" rel="noreferrer">Ver prototipo ↗</a>` : ""}
+      <p class="dim">Verificado ${esc(i.checkedAt || "fecha pendiente")} · ${esc(i.evidence || "Revisá la conversación original.")}</p>
+      ${peers.length ? `<details><summary>${peers.length} contactos más en esta cuenta</summary>${peers.map(p=>`<p><button class="lnk" data-sales-open="${esc(p.id)}">${esc(p.name)}</button> · ${esc(stepName(p.outreachStage))} · ${esc(p.nextAction)}</p>`).join("")}</details>` : ""}
+      <details class="operation-edit"><summary>Actualizar estado y próximo paso</summary><form data-operation="${esc(i.id)}" data-operation-ref="${esc(i.operationRef)}">
+      <label>Estado del contacto<select name="outreachStage">${["research","invited","sent","replied","meeting","paused","closed"].map(v=>`<option value="${v}" ${i.outreachStage===v?"selected":""}>${stepName(v)}</option>`).join("")}</select></label>
+      <label>LinkedIn<select name="connectionState">${["unknown","connected","pending","not_accepted","unresolved"].map(v=>`<option value="${v}" ${i.connectionState===v?"selected":""}>${connectionLabels[v]}</option>`).join("")}</select></label>
+      <label>Conversación revisada<select name="reviewReady"><option value="no">Revisar antes de aprobar</option><option value="yes" ${i.reviewReady==="yes"?"selected":""}>Verificada · revisar borrador</option></select></label>
+      <label>Responsable<input name="owner" value="${esc(i.owner||"Fran")}" maxlength="80" required></label><label>Fecha de revisión<input name="nextReview" type="date" value="${esc(i.nextReview||"")}"></label>
+      <label>Próximo paso<textarea name="nextAction" rows="3" maxlength="1500" required>${esc(i.nextAction)}</textarea></label>
+      <label>Fuente de esta actualización<textarea name="evidence" rows="2" maxlength="2000" placeholder="Qué revisaste, dónde y cuándo" required></textarea></label><button class="btn pri sm" type="submit">Guardar</button><p class="dim">Verificá la conversación antes de actualizar el estado. Guardar no envía mensajes.</p></form></details></section>`;
+  }
+  document.addEventListener("submit",async e=>{
+    const form=e.target.closest("[data-operation]"); if(!form)return; e.preventDefault();
+    if(salesSaving || !salesLoaded || salesLoadError)return;
+    salesSaving=true; const btn=form.querySelector('button[type="submit"]');btn.disabled=true;
+    try { const result=await api("POST",{id:uid(),acct,itemId:form.dataset.operation,kind:"operation",ref:form.dataset.operationRef,fields:Object.fromEntries(new FormData(form))});
+      if(!events.some(e=>e.id===result.event.id))events.push(result.event);salesSaving=false;toast((franDesk?"Registro guardado. No se envió nada.":"Record saved. No message sent."));render(false);
+    } catch(error){toast(error.message==="409"?(franDesk?"El registro cambió. Recargá y revisalo antes de guardar.":"Changed elsewhere. Reload and check before saving."):(franDesk?"No se guardó. Tu texto sigue acá.":"Could not save. Your text is still here."));if(error.message==="409")sync();}
+    finally{salesSaving=false;btn.disabled=false;}
+  });
 
   const meetingLabels = {coordinate: "Ready to coordinate", check: "Check outcome", waiting: "Awaiting their reply"};
   function salesReview(person, history) {
@@ -404,31 +466,36 @@
     const edit = salesEdits.get(i.id);
     const approved = ["approve","personalApprove"].includes(i.reviewState);
     const blocked = i.reviewState === "skip" || i.crmHold || i.reviewState === "handle";
-    const editable = !approved && !blocked && i.connectionState === "connected" && i.profile && (i.personal || i.reviewMessage);
-    const canAct = !team() && viewer === "Ryan" && i.reviewVersion;
+    const editable = !approved && !blocked && (i.connectionState === "connected" || i.reviewBeforeAcceptance || i.messageChannel === "email") && (i.profile || i.messageChannel === "email") && (i.personal || i.reviewMessage);
+    const canAct = ((!team() && viewer === "Ryan") || (A().internalSales && viewer === "Fran")) && i.reviewVersion;
     const action = (id, label, style = "ghost") => `<button type="button" class="btn sm ${style}" data-review-action="${id}" ${salesSaving ? "disabled" : ""}>${label}</button>`;
     const move = (target, label, arrow) => `<button type="button" data-person="${esc(target?.id)}" aria-label="${label}" ${target ? "" : "disabled"}>${arrow}</button>`;
     const why = i.reviewReason || i.fit || i.clientSummary || i.commercial;
     const note = i.activityNote;
-    const handoff = salesFilter === "meetings";
+    const handoff = !A().internalSales && salesFilter === "meetings";
     const text = edit?.text ?? i.message;
     let holdText = i.crmStatus || "Check the latest conversation before preparing a follow-up.";
-    if (i.reviewState === "skip") holdText = "Excluded from invitations and messages.";
+    if(franDesk && i.meetingId && i.crmHold && i.reviewState !== 'skip')holdText=i.crmStatus||"Reunión realizada"
+    else if (i.reviewState === "skip") holdText = "Excluded from invitations and messages.";
     else if (i.connectionState !== "connected") holdText = i.personal ? "When they accept, write a personal message here." : "The message review opens once they accept on LinkedIn.";
     else if (i.reviewState === "handle") holdText = "You’re handling the conversation directly.";
     return `<article class="person-detail" data-review-id="${esc(i.id)}" data-ref="${esc(i.reviewRef)}" data-handoff-ref="${esc(i.handoffRef)}">
       <div class="people-nav">
-        ${handoff ? '<button type="button" class="history-link" data-sales-filter="meetings">‹ All meetings</button>' : '<button type="button" class="people-back" data-browse>‹ People</button>'}
-        <div class="people-pager"><span>${pos + 1} of ${list.length}</span>${move(list[pos-1], "Previous person", "‹")}${move(list[pos+1], "Next person", "›")}</div>
+        ${handoff ? '<button type="button" class="history-link" data-sales-filter="meetings">‹ All meetings</button>' : `<button type="button" class="people-back" data-browse>‹ ${A().internalSales?"Contactos":"People"}</button>`}
+        <div class="people-pager"><span>${pos + 1} ${A().internalSales?"de":"of"} ${list.length}</span>${move(list[pos-1], "Previous person", "‹")}${move(list[pos+1], "Next person", "›")}</div>
       </div>
       <div class="person-heading"><div><h2>${esc(i.name)}</h2><p>${esc([i.clientRole || i.role, i.company].filter(Boolean).join(" · "))}</p></div>
         ${link ? `<a class="profile-link" href="${esc(link)}" target="_blank" rel="noreferrer">LinkedIn ↗</a>` : ""}</div>
+      ${operationPanel(i)}
       ${i.meetingQueue ? `<section class="meeting-next"><h3>${meetingLabels[i.meetingQueue]}</h3><p>${esc(note)}</p>
         <div>${canAct && i.reviewState !== "skip" ? action(i.taken ? "release" : "take",i.taken ? "Release handoff" : i.meetingQueue === "waiting" ? "Manage this thread" : "I’ll take over",i.taken || i.meetingQueue === "waiting" ? "ghost" : "pri") : ""}
         ${i.taken ? '<span>Owner · Ryan</span>' : ""}${i.crmRecord ? `<a class="profile-link" href="https://app.attio.com/m-2-develop/people/record/${esc(i.crmRecord)}" target="_blank" rel="noreferrer">Open in Attio ↗</a>` : ""}</div>
       </section>` : ""}
-      ${!handoff && (editable || approved) ? `<section class="message-sheet"><div><h3>${approved ? "Approved message" : i.personal ? "Your personal message" : "LinkedIn message"}</h3>
+      ${!handoff && (editable || approved || i.reviewMessage) ? `<section class="message-sheet"><div><h3>${approved ? "Approved message" : i.personal ? "Your personal message" : i.messageChannel === "email" ? "Email draft" : "LinkedIn message"}</h3>
         ${editable && canAct ? action(edit ? "cancel" : "edit",edit ? "Cancel" : i.personal && !text ? "Write message" : "Edit","tx") : ""}</div>
+        ${i.crmHold ? `<p class="personal-help">${esc(holdText)}</p>` : ""}
+        ${i.messageChannel === "email" ? `<dl class="facts"><dt>From</dt><dd>strategy.franherrera@gmail.com</dd><dt>To</dt><dd>${esc(i.email)}</dd><dt>Cc / Bcc</dt><dd>${esc([i.cc,i.bcc].filter(Boolean).join(" / ") || "None")}</dd><dt>Subject</dt><dd>${esc(i.subject)}</dd><dt>Attachments</dt><dd>${esc(i.attachments || "None")}</dd></dl>` : ""}
+        ${i.reviewBeforeAcceptance && i.connectionState !== "connected" ? '<p class="personal-help">Invitation pending. You can approve the draft now. Nothing is sent automatically; sending also requires an accepted connection.</p>' : ""}
         ${i.personal && !approved ? '<p class="personal-help">You know this person. Write in your own words and approve the exact message.</p>' : ""}
         ${edit ? `<textarea id="sales-draft" aria-label="LinkedIn message" rows="7" maxlength="3000">${esc(text)}</textarea>` : text ? `<p class="message-copy">${esc(text)}</p>` : ""}
       </section>` : !handoff ? `<p class="person-hold">${esc(holdText)}</p>` : ""}
@@ -441,19 +508,21 @@
         ${why ? `<p><b>Why this person</b> ${esc(why)}</p>` : ""}
         ${note && !i.meetingQueue ? `<p><b>Conversation</b> ${esc(note)}</p>` : ""}
         <p><b>LinkedIn</b> ${esc(connectionLabel(i))}</p>
-        <p><b>Attio</b> ${esc(i.crmStatus || "Outside the reconciled CRM list")}</p>
+        <p><b>${A().internalSales ? "Source" : "Attio"}</b> ${esc(A().internalSales ? i.source || "CRUDA activity log" : i.crmStatus || "Outside the reconciled CRM list")}</p>
         <button type="button" class="history-link" data-go="item:${esc(i.id)}">Full profile &amp; decision history ↗</button></details>
     </article>`;
   }
 
   function salesPage() {
     const people = items().filter(i => i.sales && i.recordType === "Person");
-    const views = A().salesAsOf ? salesViews : salesViews.slice(-1);
+    const views = A().internalSales ? crudaViews : A().salesAsOf ? salesViews : salesViews.slice(-1);
     const active = [...views, ...activityViews].find(v => v[0] === salesFilter) || views[0];
     const query = salesQuery.trim().toLowerCase();
-    const matches = people.filter(i => [i.name, i.company, i.role, i.clientRole].join(" ").toLowerCase().includes(query));
+    const clean=t=>franDesk?t.normalize("NFD").replace(/[\u0300-\u036f]/g,""):t
+    const matches = people.filter(i => clean([i.name,i.company,i.role,i.clientRole].join(" ").toLowerCase()).includes(clean(query)));
     const list = matches.filter(active[2]).sort((a,b) =>
       Number(!!a.known) - Number(!!b.known) || (a.reviewRank ?? 99) - (b.reviewRank ?? 99) || a.name.localeCompare(b.name));
+    if(clientDesk&&active[0]==='meetings')list.sort((a,b)=>['coordinate','check','waiting'].indexOf(a.meetingQueue)-['coordinate','check','waiting'].indexOf(b.meetingQueue))
     const person = list.find(i => i.id === salesId) || list[0];
     salesId = person?.id || "";
     const row = i => {
@@ -466,28 +535,48 @@
       </button>`;
     };
     const tabs = views.slice(0,4).map(([id,label,test]) => `<button type="button" data-sales-filter="${id}" aria-pressed="${active[0] === id}">${label} <span>${matches.filter(test).length}</span></button>`).join("");
-    const activities = [...views.slice(4), ...activityViews].map(([id,label,test]) => `<option value="${id}" ${active[0] === id ? "selected" : ""}>${label} (${matches.filter(test).length})</option>`).join("");
+    const activities = [...views.slice(4), ...(A().internalSales ? [] : activityViews)].map(([id,label,test]) => `<option value="${id}" ${active[0] === id ? "selected" : ""}>${label} (${matches.filter(test).length})</option>`).join("");
     const fault = salesLoadError || !A().salesAsOf;
+    if(clientDesk)return clientDesk.people({people,person,list,row,active,tabs,activities,fault})
+    if(franDesk){
+      const filterNames={today:'Hoy',connected:'Aceptadas',pending:'Pendientes',all:'Todos'}
+      const filters=views.slice(0,4).map(([id,label,test])=>`<button type="button" data-sales-filter="${id}" aria-pressed="${active[0]===id}">${filterNames[id]} <span>${matches.filter(test).length}</span></button>`).join('')
+      return `<section class="people-frame cr-split ${salesBrowsing||!person?'browsing':''}" aria-label="Ventas">
+        <aside class="cr-index"><div class="cr-sidehead"><h1>Sales</h1><span>${people.length} contactos</span></div>
+        <div class="modes">${filters}</div>
+        <div class="tools"><input type="search" aria-label="Buscar en Sales" placeholder="Persona o empresa" value="${esc(salesQuery)}" data-sales-search>
+        <select aria-label="Más vistas de contactos" data-sales-activity><option value="all">Más vistas</option>${activities}</select></div>
+        <div class="people-list" aria-label="Contactos">${!salesLoaded&&!fault?'<p class="empty">Cargando contactos…</p>':list.map(row).join('')||'<p class="empty">Sin resultados. <button data-sales-clear>Ver todos</button></p>'}</div>
+        <div class="cr-footnote">${A().salesAsOf?'Datos del '+esc(A().salesAsOf)+' · ':''}Verificá el hilo antes de contactar.</div></aside>
+        ${fault?'<p role="alert" class="people-empty">No pudimos cargar los últimos cambios. <button data-sales-retry>Reintentar</button></p>':!salesLoaded?'<p class="empty">Cargando…</p>':person?personDetail(person,list):'<div class="people-empty">No hay contactos en esta vista.</div>'}
+      </section>`
+    }
     return shell("ch:Sales", `<section class="people" aria-label="Contact review">
-      <div class="people-heading"><div><h1>Sales</h1><p>Coordinate meetings and review messages after people connect.</p></div>
+      <div class="people-heading"><div><h1>Sales</h1><p>${A().internalSales?"Revisá el historial y elegí el próximo paso.":"Review each message before it is sent. Nothing goes out without your approval."}</p></div>
       <label class="people-search"><svg class="ln" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
-        <input type="search" aria-label="Search all people" placeholder="Search people or companies" value="${esc(salesQuery)}" data-sales-search></label>
+        <input type="search" aria-label="Search all people" placeholder="${A().internalSales?"Buscar persona o empresa":"Search people or companies"}" value="${esc(salesQuery)}" data-sales-search></label>
       </div>
       ${fault ? `<p role="alert" class="people-empty">We couldn’t load the latest decisions. <button class="lnk" data-sales-retry>Try again</button></p>` :
         !salesLoaded ? '<p role="status" class="people-empty">Loading your reviews…</p>' : `
       <div class="people-controls">
         <div class="people-tabs" role="group" aria-label="Review status">${tabs}</div>
-        <select aria-label="More contact views" data-sales-activity><option value="all">More views</option>${activities}</select>
+        <select aria-label="More contact views" data-sales-activity><option value="all">${A().internalSales?"Más vistas":"More views"}</option>${activities}</select>
       </div>
-      ${person && active[0] === "meetings" && !salesMeetingOpen ? meetingList(list) : person ? `<div class="people-frame ${active[0] === "meetings" ? "meeting-detail-frame" : salesBrowsing ? "browsing" : ""}">
+      ${person && !A().internalSales && active[0] === "meetings" && !salesMeetingOpen ? meetingList(list) : person ? `<div class="people-frame ${active[0] === "meetings" ? "meeting-detail-frame" : salesBrowsing ? "browsing" : ""}">
         <aside class="people-list" aria-label="People">${list.map(row).join("")}</aside>
         ${personDetail(person, list)}
       </div>` : `<div class="people-empty"><p>${query ? "No matches for this search." : active[0] === "review" ? "You’re caught up on introductions." : "No people in this view yet."}</p><button type="button" class="lnk" data-sales-clear>See all people</button></div>`}
-      <p class="people-asof">Attio checked ${esc(fmt(A().crmAsOf || A().salesAsOf, {month:"long",day:"numeric",year:"numeric"}))} · ${people.filter(i=>i.crmStatus).length} CRM matches out of ${people.length} people.</p>`}
+      <p class="people-asof">${A().internalSales ? "Records imported" : "Attio checked"} ${esc(fmt(A().crmAsOf || A().salesAsOf, {month:"long",day:"numeric",year:"numeric"}))} · ${A().internalSales ? "Check the live thread before outreach. " : people.filter(i=>i.crmStatus).length + " CRM matches. "}${people.length} people.</p>`}
     </section>`);
   }
 
   function selectPerson(id, browse = false) {
+    if(franDesk){
+      const params=new URLSearchParams({view:'sales'})
+      if(id&&!browse)params.set('person',id)
+      else params.set('list',salesFilter)
+      history.replaceState(null,'','?'+params+'#sales')
+    }
     salesId = id;
     salesBrowsing = browse;
     render(false);
@@ -495,7 +584,7 @@
   }
 
   async function reviewAction(button) {
-    if (team() || salesSaving || !salesLoaded) return;
+    if ((team() && !A().internalSales) || salesSaving || !salesLoaded) return;
     if (salesLoadError) {
       toast("Reconnecting. Check your draft before saving again.");
       sync();
@@ -525,20 +614,20 @@
     }
     const text = ["draft", "approve","personalDraft","personalApprove"].includes(decision) ? edit?.text ?? person.message : undefined;
     if (text !== undefined && !text.trim()) {
-      toast("Enter a message before saving.");
+      toast((franDesk?"Escribí el mensaje antes de guardar.":"Enter a message before saving."));
       return;
     }
     const next = root.querySelector(".person-row[aria-current=true]")?.nextElementSibling;
     salesSaving = true;
     card.querySelectorAll("[data-review-action]").forEach(el => el.disabled = true);
-    if (edit) card.querySelector("textarea").readOnly = true;
+    if (edit) card.querySelector("#sales-draft").readOnly = true;
     try {
       const result = await api("POST", {id: uid(), acct, itemId: id, kind: "sales", decision, text, ref: meetingAction ? person.handoffRef : person.reviewRef, reviewVersion: person.reviewVersion});
       if (!events.some(e => e.id === result.event.id)) events.push(result.event);
       salesEdits.delete(id);
       if (decision === "known" && person.connectionState === "connected" && !person.crmHold) {
         salesEdits.set(id, {text:"", ref:result.event.id});
-        salesFilter = "known";
+        salesFilter = franDesk?"all":"known";
       }
       if (route === "ch:Sales" && salesId === id && !["draft","personalDraft","known"].includes(decision) && salesFilter === "review") {
         salesId = next?.dataset.person || "";
@@ -549,7 +638,7 @@
       if (error.message === "409") {
         sync();
         toast("This review has changed. Check the latest version before deciding again.");
-      } else toast("Couldn’t save this decision. Please try again.");
+      } else toast((franDesk?"No se pudo guardar. Volvé a intentar.":"Couldn’t save this decision. Please try again."));
     } finally {
       salesSaving = false;
       if (route === "ch:Sales") render(false);
@@ -562,7 +651,7 @@
     const cursor = e.target.selectionStart;
     salesQuery = e.target.value;
     salesId = "";
-    salesFilter = "all";
+    if(!clientDesk||salesFilter!=="meetings")salesFilter = "all";
     salesBrowsing = true;
     render(false);
     const field = root.querySelector("[data-sales-search]");
@@ -572,12 +661,12 @@
   document.addEventListener("change", e => {
     if (!e.target.matches("[data-sales-activity]")) return;
     salesFilter = e.target.value;
-    selectPerson("");
+    selectPerson("",franDesk||!!clientDesk);
   });
 
   function salesProfile(it) {
     const section = (title, text) => text ? `<section class="doc"><h2>${esc(title)}</h2><p>${esc(text)}</p></section>` : "";
-    const facts = [["Company",it.company],["Role",it.clientRole || it.role],["Location",it.location],["LinkedIn connection",connectionLabel(it)],["Outreach",outreachLabels[it.outreachStage]]];
+    const facts = franDesk ? [["Empresa",it.company],["Cargo",it.clientRole || it.role],["Ubicación",it.location],["LinkedIn",connectionLabel(it)],["Estado",stepName(it.outreachStage)]] : [["Company",it.company],["Role",it.clientRole || it.role],["Location",it.location],["LinkedIn connection",connectionLabel(it)],["Outreach",outreachLabels[it.outreachStage]]];
     return `<section class="doc"><dl class="facts">${facts.filter(x=>x[1]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>
     ${section("Conversation",it.activityNote)}${section("Why this contact",it.fit || it.clientSummary || it.commercial)}
     ${section("Decision they influence",it.decision)}
@@ -641,6 +730,9 @@
     const thread = `<section class="comment-thread" aria-label="Comments and history"><h2>Comments and history</h2><p class="thread-help">Leave feedback on this ${it.sales ? "commercial record" : "piece"}. Comments and decisions stay here across revisions. Times are shown in Fort Lauderdale time.</p>
       <div class="thread-entries">${th.length ? th.map(e => `<article class="msg"><header><b>${esc(e.who)}</b><time datetime="${esc(e.at)}">${esc(fmtT(e.at))}</time>${e.itemId !== id ? `<span>Earlier version</span>` : e.version ? `<span>Version ${esc(e.version)}</span>` : ""}</header><p>${esc(threadText(e))}</p></article>`).join("") : `<p class="empty">No comments yet. Start the conversation below.</p>`}</div>
       <form data-note="${id}"><label for="n-${id}">Your comment</label><textarea id="n-${id}" rows="4" maxlength="4000" placeholder="What would you like us to keep, change or clarify?" required></textarea><button class="btn pri" type="submit">Post comment</button><p class="comment-status" role="status" aria-live="polite"></p></form></section>`;
+    if(clientDesk)return clientDesk.reader({it,panel,thread,files,sibs,priorDecisions})
+    if(franDesk&&it.sales)return `<div class="cr-profile"><div class="cr-bar"><button class="back-profile" data-go="ch:Sales">‹ Volver a Sales</button><button data-sales-open="${esc(it.id)}">Ver contacto →</button></div>
+      <div class="cr-scroll"><div class="sales-doc"><h1>${esc(it.name||it.title)}</h1>${salesProfile(it)}${it.why?`<p>${esc(it.why)}</p>`:''}${files.join('')}${thread}</div></div></div>`
     return shell(`ch:${it.channel}`, `
       <div class="itbar">
         <a href="#" class="back" data-go="${qi >= 0 ? "overview" : "ch:" + it.channel}"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6"/></svg>${qi >= 0 ? "Overview" : esc(chLabel(it.channel))}</a>
@@ -683,16 +775,103 @@
   }
 
   /* ── render */
+  const salesText = new Map(Object.entries({
+    "Contact context & history": "Contexto e historial",
+    "Full profile & decision history ↗": "Perfil completo e historial →",
+    "Why this person": "Por qué este contacto",
+    "Conversation": "Conversación",
+    "Source": "Fuente",
+    "Check the latest conversation before preparing a follow-up.": "Revisá la última conversación antes de retomar el contacto.",
+    "Excluded from invitations and messages.": "Contacto excluido de invitaciones y mensajes.",
+    "The message review opens once they accept on LinkedIn.": "Cuando acepte tu invitación en LinkedIn, vas a poder revisar el mensaje.",
+    "When they accept, write a personal message here.": "Cuando acepte, escribí acá tu mensaje personal.",
+    "You’re handling the conversation directly.": "Estás llevando la conversación personalmente.",
+    "LinkedIn message": "Mensaje de LinkedIn",
+    "Approved message": "Mensaje aprobado",
+    "Your personal message": "Tu mensaje personal",
+    "Email draft": "Borrador de correo",
+    "Edit": "Editar",
+    "Cancel": "Cancelar",
+    "Write message": "Escribir mensaje",
+    "Save draft": "Guardar borrador",
+    "Reopen review": "Reabrir revisión",
+    "I know them": "Lo conozco",
+    "Do not contact": "No contactar",
+    "Approve message": "Aprobar mensaje",
+    "From": "De",
+    "To": "Para",
+    "Subject": "Asunto",
+    "Attachments": "Adjuntos",
+    "Draft": "Borrador",
+    "Comments and history": "Comentarios e historial",
+    "Your comment": "Tu comentario",
+    "Post comment": "Guardar comentario",
+    "No comments yet. Start the conversation below.": "Todavía no hay comentarios.",
+    "Why this contact": "Por qué este contacto",
+    "Decision they influence": "Decisiones en las que participa",
+    "Discussion topic": "Tema de conversación",
+    "Listings and projects": "Proyectos",
+    "You know this person. Write in your own words and approve the exact message.": "Ya conocés a esta persona. Escribí y revisá el mensaje antes de aprobarlo.",
+    "Invitation pending. You can approve the draft now. Nothing is sent automatically; sending also requires an accepted connection.": "Invitación pendiente. Podés aprobar el borrador ahora y enviarlo cuando acepte.",
+    "Previous person": "Contacto anterior",
+    "Next person": "Contacto siguiente"
+}))
+  function localizeSales(){
+    for(const el of root.querySelectorAll('.person-notes summary,.person-notes b,.history-link,.person-actions button,.message-sheet button,.message-sheet h3,.personal-help,.person-hold,.facts dt,.draft-flag,.cr-profile h2,.comment-thread label,.comment-thread button,.thread-entries .empty')){
+      const label=salesText.get(el.textContent.trim())
+      if(label)el.textContent=label
+    }
+    for(const el of root.querySelectorAll('[aria-label]')){
+      const label=salesText.get(el.getAttribute('aria-label'))
+      if(label)el.setAttribute('aria-label',label)
+    }
+    const help=root.querySelector('.thread-help')
+    if(help)help.textContent='Las decisiones y notas quedan en esta ficha. Hora de Tashkent.'
+    const note=root.querySelector('[data-note] textarea')
+    if(note)note.placeholder='Dejá una nota sobre este contacto'
+  }
   function render(top = true) {
     let h;
-    if (route === "studio" && team()) h = studio();
+    if(clientDesk)h=clientDesk.page()
+    else if (route === "studio" && team()) h = studio();
     else if (route.startsWith("ch:")) h = channel(route.slice(3));
     else if (route.startsWith("item:")) h = item(route.slice(5));
+    else if (document.body.classList.contains("cr-sales")) return location.replace("/portal/fran");
     else h = overview();
     root.classList.toggle("anim", top && !skipAnim);
     skipAnim = false;
     const peopleScroll = root.querySelector(".people-list")?.scrollTop || 0;
+    if(clientDesk)clientDesk.remember()
     root.innerHTML = h;
+    if(clientDesk)clientDesk.mount()
+    if(franDesk){
+      localizeSales()
+      const detail=root.querySelector('.person-detail')
+      if(detail){
+        const top=detail.querySelector('.people-nav'),actions=detail.querySelector('.person-actions')
+        top.classList.add('cr-bar')
+        const scroller=document.createElement('div'),doc=document.createElement('div')
+        scroller.className='cr-scroll';doc.className='sales-doc'
+        for(const node of [...detail.children])if(node!==top&&node!==actions)doc.append(node)
+        scroller.append(doc);detail.append(scroller)
+        const dock=document.createElement('div')
+        dock.className='cr-dock'
+        const label=document.createElement('small');label.textContent='Sin envío automático'
+        const update=document.createElement('button');update.type='button';update.className='main';update.textContent='Actualizar estado'
+        update.onclick=()=>{const form=doc.querySelector('.operation-edit');if(form){form.open=true;form.scrollIntoView({block:'start'});form.querySelector('select').focus({preventScroll:true})}}
+        if(actions?.querySelector('button')){dock.append(label,actions);actions.classList.add('actions');if(!actions.querySelector('.pri'))actions.prepend(update)}
+        else dock.append(label,update)
+        const operation=doc.querySelector('.operation-edit')
+        if(operation){
+          const save=document.createElement('button')
+          save.type='button';save.className='main';save.textContent='Guardar estado'
+          save.onclick=()=>operation.querySelector('form').requestSubmit()
+          const base=[...dock.childNodes]
+          operation.ontoggle=()=>{if(operation.open)dock.replaceChildren(label,save);else dock.replaceChildren(...base)}
+        }
+        detail.append(dock)
+      }
+    }
     const people = root.querySelector(".people-list");
     if (people && people.querySelector('[aria-current="true"]')) {
       people.scrollTop = peopleScroll;
@@ -746,14 +925,17 @@
       salesLoadError = false;
       const local = events.filter((e) => !r.events.some((x) => x.id === e.id) && Date.now() - Date.parse(e.at) < 15000);
       events = r.events.concat(local);
-      const busy = document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
-      if (!busy || (firstLoad && route === "ch:Sales")) render(false);
+      const busy = !!root.querySelector(".operation-edit[open]") || document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
+      if(clientDesk && !firstLoad && clientDesk.editing())return
+      if (!busy || (firstLoad && (clientDesk || route === "ch:Sales"))) render(false);
     }).catch(() => {
       salesLoadError = true;
-      if (route.startsWith("ch:") && (route !== "ch:Sales" || !salesEdits.has(salesId))) render(false);
+      if(clientDesk){if(!clientDesk.editing())render(false);return}
+      if (!root.querySelector(".operation-edit[open]") && route.startsWith("ch:") && (route !== "ch:Sales" || !salesEdits.has(salesId))) render(false);
     }).finally(() => { syncing = false; });
   };
   window.addEventListener("hashchange", () => {
+    if(clientDesk)return clientDesk.linkChanged()
     if (location.hash === "#sales" && A().items.some(i => i.sales)) {
       route = "ch:Sales";
       salesBrowsing = false;
@@ -805,6 +987,10 @@
 
   document.addEventListener("click", (e) => {
     const target = e.target;
+    const view=target.closest('[data-cruda-view]');
+    if(view){salesFilter=view.dataset.crudaView;salesId="";salesQuery="";toRoute("ch:Sales");return;}
+    const company=target.closest('[data-company]');
+    if(company){salesQuery=company.dataset.company;salesFilter="all";salesId="";toRoute("ch:Sales");return;}
     const meeting = target.closest("[data-meeting-person]");
     if (meeting) { salesMeetingOpen = true; selectPerson(meeting.dataset.meetingPerson); return; }
     const contentFilter = target.closest("[data-content-filter]");
@@ -813,6 +999,7 @@
     if (decision) { reviewAction(decision); return; }
     const open = target.closest("[data-sales-open]");
     if (open) {
+      if(clientDesk)salesBrowsing=false
       salesFilter = "all"; salesQuery = ""; salesId = open.dataset.salesOpen; salesBrowsing = false;
       toRoute("ch:Sales");
       return;
@@ -823,8 +1010,9 @@
     const person = target.closest("[data-person]");
     if (person) { selectPerson(person.dataset.person); return; }
     const sf = target.closest("[data-sales-filter]");
-    if (sf) { salesMeetingOpen = false; salesFilter = sf.dataset.salesFilter; selectPerson("", salesFilter === "all"); return; }
+    if (sf) { salesMeetingOpen = false; salesFilter = sf.dataset.salesFilter; selectPerson("", !!clientDesk || franDesk || salesFilter === "all"); return; }
     const g = e.target.closest("[data-go]");
+    if(g&&clientDesk){e.preventDefault();clientDesk.follow(g.dataset.go);return}
     if (g) { e.preventDefault(); if (g.dataset.go === "ch:Sales" && route !== "ch:Sales" && salesFilter === "meetings") salesMeetingOpen = false; toRoute(g.dataset.go); return; }
     const op = e.target.closest("[data-open]");
     if (op) { e.preventDefault(); acct = op.dataset.open; route = "overview"; render(); return; }
@@ -839,6 +1027,8 @@
     if (e.target.closest("[data-cancel]")) { render(false); return; }
   });
   document.addEventListener("keydown", (e) => {
+    if(clientDesk)return
+    if(franDesk&&document.querySelector('dialog[open]'))return
     if (e.metaKey || e.ctrlKey || e.altKey || /^(TEXTAREA|INPUT)$/.test(document.activeElement && document.activeElement.tagName)) return;
     if (!route.startsWith("item:")) return;
     const id = route.slice(5), qi = queue.indexOf(id);
@@ -854,21 +1044,22 @@
       const ta = f.querySelector("textarea"), button = f.querySelector("button"), status = f.querySelector(".comment-status");
       const text = ta.value.trim(); if (!text) { ta.focus(); return; }
       if (button.disabled) return;
-      button.disabled = true; ta.readOnly = true; status.textContent = "Saving your comment…";
+      button.disabled = true; ta.readOnly = true; status.textContent = (franDesk?"Guardando comentario…":"Saving your comment…");
       const account = acct;
       try {
         const result = await api("POST", { id: uid(), acct: account, itemId: f.dataset.note, kind: "note", text });
         if (!result.ok || !result.event) throw new Error("Not saved");
         if (!events.some(x=>x.id===result.event.id)) events.push(result.event);
         if (acct === account) render(false);
-        toast("Comment saved to this piece’s history.");
+        toast((franDesk?"Comentario guardado en el historial.":"Comment saved to this piece’s history."));
       } catch {
         button.disabled = false; ta.readOnly = false;
-        status.textContent = "Your comment could not be saved. Your text is still here. Please try again.";
+        status.textContent = (franDesk?"No se pudo guardar el comentario. Tu texto sigue acá.":"Your comment could not be saved. Your text is still here. Please try again.");
       }
       return;
     }
   });
+  /* client workspace */
   render();
   sync();
 })();

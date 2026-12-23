@@ -516,3 +516,14 @@ html[data-dir="prev"]::view-transition-new(root) { animation-name: vt-in-l; }
 .content-piece small {margin-bottom:3px}
 .content-piece .chev {width:8px;color:#6e6e6b}
 @media(max-width:640px){.content-review .people-heading {display:flex;align-items:baseline;gap:12px}.content-piece {grid-template-columns:minmax(0,1fr) 10px;gap:4px 12px;padding:14px 2px}.content-status {grid-column:1}.content-piece .chev {grid-row:1/3;grid-column:2}}
+
+/* CRUDA's own account uses the same review desk and contact components. */
+button.approval-card{text-align:left;font:inherit;cursor:pointer;color:inherit}
+.cruda-accounts{display:flex;flex-wrap:wrap;gap:8px}
+.cruda-next{margin:24px 0}.cruda-next p{white-space:pre-wrap}
+.operation-edit{margin-top:16px}.operation-edit summary{cursor:pointer}
+.operation-edit form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.operation-edit label{display:grid;gap:6px;font-size:13px}
+.operation-edit label:has(textarea),.operation-edit form p{grid-column:1/-1}
+.operation-edit input,.operation-edit select,.operation-edit textarea{width:100%;padding:10px;border:1px solid #d6d8d4;border-radius:6px;background:#fff;color:#181b18;font:inherit}
+@media(max-width:600px){.operation-edit form{grid-template-columns:1fr}}

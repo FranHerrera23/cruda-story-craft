@@ -1,6 +1,8 @@
 import { brotliDecompressSync } from 'node:zlib'
 import topics from './sales-topics.json'
 import { m2dSales } from './m2d-sales'
+import { dec14Drafts } from './m2d-dec14-drafts'
+import { dec15Drafts } from './m2d-dec15-drafts'
 import { prepareSalesReview } from './m2d-messages'
 
 type OutreachStage = 'research' | 'invited' | 'inbound' | 'sent' | 'replied' | 'meeting'
@@ -44,7 +46,14 @@ function loadDirectory(): Directory | undefined {
   }
 }
 
-const directory = loadDirectory()
+const loadedDirectory = loadDirectory()
+const batches = [...dec14Drafts, ...dec15Drafts]
+const batchById = new Map(batches.map(p => [p.id, p]))
+const existingIds = new Set(loadedDirectory?.people.map(p => p.id) || [])
+const directory = { asOf: '2026-12-15', crmAsOf: '2026-12-14', people: [
+  ...(loadedDirectory?.people || []).map(p => batchById.has(p.id) ? { ...batchById.get(p.id), ...p, reviewDraft: batchById.get(p.id)!.reviewDraft, reviewBeforeAcceptance: true } : p),
+  ...batches.filter(p => !existingIds.has(p.id)),
+] }
 export const salesAsOf = directory?.asOf
 export const crmAsOf = directory?.crmAsOf
 const byId = new Map(directory?.people.map(person => [person.id, person]) || [])

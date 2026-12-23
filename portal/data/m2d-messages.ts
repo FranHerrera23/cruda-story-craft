@@ -55,7 +55,7 @@ const priority = ['refit', 'technical', 'service', 'fleet', 'builder', 'advisory
 
 export function prepareSalesReview(person: {
   id: string; name: string; company?: string; profile?: string; intro?: string
-  known?: boolean; connectionState?: string; outreachStage?: string
+  known?: boolean; connectionState?: string; outreachStage?: string; reviewDraft?: string; reviewBeforeAcceptance?: boolean
 }) {
   const { intro, company, name, profile, known, connectionState, outreachStage } = person
   const opening = intro && openings[intro]
@@ -63,11 +63,11 @@ export function prepareSalesReview(person: {
     (outreachStage === 'research' || outreachStage === 'invited' || outreachStage === 'inbound' || intro === 'membership')
   const greeting = outreachStage === 'inbound' ? '\n\n' : ' thanks for connecting. '
   const firstName = intro === 'botanical' ? name.split(' ').slice(0, 2).join(' ') : name.split(' ')[0]
-  const reviewMessage = eligible && (company || !opening.includes('{company}')) ? [
+  const reviewMessage = person.reviewDraft || (eligible && (company || !opening.includes('{company}')) ? [
     `Hi ${firstName},${greeting}${opening.replace('{company}', company || '')}`,
-    'I’m based in Fort Lauderdale, designing yacht interiors. I spent seven years as the U.S. designer for Ferretti Group America, and I now collaborate on select projects with Marty Lowe, who has been designing yacht interiors for over 40 years.',
+    'I’m based in Fort Lauderdale, designing yacht interiors. I spent seven years as a designer with Ferretti Group America, and I now collaborate on select projects with Marty Lowe, who has been designing yacht interiors for over 40 years.',
     'Would you be open to a quick call, email, or meeting? It would be good to hear about the projects you’re working on and see if we could help with the interiors.',
-  ].join('\n\n') : undefined
+  ].join('\n\n') : undefined)
   const reviewVersion = createHash('sha256').update(JSON.stringify([person.id, name, profile, company, connectionState, outreachStage, known, reviewMessage])).digest('hex')
   const rank = priority.indexOf(intro || '')
   return { reviewMessage, reviewVersion, reviewReason: intro && reasons[intro], reviewRank: rank < 0 ? priority.length : rank }

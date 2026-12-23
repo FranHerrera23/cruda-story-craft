@@ -1,0 +1,26 @@
+import { workHome, salesHome } from '../../../portal/server/workspace'
+import { NextResponse } from 'next/server'
+import { franViewer, validStudioKey, sessionToken, FRAN_COOKIE, sameOrigin } from '../../../portal/server/fran-auth'
+import { accountsFor } from '../../../portal/server/accounts'
+import { HEADERS, messageHtml } from '../../../portal/server/page'
+export const dynamic = 'force-dynamic'
+function login(error = false) {
+  return new Response(messageHtml('CRUDA · Fran', `${error ? 'La clave no es correcta. ' : ''}Tu espacio privado de contenido, ventas y reuniones.</p><form method="post"><label for="key">Clave de CRUDA</label><input style="display:block;padding:12px;margin:12px 0;width:100%" id="key" name="key" type="password" autocomplete="current-password" required maxlength="256"><button class="btn pri" type="submit">Entrar</button></form><p>`), {status:error?401:200,headers:{...HEADERS,'Referrer-Policy':'same-origin'}})
+}
+export async function GET(req: Request) {
+  const v = franViewer(req)
+  if (!v) {
+    if (new URL(req.url).searchParams.get('login')==='1') return login()
+    return new Response(messageHtml('CRUDA · Fran','Abrí el enlace privado de Fran para entrar directamente a tu portal.'),{headers:HEADERS})
+  }
+  return new Response(new URL(req.url).searchParams.get('view')==='sales'? salesHome(v.name,await accountsFor(v)):workHome(),{headers:HEADERS})
+}
+export async function POST(req: Request) {
+  if (!sameOrigin(req)) return new Response('Forbidden',{status:403,headers:HEADERS})
+  const data = await req.formData()
+  if (!validStudioKey(String(data.get('key') || ''))) return login(true)
+  const response = new NextResponse(null,{status:303,headers:{Location:new URL(req.url).searchParams.get('next') === 'meetings' ? '/portal/fran/meetings' : '/portal/fran'}})
+  response.cookies.set(FRAN_COOKIE,sessionToken(),{httpOnly:true,secure:new URL(req.url).protocol==='https:',sameSite:'strict',path:'/portal',maxAge:604800})
+  response.headers.set('Cache-Control','private, no-store')
+  return response
+}

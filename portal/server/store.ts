@@ -3,7 +3,7 @@
    Upstash Redis over REST. In Vercel: Storage → Upstash for Redis → connect to this project;
    it sets KV_REST_API_URL and KV_REST_API_TOKEN (UPSTASH_REDIS_REST_* also accepted). */
 
-export type PortalEvent = { id: string; acct: string; itemId: string; who: string; kind: string; text?: string; ref?: string; at: string; version?: number; decision?: string; reviewVersion?: string }
+export type PortalEvent = { id: string; acct: string; itemId: string; who: string; kind: string; text?: string; ref?: string; at: string; version?: number; decision?: string; reviewVersion?: string; fields?: Record<string, string> }
 
 const url = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
 const token = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN

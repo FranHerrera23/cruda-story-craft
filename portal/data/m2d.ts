@@ -127,6 +127,8 @@ function januaryEditorialReview() {
 const januaryReviews = januaryEditorialReview();
 
 const publishedArticles: Record<string, any> = {
+  "article-b04-v3": { url: "https://www.m2develop.com/stories/the-interior-design-budget/", at: "2026-12-23" },
+  "article-b05-v3": { url: "https://www.m2develop.com/stories/how-to-choose-the-right-yacht-interior-designer/", at: "2026-12-23" },
   "article-b01-v3": { url: "https://www.m2develop.com/stories/what-it-takes-to-make-it-yours/", at: "2026-11-30" },
   "article-b02-v3": { url: "https://www.m2develop.com/stories/from-finishing-touch-to-second-chapter/", at: "2026-11-30" },
   "article-b03-v3": { url: "https://www.m2develop.com/stories/when-to-bring-in-a-designer-for-a-new-build/", at: "2026-11-30" },
@@ -149,39 +151,39 @@ const articleReviews = library ? library.articles.map((a: any) => ({
   version: a.articleVersion || 2,
   publication: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`],
   excerpt: a.subtitle || "Read the revised manuscript below, then approve this article or request changes. Each article has its own decision.",
-  ...editorialReviewState(a.articleVersion || 2, a.finalArticleVersion, a.reviewStage, a.reviewNote || "This manuscript is ready for review."),
+  ...editorialReviewState(a.articleVersion || 2, a.code === "B06" ? undefined : a.finalArticleVersion, a.reviewStage, a.reviewNote || "This manuscript is ready for review."),
   assets: [{ label: "Read manuscript", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : [])],
 })) : articleReviewItems();
+const publishedLinkedIn: Record<string, any> = {
+  "social-b01-v2": { at: "2026-12-01T10:00:00-05:00", url: "https://www.linkedin.com/feed/update/urn:li:share:7533547459411804160" },
+  "social-b02-v2": { at: "2026-12-03T14:30:00-05:00", url: "https://www.linkedin.com/feed/update/urn:li:share:7534338450926354432" },
+  "social-b03-v2": { at: "2026-12-08T10:00:00-05:00", url: "https://www.linkedin.com/feed/update/urn:li:share:7536083587528507392" },
+};
 const scheduledLinkedIn: Record<string, any> = {
-  "social-b01-v2": {
-    "at": "2026-12-01T10:00:00-05:00",
-    "network": "LinkedIn",
-    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-5706684675089674701",
-    "postId": 448257617,
-    "verifiedAt": "2026-11-30"
+  "social-b04-v2": {
+    at: "2026-12-24T10:00:00-05:00", network: "LinkedIn", postId: 482808671, verifiedAt: "2026-12-23",
+    plannerUrl: "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-178107280875435542",
   },
-  "social-b02-v2": {
-    "at": "2026-12-03T14:30:00-05:00",
-    "network": "LinkedIn",
-    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=6852741417059830486",
-    "postId": 448257747,
-    "verifiedAt": "2026-11-30"
+  "social-b05-v2": {
+    at: "2026-12-30T10:00:00-05:00", network: "LinkedIn", postId: 482809064, verifiedAt: "2026-12-23",
+    plannerUrl: "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=-4919292407346543494",
   },
-  "social-b03-v2": {
-    "at": "2026-12-08T10:00:00-05:00",
-    "network": "LinkedIn",
-    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8289243&openWithPostUuid=1799771843574645156",
-    "postId": 448257885,
-    "verifiedAt": "2026-11-30"
-  }
 };
 const socialReviews = library ? library.articles.map((a: any) => ({
   id: `social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`, historyItemIds: a.socialVersion > 1 ? [`social-${a.code.toLowerCase()}-v1`] : [], channel: "LinkedIn", kind: "LinkedIn + X", story: a.code,
   title: a.title, version: a.socialVersion || 1,
   post: a.linkedin, xPost: a.x,
+  publication: publishedLinkedIn[`social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`],
   publicationSchedule: scheduledLinkedIn[`social-${a.code.toLowerCase()}-v${a.socialVersion || 1}`],
-  ...editorialReviewState(a.socialVersion || 1, a.finalSocialVersion, a.reviewStage, "Review both versions here. Approval covers the LinkedIn post and its X version. Selected editions go out on the day their website article is published."),
+  ...editorialReviewState(a.socialVersion || 1, a.code === "B06" ? undefined : a.finalSocialVersion, a.reviewStage, "Review both versions here. Approval covers the LinkedIn post and its X version. Selected editions go out on the day their website article is published."),
+  ...(a.code === "B06" ? {
+    owner: "Ryan", status: "Needs approval", reviewStage: "final",
+    reviewHeading: "Your final copy is ready to approve.",
+    reviewDetail: "Proposed LinkedIn date: January 6 at 10:00 am, Fort Lauderdale time. This is your final wording, unchanged.",
+    plannedPublication: { at: "2027-01-06T10:00:00-05:00", network: "LinkedIn" },
+    why: "Please approve this post and its accompanying article. Fran will publish the article, check its link and schedule LinkedIn after your approval. Nothing is scheduled yet.",
+  } : {}),
   assets: [...(publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`] ? [{ label: "Read published article", href: publishedArticles[`article-${a.code.toLowerCase()}-v${a.articleVersion || 2}`].url }] : []), { label: "Read accompanying article", href: a.articleUrl || `https://drive.google.com/file/d/${a.articleDriveId}/view` },
     ...(a.linkedinUrl ? [{ label: "Read revised LinkedIn", href: a.linkedinUrl }, { label: "Read revised X", href: a.xUrl }] : a.socialDriveId ? [{ label: "Open LinkedIn + X document", href: `https://drive.google.com/file/d/${a.socialDriveId}/view` }] : [])],
 })) : [];
@@ -487,7 +489,7 @@ export const m2d = {
   name: "M2Develop",
   clients: ["Ryan"],
   // Bump these in the same commit as any content change below.
-  updatedAt: "2026-12-10T14:39:11Z",
+  updatedAt: "2026-12-23T17:30:00Z",
   updatedBy: "Fran",
   objective: "Build trust with owners, brokers and captains through useful stories and a consistent publishing rhythm.",
   phase: "Articles and social content ready for individual review.",

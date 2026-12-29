@@ -406,42 +406,43 @@ const reelReviews = [
   }
 ];
 
-// Keep the video and all previous feedback. The caption comes from Ryan’s
-// matching review event in his portal, with a fresh decision for the pair.
-const revisedVideoFiles: Record<number, string> = {2: "1U-h5WiXsJUQEfKQ5lRCx5YIp9Q_ST_r5", 4: "1TPG2182lyPl7hYnCBGncVfJULWJQXdnc"}
-const captionReviews = [
-  [2, '2af4f062-166b-44b2-baed-962fcd4d125a'],
-  [4, '1d5f3b1d-b4ad-406d-b8d5-5678ab8c28d7'],
-  [5, '8a111ec8-a18a-4343-8fe1-cc904046ca66'],
-  [6, '974a10b6-07cb-42d8-abac-28418fce236a'],
-  [3, '5f1d5c61-027b-483b-94f1-4f93c9a163aa'],
-] as const
-
-const revisedReels = captionReviews.map(([number, captionSource]) => {
-  const reel = reelReviews[number - 1]
+// Final video-caption pairs for Ryan to approve. Previous decisions remain in History.
+const finalReelCaptions: Record<number, string> = {
+  "1": "The first coffee can wait a little.\n\nMorning light across the table, a book within reach, and a seat by the window. I love a corner that gives you a reason to stay before the day gets going.\n\n#m2develop",
+  "2": "The best office I know comes with a horizon.\n\nOn most boats we design, the workday finds its own spot by the window. A laptop, a notebook, the morning light. The phone lights up once. Some calls can wait. The view won't.\n\n#m2develop",
+  "3": "The table for eight always seats twelve.\n\nDominoes after dessert. Somebody's hat left on the sofa. Some call it sobremesa, that long stretch after the meal, and the aft deck is where it lives.\n\n#m2develop",
+  "4": "Some boats we design have one piece that belongs only to the owner.\n\nA painting from a trip, a book that stays open to the same page. Where that piece goes quietly shapes how the whole room comes together.\n\nIf you had a yacht, what's the first thing you'd bring with you?\n\n#m2develop",
+  "5": "Candlelight, a breeze, and the whole evening ahead.\n\nLanterns glowing on the flybridge, a throw blanket for when it cools, and a setting that turns a meal into an evening.\n\n#m2develop",
+  "6": "The day ends on your terms.\n\nA chess game left mid-move, two glasses, and the lights coming on. Sometimes this is where you end up staying for the rest of the evening.\n\n#m2develop"
+}
+const finalReelNotes: Record<number, string> = {
+  "1": "New video and caption for your review: a different interior, with no coffee steam. This is an AI-generated concept scene.",
+  "2": "Your revised cut is unchanged. The caption now says “The phone lights up once” because the phone is face up in the video.",
+  "3": "Your December 17 caption, unchanged. The lunch, dominoes and hat stay with this reel.",
+  "4": "Your accepted 3.25-second cut is unchanged and ends before the page turn. Your December 17 caption is below.",
+  "5": "The video is unchanged. Your December 17 caption is below.",
+  "6": "The video is unchanged. This proposed caption follows the chess game and evening light, so it is distinct from Lunch for eight."
+}
+const revisedReels = reelReviews.map((reel, index) => {
+  const number = index + 1
+  const videoUrl = `/media/m2d/sanctuary/reel-${String(number).padStart(2, '0')}-v4.mp4`
   return {
     ...reel,
-    id: reel.id.replace('-v2', '-v3'),
-    version: 3,
-    historyItemId: reel.id,
-    historyItemIds: [...reel.historyItemIds, reel.id],
-    captionSource,
-    assets: revisedVideoFiles[number] ? [{label: "Watch revised reel", href: `https://drive.google.com/file/d/${revisedVideoFiles[number]}/view`}] : reel.assets.slice(0, 1),
+    id: reel.id.replace('-v2', '-v4'),
+    version: 4,
+    owner: 'Ryan',
+    status: 'Needs approval',
+    historyItemId: number === 1 ? reel.id : reel.id.replace('-v2', '-v3'),
+    historyItemIds: [...reel.historyItemIds, reel.id, ...(number === 1 ? [] : [reel.id.replace('-v2', '-v3')])],
+    videoUrl,
+    caption: finalReelCaptions[number],
+    assets: [{label: 'Open video', href: videoUrl}],
     reviewStage: 'final',
-    reviewDetail: number === 2 ? "The espresso steam has been cropped out. Review the new cut with your caption." : number === 4 ? "The cut ends before the page turns. Review the new cut with your caption." : number === 3 ? 'Your caption is in place. Check the video and text together.' : 'Video accepted. Your exact caption is below.',
-    excerpt: 'Watch the reel and review the caption together.',
-    why: 'Approval covers this video and caption together.',
+    reviewDetail: finalReelNotes[number],
+    excerpt: 'Watch the video and review the caption below.',
+    why: 'Your approval covers this video and caption together.',
   }
 })
-const heldReels = [1].map(number => ({
-  ...reelReviews[number - 1],
-  owner: 'Fran',
-  status: number === 1 ? 'On hold' : 'Revising',
-  reviewStage: undefined,
-  assets: reelReviews[number - 1].assets.slice(0, 1),
-  excerpt: number === 1 ? 'Set aside for a different room.' : number === 2 ? 'Remove the steam or cut the espresso shot.' : 'Repair or cut the page turn.',
-  why: 'Your notes are in the review history.',
-}))
 
 function numberEditorialItems(items: any[]) {
   const plan = items.find(item => item.kind === "Editorial plan");
@@ -497,7 +498,7 @@ export const m2d = {
   channels: {
     Sales: { label: "SALES", blurb: "Coordinate meetings and review messages after a connection is accepted." },
     Instagram: { label: "IG Carousels", blurb: "One carousel and one reel each week. Use fresh images and keep #m2develop as the only hashtag. All times are in Fort Lauderdale time.", links: [{ label: "Instagram strategy", href: STRATEGY_PDF }] },
-    "IG Reels": { blurb: "One reel and one carousel each week. Start with Dinner moves up and The last light. Both videos have your go-ahead and now use your captions." },
+    "IG Reels": { blurb: "Six videos with updated captions, ready for your review. One reel per week after approval." },
     LinkedIn: { label: "LinkedIn / X", blurb: januaryReviews.length ? "One post on each channel in a usual week, on the day the lead article goes live. A second post on either channel is optional with your agreement, up to two per channel per week." : "Twelve article-led pairs. Read the LinkedIn post and its X version together, then approve each pair. Three approved LinkedIn posts are scheduled for December 1, 3 and 8, with project photographs and the article link in the first comment. X is not connected and is not scheduled." },
     X: { label: "Earlier X posts", blurb: "Earlier X posts and feedback. New X versions are paired with their LinkedIn posts in LinkedIn / X." },
     "Hull Notes": { blurb: "Your newsletter, sent from Beehiiv to your list. The show issue goes out the Friday of show week." },
@@ -527,7 +528,6 @@ export const m2d = {
       why: "Fourteen pieces, nine slides each, built from M2D’s own photography. Real photographs, no animation, and no AI content label on any of them. Open the folder, go through them, and tell me which ones go out and in what order.",
       assets: [{ label: "Open the folder", href: CAROUSELS }], eden: "Not scheduled yet" },
     ...revisedReels,
-    ...heldReels,
 
     // ── LinkedIn
 

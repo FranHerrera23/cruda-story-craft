@@ -28,6 +28,10 @@ the legacy machine authentication endpoint; Redis credentials remain on the serv
 verified and immutable. The library pointer switches only once all files exist,
 with a compare-and-set check against concurrent imports. Older versions remain. Asset names must identify file content, not just source paths;
 the importer only uploads resources listed in the current build manifest.
+Only generated content-hashed asset URLs are rewritten; ordinary source text
+may mention unrelated assets/ folders. Large originals use independently compressed
+parts and a streaming response, preserving the original bytes without exceeding
+the storage provider's per-request limit.
 
     node scripts/import-research.mjs /private/library https://www.thecruda.com /private/fran-key.txt
 

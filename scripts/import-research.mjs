@@ -13,7 +13,8 @@ const cookie=login.headers.getSetCookie().find(v=>v.startsWith('cruda_fran_sessi
 if(!cookie)throw Error('No Fran session returned')
 async function send(body){const r=await fetch(origin+'/portal/fran/research/import',{method:'POST',headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(`Import ${r.status}: ${d.error}${body.name?' ('+body.name+')':''}`);return d}
 const {version:previous}=await send({kind:'begin'})
-const library=JSON.parse(readFileSync(join(root,'content.json'),'utf8').replaceAll('assets/','/portal/fran/research/assets/'))
+// Only generated evidence URLs are rewritten. Source documents can mention unrelated assets/ paths.
+const library=JSON.parse(readFileSync(join(root,'content.json'),'utf8').replace(/\bassets\/(?=[a-f0-9]{10}-)/g,'/portal/fran/research/assets/'))
 for(const c of library.collections)for(const d of c.docs)delete d.path
 const manifest=JSON.parse(readFileSync(join(root,'build-manifest.json'),'utf8'))
 const files=[...new Set(Object.values(manifest.assets).map(p=>decodeURIComponent(p.replace(/^assets\//,''))))]

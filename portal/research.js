@@ -24,9 +24,34 @@ for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>document.
 for(const b of document.querySelectorAll('[data-size]'))b.onclick=()=>{state.size=Number(b.dataset.size);settings();persist();};
 for(const b of document.querySelectorAll('[data-theme]'))b.onclick=()=>{state.theme=b.dataset.theme;settings();persist();};
 $('#focus-toggle').onchange=ev=>{state.focus=ev.target.checked;settings();persist();};
-view.innerHTML=`<aside class="cr-index" aria-label="Biblioteca de CRUDA"><div class="cr-sidehead"><h1>Biblioteca</h1><span>${collections.reduce((n,c)=>n+c.docs.length,0)} documentos</span></div><div class="cr-fields"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Buscar en la biblioteca" placeholder="Buscar tema, persona o industria"></label><select id="read-filter" aria-label="Filtrar por lectura"><option value="all">Todas las lecturas</option><option value="pending">Por leer</option><option value="read">Leídas</option></select></div><div id="resume-slot"></div><div class="cr-scroll" id="library-list"></div><div class="cr-footnote" id="library-count" role="status"></div></aside><section class="cr-reader" aria-label="Documento"><div class="cr-bar"><a class="back" href="#/">← Biblioteca</a><a class="count" id="collection-link"></a><div class="actions"><button id="chapters-open">Capítulos</button><button id="settings-open">Aa · Lectura</button></div></div><div id="reading" tabindex="-1"><div class="reader" id="main"></div></div><div class="cr-dock" id="dock"></div></section>`;
+view.innerHTML=`<aside class="cr-index" aria-label="Biblioteca de CRUDA"><div class="cr-sidehead"><h1>Biblioteca</h1><span>${collections.reduce((n,c)=>n+c.docs.length,0)} documentos</span></div><div class="cr-fields"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Buscar en la biblioteca" placeholder="Buscar tema, persona o industria"></label><select id="read-filter" aria-label="Filtrar por lectura"><option value="all">Todas las lecturas</option><option value="pending">Por leer</option><option value="read">Leídas</option></select></div><div id="resume-slot"></div><div class="cr-scroll" id="library-list"></div><div class="cr-footnote" id="library-count" role="status"></div></aside><section class="cr-reader" aria-label="Documento"><div class="cr-bar"><a class="back" href="#/">← Biblioteca</a><a class="count" id="collection-link"></a><div class="actions"><button id="chapters-open">Capítulos</button><button id="settings-open">Aa · Lectura</button><button id="fullscreen-toggle" aria-label="Pantalla completa" aria-pressed="false" title="Leer en pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span class="fullscreen-label">Pantalla completa</span></button></div></div><div id="reading" tabindex="-1"><div class="reader" id="main"></div></div><div class="cr-dock" id="dock"></div></section>`;
 view.removeAttribute('aria-busy');
 $('#settings-open').onclick=()=>$('#settings').showModal();
+let fullscreenReading=false;
+const fullscreenButton=$('#fullscreen-toggle');
+function readingAnchor(){
+ const pane=$('#reading'),top=pane.getBoundingClientRect().top;
+ const anchor=[...$('#main').querySelectorAll('h1,h2,h3,p,li,figure,.comparison-item')].find(el=>el.getBoundingClientRect().bottom>top+8);
+ const offset=anchor?anchor.getBoundingClientRect().top-top:0;
+ return ()=>{if(anchor?.isConnected)pane.scrollTop+=anchor.getBoundingClientRect().top-pane.getBoundingClientRect().top-offset;};
+}
+function fullscreenLayout(on){
+ const restore=readingAnchor();
+ fullscreenReading=on;document.body.classList.toggle('fullscreen-reading',on);
+ fullscreenButton.setAttribute('aria-pressed',String(on));
+ fullscreenButton.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');
+ fullscreenButton.title=on?'Salir de pantalla completa · Esc':'Leer en pantalla completa';
+ fullscreenButton.querySelector('span').textContent=on?'Salir':'Pantalla completa';
+ fullscreenButton.querySelector('path').setAttribute('d',on?'M3 8h5V3m8 0v5h5M8 21v-5H3m13 5v-5h5':'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5');
+ requestAnimationFrame(restore);
+}
+function leaveFullscreen(){
+ fullscreenLayout(false);fullscreenButton.focus({preventScroll:true});
+}
+fullscreenButton.onclick=()=>{savePosition();fullscreenLayout(!fullscreenReading);};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&fullscreenReading&&!document.querySelector('dialog[open]')){ev.preventDefault();void leaveFullscreen();}});
+$('.cr-bar .back').addEventListener('click',ev=>{if(fullscreenReading){ev.preventDefault();void leaveFullscreen();}});
+
 $('#chapters-open').onclick=()=>{$('#chapter-picker')?.remove();const dialog=document.createElement('dialog');dialog.id='chapter-picker';dialog.setAttribute('aria-label','Capítulos de '+currentC.short);dialog.innerHTML=`<div class="dialog-head"><h2>${e(currentC.short)}</h2><button aria-label="Cerrar capítulos">✕</button></div><nav class="chapter-picker">${nav(currentC,currentD)}</nav>`;document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.querySelectorAll('a').forEach(a=>a.onclick=()=>dialog.close());dialog.showModal();};
 $('#search').oninput=ev=>{query=ev.target.value;renderList();};$('#read-filter').onchange=ev=>{filter=ev.target.value;renderList();};
 function renderList(){
@@ -90,6 +115,7 @@ function route(){
  clearTimeout(timer);if(currentRoute)savePosition();
  const parts=location.hash.replace(/^#\/?/,'').split('/');
  let c=collections.find(x=>x.id===parts[1]);const valid=parts[0]==='leer'&&c;
+ if(fullscreenReading&&!valid)leaveFullscreen();
  c=c||collections[0];const d=valid&&c.docs.find(x=>x.id===parts[2]);
  currentRoute=valid?href(c,d):'#/';currentC=c;currentD=d;
  view.classList.toggle('reading',!!valid);

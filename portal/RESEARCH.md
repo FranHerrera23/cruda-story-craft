@@ -41,3 +41,12 @@ Do not change other client data while maintaining the library.
 Validate the Next build, password-free HTML/data/assets and UI editing routes,
 protected bulk imports, origin enforcement, import conflicts, desktop and mobile reading, search,
 chapter navigation, text enlargement, evidence zoom and read-marker persistence.
+
+## Fullscreen reading
+
+A visible Pantalla completa control expands the reader to the full viewport, hiding
+the portal navigation and library index. Chapters, text settings and reading actions
+remain available. Salir or Escape returns to the split layout at the same paragraph.
+The mode stays active across chapters and exits when returning to the library list.
+It does not change the browser or system fullscreen setting. Keep comfortable line
+lengths and keyboard/mobile access; do not stretch prose across a large display.

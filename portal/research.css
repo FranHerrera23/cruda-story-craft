@@ -12,3 +12,18 @@ html[data-theme=dark] .cr-research #reading{--ink:#ecebea;--dim:#bdbbb6;--line:#
 @media print{#cr-nav,.cr-index,.cr-bar,.cr-dock,dialog,#notice{display:none!important}body.cr-research{overflow:visible}#workspace.cr-split{display:block;height:auto;overflow:visible}#reading{overflow:visible}.cr-reader{height:auto!important;overflow:visible!important}.reader{max-width:none;padding:0}.prose{font-size:12pt!important;line-height:1.6}}
 
 .resume-reading{display:block;margin:12px 17px 5px;padding:12px;border:1px solid #deddda;background:#fff;border-radius:8px;font-size:14px;line-height:1.4}.resume-reading small{display:block;color:#656563;font-size:12px;margin-bottom:4px}.resume-reading b{font-weight:550}
+
+/* One-click reading, with the same portal typography and a visible exit. */
+body.cr-research .cr-bar #fullscreen-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:13px;border:1px solid var(--line);padding:6px 11px;white-space:nowrap}
+body.cr-research .cr-bar #fullscreen-toggle[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+body.cr-research.fullscreen-reading{--header:0px;--bottom:0px;--room:100dvh;padding:0}
+body.cr-research.fullscreen-reading #cr-nav{display:none}
+body.cr-research.fullscreen-reading #workspace.cr-split{grid-template-columns:minmax(0,1fr);height:100dvh}
+body.cr-research.fullscreen-reading #workspace.cr-split .cr-index{display:none}
+body.cr-research.fullscreen-reading #workspace.cr-split .cr-reader{display:flex}
+body.cr-research.fullscreen-reading .cr-bar{padding-top:calc(5px + env(safe-area-inset-top));padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+body.cr-research.fullscreen-reading .cr-dock{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+body.cr-research.fullscreen-reading .cr-bar .back{display:none}
+body.cr-research.fullscreen-reading .cr-split .reader{max-width:860px}
+@media(min-width:761px) and (max-width:1100px){body.cr-research .cr-bar #collection-link{display:none}}
+@media(max-width:760px){body.cr-research .cr-bar #fullscreen-toggle .fullscreen-label{display:none}body.cr-research.fullscreen-reading .cr-bar #fullscreen-toggle .fullscreen-label{display:inline}body.cr-research .cr-bar #fullscreen-toggle{min-width:44px;justify-content:center;padding:6px}body.cr-research.fullscreen-reading .cr-bar #collection-link{display:none}body.cr-research.fullscreen-reading .cr-bar{padding-inline:10px}body.cr-research.fullscreen-reading .cr-split .reader{padding-inline:max(23px,env(safe-area-inset-left)) max(23px,env(safe-area-inset-right))}}

@@ -487,6 +487,10 @@
       <div class="person-heading"><div><h2>${esc(i.name)}</h2><p>${esc([i.clientRole || i.role, i.company].filter(Boolean).join(" · "))}</p></div>
         ${link ? `<a class="profile-link" href="${esc(link)}" target="_blank" rel="noreferrer">LinkedIn ↗</a>` : ""}</div>
       ${operationPanel(i)}
+      ${i.companyResearch ? `<section class="meeting-next cruda-next"><h3>Research · café con Jack</h3><p><b>${esc(i.companyResearch.priorityLabel)}</b></p>
+        <dl class="facts"><dt>Ingresos</dt><dd>${esc(i.companyResearch.revenue?.summary)}</dd><dt>Escala</dt><dd>${esc(i.companyResearch.scale)}</dd><dt>Objetivo</dt><dd>${esc(i.companyResearch.meetingObjective)}</dd></dl>
+        <details><summary>Empresa, señal y fuentes</summary><p>${esc(i.companyResearch.facts)}</p><p><b>Señal pública:</b> ${esc(i.companyResearch.signal)}</p><p><b>Hipótesis por validar:</b> ${esc(i.companyResearch.hypothesis)}</p><p><b>Para conversar:</b> ${(i.companyResearch.questions||[]).map(esc).join(' · ')}</p><p>${(i.companyResearch.sources||[]).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.label)} ↗</a>`).join(' · ')}</p></details>
+      </section>` : ""}
       ${i.meetingQueue ? `<section class="meeting-next"><h3>${meetingLabels[i.meetingQueue]}</h3><p>${esc(note)}</p>
         <div>${canAct && i.reviewState !== "skip" ? action(i.taken ? "release" : "take",i.taken ? "Release handoff" : i.meetingQueue === "waiting" ? "Manage this thread" : "I’ll take over",i.taken || i.meetingQueue === "waiting" ? "ghost" : "pri") : ""}
         ${i.taken ? '<span>Owner · Ryan</span>' : ""}${i.crmRecord ? `<a class="profile-link" href="https://app.attio.com/m-2-develop/people/record/${esc(i.crmRecord)}" target="_blank" rel="noreferrer">Open in Attio ↗</a>` : ""}</div>

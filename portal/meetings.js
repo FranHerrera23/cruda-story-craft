@@ -90,6 +90,7 @@
     return directory
   }
   function edit(existing,person){
+    if(window.FRAN_READ_ONLY)return
     const o=existing||{date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tashkent'}).format(new Date()),who:person?.name,project:person?.company,salesId:person?.id}
     const field=(key,label,size,required=false,kind='text',hint='')=>{
       const attrs=`name="${key}" ${required?'required':''} maxlength="${size}" placeholder="${esc(hint)}"`

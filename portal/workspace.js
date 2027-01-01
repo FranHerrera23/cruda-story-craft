@@ -252,6 +252,7 @@ function paint(){
 }
 matchMedia('(max-width:760px)').addEventListener('change',()=>{if(book&&!modal.open)paint()})
 function show(title,body,save,handler){
+ if(window.FRAN_READ_ONLY)return
  modal.innerHTML=`<form><div class="line"><h2>${title}</h2><button type="button" class="circle" aria-label="Cerrar" data-cmd="close">${icon('close')}</button></div>${body}<footer><p role="alert"></p><div class="line"><button type="button" data-cmd="close">Cancelar</button><button class="primary">${save}</button></div></footer></form>`
  modal.setAttribute('aria-label',title);modal.showModal();modal.scrollTop=0
  modal.querySelector('form').onsubmit=async ev=>{

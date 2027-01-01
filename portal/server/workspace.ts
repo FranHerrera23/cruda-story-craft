@@ -18,7 +18,7 @@ export function workHome(){
  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="/icon.svg"><title>CRUDA / Fran</title><style>${WORKSPACE_CSS}</style></head>
  <body class="cr-work">${navigation('home')}<main id="workspace" aria-busy="true"><p class="dim">Cargando tu contenido…</p></main><dialog id="editor"></dialog><div id="notice" role="status"></div><script>${WORKSPACE_JS}</script></body></html>`
 }
-export function salesHome(viewer:string,accounts:unknown){
- const html=portalHtml('CRUDA / Fran · Sales',{viewer,team:false,account:'cruda',key:'',api:'/portal/api/events'},accounts)
+export function salesHome(viewer:string,accounts:unknown,readOnly=false){
+ const html=portalHtml('CRUDA / Fran · Sales',{viewer,readOnly,team:false,account:'cruda',key:'',api:'/portal/api/events'},accounts)
  return html.replace('lang="en"','lang="es"').replace('<body>',`<body class="cr-sales">${navigation('sales')}<script>if(!location.hash)history.replaceState(null,'','#sales')</script>`)
 }

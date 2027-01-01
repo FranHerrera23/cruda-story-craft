@@ -1,8 +1,6 @@
-import { franViewer } from '../../../../../portal/server/fran-auth'
 import { readLibrary, RESEARCH_HEADERS } from '../../../../../portal/server/research'
 export const dynamic = 'force-dynamic'
 export async function GET(req: Request) {
-  if (!franViewer(req)) return Response.json({error:'Sesión requerida.'}, {status:401, headers:RESEARCH_HEADERS})
   try {
     const library = await readLibrary()
     if (!library) return Response.json({error:'La biblioteca todavía no está disponible.'}, {status:503, headers:RESEARCH_HEADERS})

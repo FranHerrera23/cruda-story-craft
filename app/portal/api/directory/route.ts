@@ -8,7 +8,6 @@ const headers = {'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, no
 const fail = (status:number,error:string)=>Response.json({error},{status,headers})
 const revision = (raw:string)=>createHash('sha256').update(raw).digest('hex')
 export async function GET(req:Request) {
-  if (!franViewer(req)) return fail(401,'Private directory.')
   if (!storeReady()) return fail(503,'Storage unavailable.')
   const raw = String((await redis(['GET',KEY])).result || '')
   const directory = raw ? JSON.parse(brotliDecompressSync(Buffer.from(raw,'base64')).toString()) : {people:[]}

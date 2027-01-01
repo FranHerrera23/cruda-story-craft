@@ -1,3 +1,4 @@
+import { publicFranViewer } from '../../../../portal/server/public-fran'
 import { franViewer, sameOrigin } from '../../../../portal/server/fran-auth'
 import { NextResponse } from 'next/server'
 import { viewerForKey } from '../../../../portal/server/keys'
@@ -15,8 +16,7 @@ function viewer(req: Request) {
 }
 
 export async function GET(req: Request) {
-  const v = viewer(req)
-  if (!v) return fail(401, 'Your link has expired.')
+  const v = viewer(req) || publicFranViewer
   if (req.method === 'POST' && !new URL(req.url).searchParams.get('k') && !sameOrigin(req)) return fail(403, 'Origin not allowed.')
   if (!storeReady()) return fail(503, 'Storage is not connected yet.')
   const accts = Object.keys(await accountsFor(v))

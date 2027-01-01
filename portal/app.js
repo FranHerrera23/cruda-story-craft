@@ -83,7 +83,7 @@
     });
   }
   const canUndo = (it) => !it.publicationSchedule && !it.publication && !!(it.decided && (it.decided.who === viewer || team()));
-  const canAct = (it) => it.owner === viewer || (team() && it.owner && isClient(it.owner));
+  const canAct = (it) => !P.readOnly && (it.owner === viewer || (team() && it.owner && isClient(it.owner)));
   const sortDate = (a, b) => ((a.date || "9999") + (a.at || "")).localeCompare((b.date || "9999") + (b.at || ""))
     || (a.articleNumber ?? Number.MAX_SAFE_INTEGER) - (b.articleNumber ?? Number.MAX_SAFE_INTEGER);
   const toApprove = (its) => its.filter((i) => i.status === "Needs approval" && canAct(i)).sort(sortDate);
@@ -467,7 +467,7 @@
     const approved = ["approve","personalApprove"].includes(i.reviewState);
     const blocked = i.reviewState === "skip" || i.crmHold || i.reviewState === "handle";
     const editable = !approved && !blocked && (i.connectionState === "connected" || i.reviewBeforeAcceptance || i.messageChannel === "email") && (i.profile || i.messageChannel === "email") && (i.personal || i.reviewMessage);
-    const canAct = ((!team() && viewer === "Ryan") || (A().internalSales && viewer === "Fran")) && i.reviewVersion;
+    const canAct = !P.readOnly && ((!team() && viewer === "Ryan") || (A().internalSales && viewer === "Fran")) && i.reviewVersion;
     const action = (id, label, style = "ghost") => `<button type="button" class="btn sm ${style}" data-review-action="${id}" ${salesSaving ? "disabled" : ""}>${label}</button>`;
     const move = (target, label, arrow) => `<button type="button" data-person="${esc(target?.id)}" aria-label="${label}" ${target ? "" : "disabled"}>${arrow}</button>`;
     const why = i.reviewReason || i.fit || i.clientSummary || i.commercial;

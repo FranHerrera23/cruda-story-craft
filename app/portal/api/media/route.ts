@@ -6,7 +6,6 @@ const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofo
 const fail=(status:number)=>new Response(null,{status,headers})
 const prefix='portal:cruda:media:v1:'
 export async function GET(req:Request){
-  if(!franViewer(req))return fail(401)
   const id=new URL(req.url).searchParams.get('id')||''
   if(!/^[a-f0-9]{64}$/.test(id)||!storeReady())return fail(404)
   const packet=(await redis(['GET',prefix+id])).result

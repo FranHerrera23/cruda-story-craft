@@ -81,7 +81,6 @@ async function read() {
   return {raw,book,revision:revision(raw)}
 }
 export async function GET(req:Request) {
-  if(!franViewer(req))return reply({error:'Sesión requerida.'},401)
   if(!storeReady())return reply({error:'Sin conexión.'},503)
   const {book,revision}=await read()
   return reply({book,revision})

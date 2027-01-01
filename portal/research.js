@@ -7,7 +7,7 @@ try{const r=await fetch('/portal/fran/research/data',{cache:'no-store'});if(!r.o
 catch{view.className='';view.removeAttribute('aria-busy');view.innerHTML='<div class="loading"><h1>La biblioteca no pudo cargar.</h1><p>Tu material sigue guardado. Podés volver a intentarlo.</p><button class="primary" id="retry">Volver a cargar</button></div>';$('#retry').onclick=()=>location.reload();return;}
 const collections=data.collections,KEY='cruda-reading-room-v1';
 let canSave=true,state;try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch{state={};canSave=false;}
-state={read:{},positions:{},expanded:{},size:19,theme:'light',focus:false,...state};
+state={read:{},positions:{},expanded:{},size:19,theme:'light',focus:false,fullscreen:false,...state};
 if(![19,22,25].includes(state.size))state.size=19;if(!['light','dark'].includes(state.theme))state.theme='light';
 let query='',filter='all',currentRoute='',currentC,currentD,timer,noticeTimer,renderedCollection='',scrollFrame;
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -35,9 +35,10 @@ function readingAnchor(){
  const offset=anchor?anchor.getBoundingClientRect().top-top:0;
  return ()=>{if(anchor?.isConnected)pane.scrollTop+=anchor.getBoundingClientRect().top-pane.getBoundingClientRect().top-offset;};
 }
-function fullscreenLayout(on){
- const restore=readingAnchor();
+function fullscreenLayout(on,preservePosition=true){
+ const restore=preservePosition?readingAnchor():()=>{};
  fullscreenReading=on;document.body.classList.toggle('fullscreen-reading',on);
+ state.fullscreen=on;persist();
  fullscreenButton.setAttribute('aria-pressed',String(on));
  fullscreenButton.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');
  fullscreenButton.title=on?'Salir de pantalla completa · Esc':'Leer en pantalla completa';
@@ -128,6 +129,7 @@ function route(initial=false){
  currentRoute=valid?href(c,d):'#/';currentC=c;currentD=d;
  view.classList.toggle('reading',!!valid);
  renderList();if(changed)renderDocument(c);
+ if(initial&&valid&&state.fullscreen===true)fullscreenLayout(true,false);
  requestAnimationFrame(()=>{if(initial&&state.positions[positionKey(c)]&&state.last?.route===currentRoute){$('#reading').scrollTop=state.positions[positionKey(c)];updateProgress();}else scrollToDoc(d);if(valid)$('#reading').focus({preventScroll:true});});
 }
 view.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a||!a.hash.startsWith('#/leer/'))return;const parts=a.hash.split('/');if(parts[2]===currentC.id&&a.hash===location.hash){ev.preventDefault();scrollToDoc(currentC.docs.find(d=>d.id===parts[3]));}});

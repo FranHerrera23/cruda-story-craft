@@ -4,6 +4,7 @@ import { portalHtml } from './page'
 const sections=[
  ['home','Inicio','/portal/fran','M3 10l9-7 9 7v10h-6v-7H9v7H3Z'],
  ['content','Content Engine','/portal/fran#contenido','M4 4h16v16H4z M8 9h8M8 13h8M8 17h4'],
+ ['research','Biblioteca','/portal/fran/research','M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1Z M12 6v15'],
  ['meetings','Meetings','/portal/fran/meetings','M3 6h12v12H3z M15 10l6-3v10l-6-3'],
  ['sales','Sales','/portal/fran?view=sales#sales','M2 19v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M12.5 7a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0 M16 4a3 3 0 0 1 0 6m2 4q4 1 4 5']
 ]

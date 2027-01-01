@@ -69,7 +69,7 @@ function home(){
  <div class="line more"><h2>${planned.length?'Agenda':'Últimas publicaciones'}</h2><a class="text" href="#contenido/all/${planned.length?'calendar':'published'}">Ver todas ${icon('arrow')}</a></div>
  <div class="sheet">${(planned.length?planned:byState('published').sort((a,b)=>(b.when||'').localeCompare(a.when||''))).slice(0,3).map(row).join('')||'<p class="empty">Todavía no hay publicaciones.</p>'}</div></div>
  <aside><div id="feature">${featureCard()}</div><div class="line more"><h2>Seguimiento</h2>${pending.length?'<a class="text" href="/portal/fran/meetings#pendientes">Ver pendientes →</a>':""}</div>
- <div class="sheet">${first?`<a class="task" href="${meet(first)}"><div><small>Meetings · ${pending.length} pendientes</small><b>${e(first.who)} · ${first.state==='TBD'?'Falta el resumen':'Revisar la llamada'}</b></div>${icon('next')}</a>`:''}
+ <div class="sheet"><a class="task" href="/portal/fran/research"><div><small>Biblioteca</small><b>Investigación y documentación de CRUDA</b></div>${icon('essay')}</a>${first?`<a class="task" href="${meet(first)}"><div><small>Meetings · ${pending.length} pendientes</small><b>${e(first.who)} · ${first.state==='TBD'?'Falta el resumen':'Revisar la llamada'}</b></div>${icon('next')}</a>`:''}
  <a class="task" href="/portal/fran?view=sales#sales"><div><small>Sales</small><b>Contactos y próximos pasos</b></div>${icon('next')}</a><a class="task" href="/portal/fran?view=sales&list=review#sales"><div><small>Sales</small><b>Revisar mensajes</b></div>${icon('next')}</a></div></aside></div>`
 }
 const positions=new Map()

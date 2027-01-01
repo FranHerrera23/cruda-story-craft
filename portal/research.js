@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),view=$('#workspace');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let data;
-try{const r=await fetch('/portal/fran/research/data',{cache:'no-store'});if(r.status===401){location.assign('/portal/fran?login=1&next=research');return;}if(!r.ok)throw Error();data=await r.json();}
+try{const r=await fetch('/portal/fran/research/data',{cache:'no-store'});if(!r.ok)throw Error();data=await r.json();}
 catch{view.className='';view.removeAttribute('aria-busy');view.innerHTML='<div class="loading"><h1>La biblioteca no pudo cargar.</h1><p>Tu material sigue guardado. Podés volver a intentarlo.</p><button class="primary" id="retry">Volver a cargar</button></div>';$('#retry').onclick=()=>location.reload();return;}
 const collections=data.collections,KEY='cruda-reading-room-v1';
 let canSave=true,state;try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch{state={};canSave=false;}

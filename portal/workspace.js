@@ -252,7 +252,6 @@ function paint(){
 }
 matchMedia('(max-width:760px)').addEventListener('change',()=>{if(book&&!modal.open)paint()})
 function show(title,body,save,handler){
- if(window.FRAN_READ_ONLY)return
  modal.innerHTML=`<form><div class="line"><h2>${title}</h2><button type="button" class="circle" aria-label="Cerrar" data-cmd="close">${icon('close')}</button></div>${body}<footer><p role="alert"></p><div class="line"><button type="button" data-cmd="close">Cancelar</button><button class="primary">${save}</button></div></footer></form>`
  modal.setAttribute('aria-label',title);modal.showModal();modal.scrollTop=0
  modal.querySelector('form').onsubmit=async ev=>{
@@ -271,7 +270,7 @@ async function commit(row,text=''){
  document.body.classList.add('saving')
  try{
    const r=await fetch(api,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({book:payload,revision,comment:text?{id:row.id,text}:null})})
-   if(r.status===401)throw Error('Volvé a abrir el enlace de Fran para renovar la sesión.')
+   if(r.status===401)throw Error('No se pudo guardar. Recargá y probá de nuevo.')
    const data=await r.json()
    if(!r.ok)throw Error(data.error||'No se guardó. Volvé a intentar.')
    book=window.crBook=data.book;revision=data.revision

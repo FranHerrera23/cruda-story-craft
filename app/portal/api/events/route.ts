@@ -1,5 +1,5 @@
 import { publicFranViewer } from '../../../../portal/server/public-fran'
-import { franViewer, sameOrigin } from '../../../../portal/server/fran-auth'
+import { sameOrigin } from '../../../../portal/server/fran-auth'
 import { NextResponse } from 'next/server'
 import { viewerForKey } from '../../../../portal/server/keys'
 import { accountsFor } from '../../../../portal/server/accounts'
@@ -12,12 +12,13 @@ const ID = /^[A-Za-z0-9-]{8,64}$/
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status, headers: NO_STORE })
 
 function viewer(req: Request) {
-  return viewerForKey(new URL(req.url).searchParams.get('k')) || franViewer(req)
+  const key = new URL(req.url).searchParams.get('k')
+  return key ? viewerForKey(key) : publicFranViewer
 }
 
 export async function GET(req: Request) {
-  const v = viewer(req) || publicFranViewer
-  if (req.method === 'POST' && !new URL(req.url).searchParams.get('k') && !sameOrigin(req)) return fail(403, 'Origin not allowed.')
+  const v = viewer(req)
+  if (!v) return fail(401, 'Your link has expired.')
   if (!storeReady()) return fail(503, 'Storage is not connected yet.')
   const accts = Object.keys(await accountsFor(v))
   const events = (await Promise.all(accts.map(listEvents))).flat()

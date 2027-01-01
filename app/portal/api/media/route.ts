@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { franViewer, sameOrigin } from '../../../../portal/server/fran-auth'
+import { sameOrigin } from '../../../../portal/server/fran-auth'
 import { redis, storeReady } from '../../../../portal/server/store'
 export const dynamic='force-dynamic'
 const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'}
@@ -14,7 +14,7 @@ export async function GET(req:Request){
   return new Response(new Uint8Array(Buffer.from(data,'base64')),{headers:{...headers,'Content-Type':type}})
 }
 export async function POST(req:Request){
-  if(!franViewer(req)||!sameOrigin(req))return fail(403)
+  if(!sameOrigin(req))return fail(403)
   if(!storeReady())return fail(503)
   if(Number(req.headers.get('content-length'))>3000000)return fail(413)
   const data=Buffer.from(await req.arrayBuffer())

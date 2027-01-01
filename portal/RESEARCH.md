@@ -5,17 +5,24 @@ Use the shared navigation and Archivo / neutral surfaces / orange selection syst
 Keep full research in chapters, a short entry summary, adjustable reading text,
 source downloads and expandable screenshots. A read marker is not an approval.
 
-## Private content
+## Access and storage
 
 This repository is public. Never commit client research, source attachments,
 transcripts, meeting notes or credentials here. Content lives in the existing
-private portal store under `portal:cruda:research:v1:`. All reads and imports
-require the existing Fran session. Imports also require a matching Origin.
-Assets are available only through the authenticated asset route, never `/public`.
+portal store under `portal:cruda:research:v1:`. Fran explicitly requested password-free
+access to the whole Fran client portal on January 1, 2027. Reading, search, content
+editing, meeting editing and Sales review work without a login. Do not reintroduce
+a password or a read-only overlay. Existing client-specific links retain their own scope.
+
+Research HTML, data, index and assets are served without a session and remain
+noindex/no-store. Anyone with the link can read them. Data remains out of the
+public Git repository. UI writes require same-origin requests and existing validation
+and concurrency checks. Machine-only bulk research/directory imports retain
+authentication; there is no password screen in the portal.
 
 The import helper accepts a private `research-library` directory with `content.json`
 and an `assets/` folder, the portal origin, and the existing Fran key file. It uses
-Fran's normal login; Redis credentials remain on the server. Uploads are chunked,
+the legacy machine authentication endpoint; Redis credentials remain on the server. Uploads are chunked,
 verified and immutable. The library pointer switches only once all files exist,
 with a compare-and-set check against concurrent imports. Older versions remain.
 
@@ -31,6 +38,6 @@ Edit `portal/research.js` and `portal/research.css`, then run
 `portal/server/workspace.ts`; global lookup lives in `portal/navigation.js`.
 Do not change other client data while maintaining the library.
 
-Validate the Next build, authenticated/unauthenticated HTML/data/assets/import
-routes, origin enforcement, import conflicts, desktop and mobile reading, search,
+Validate the Next build, password-free HTML/data/assets and UI editing routes,
+protected bulk imports, origin enforcement, import conflicts, desktop and mobile reading, search,
 chapter navigation, text enlargement, evidence zoom and read-marker persistence.

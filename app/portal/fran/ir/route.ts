@@ -19,21 +19,7 @@ export async function POST(req:Request) {
   response.cookies.set(FRAN_COOKIE,sessionToken(),{httpOnly:true,path:'/portal',maxAge:604800,secure:new URL(req.url).protocol==='https:',sameSite:'lax'})
   return response
 }
+// Old personal links now open the portal directly, with no credential exchange.
 export async function GET(){
-  return new Response(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CRUDA · Fran</title><style>body{font:18px/1.5 Arial,sans-serif;margin:9vw}b{letter-spacing:-1px}</style>
-  <b>CRUDA / FRAN</b><p id="msg">Abriendo tu portal…</p>
-  <script>
-  (async()=>{
-    const key=location.hash.slice(1)
-    history.replaceState(null,'',location.pathname)
-    const msg=document.getElementById('msg')
-    if(!key){msg.textContent='Abrí el enlace completo de tu portal.';return}
-    try{
-      const reply=await fetch(location.pathname,{method:'POST',headers:{'X-Fran-Action':'open'},body:key,redirect:'error'})
-      if(reply.status===204)location.replace('/portal/fran')
-      else msg.textContent='Este enlace ya no está disponible. Usá el último enlace de tu portal.'
-    }catch{msg.textContent='No pudimos conectar. Volvé a abrir el enlace.'}
-  })()
-  </script></html>`,{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
+  return new Response(null,{status:303,headers:{...headers,Location:'/portal/fran'}})
 }

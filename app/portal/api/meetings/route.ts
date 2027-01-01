@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { brotliCompressSync, brotliDecompressSync } from 'node:zlib'
-import { franViewer, sameOrigin } from '../../../../portal/server/fran-auth'
+import { sameOrigin } from '../../../../portal/server/fran-auth'
 import { redis, storeReady } from '../../../../portal/server/store'
 
 export const dynamic = 'force-dynamic'
@@ -86,7 +86,6 @@ export async function GET(req:Request) {
   return reply({book,revision})
 }
 export async function PUT(req:Request) {
-  if(!franViewer(req))return reply({error:'Sesión requerida.'},401)
   if(!sameOrigin(req))return reply({error:'Origen inválido.'},403)
   if(!storeReady())return reply({error:'Sin conexión.'},503)
   const text=await req.text()

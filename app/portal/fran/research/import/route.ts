@@ -28,10 +28,21 @@ export async function POST(req:Request) {
       const bytes=Buffer.concat(chunks.map(c=>Buffer.from(String(c),'base64')))
       if(bytes.length>16000000||createHash('sha256').update(bytes).digest('hex')!==b.sha)return reply({error:'Archivo incompleto.'},400)
       const type=mime[b.name.split('.').at(-1).toLowerCase()]
-      const packet=JSON.stringify({type,data:pack(bytes)}),key=prefix+'asset:'+b.name
-      const old=(await redis(['GET',key])).result
-      if(old&&old!==packet)return reply({error:'El nombre ya identifica otro archivo.'},409)
-      if(!old)await redis(['SET',key,packet,'NX'])
+      const key=prefix+'asset:'+b.name,old=(await redis(['GET',key])).result
+      // Large originals use independent small values; the asset pointer is published last.
+      const packed=pack(bytes)
+      const partKeys=packed.length>3000000?Array.from({length:b.parts},(_,i)=>prefix+'asset-part:'+b.sha+':'+i):null
+      const packet=JSON.stringify(partKeys?{type,chunks:partKeys,sha:b.sha}:{type,data:packed})
+      if(old&&old!==packet){
+        const previous=JSON.parse(String(old))
+        if(previous.sha===b.sha)return reply({stored:true,complete:true})
+        if(previous.data&&previous.type===type&&previous.data===packed)return reply({stored:true,complete:true})
+        return reply({error:'El nombre ya identifica otro archivo.'},409)
+      }
+      if(!old){
+        if(partKeys)for(let i=0;i<partKeys.length;i++)await redis(['SET',partKeys[i],pack(Buffer.from(String(chunks[i]),'base64')),'NX'])
+        await redis(['SET',key,packet,'NX'])
+      }
       return reply({stored:true,complete:true})
     }
     if(b.kind==='publish'){

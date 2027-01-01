@@ -2,7 +2,9 @@
 
 The library is a section of the existing Fran portal at `/portal/fran/research`.
 Use the shared navigation and Archivo / neutral surfaces / orange selection system.
-Keep full research in chapters, a short entry summary, adjustable reading text,
+Present each collection as one continuous scroll: short editorial opening, useful
+findings, a compact anchor index, complete sections and evidence in context.
+Do not paginate research or add a Next step. Keep adjustable reading text,
 source downloads and expandable screenshots. A read marker is not an approval.
 
 ## Access and storage
@@ -21,10 +23,11 @@ and concurrency checks. Machine-only bulk research/directory imports retain
 authentication; there is no password screen in the portal.
 
 The import helper accepts a private `research-library` directory with `content.json`
-and an `assets/` folder, the portal origin, and the existing Fran key file. It uses
+`build-manifest.json` and an `assets/` folder, the portal origin, and the existing Fran key file. It uses
 the legacy machine authentication endpoint; Redis credentials remain on the server. Uploads are chunked,
 verified and immutable. The library pointer switches only once all files exist,
-with a compare-and-set check against concurrent imports. Older versions remain.
+with a compare-and-set check against concurrent imports. Older versions remain. Asset names must identify file content, not just source paths;
+the importer only uploads resources listed in the current build manifest.
 
     node scripts/import-research.mjs /private/library https://www.thecruda.com /private/fran-key.txt
 
@@ -60,3 +63,21 @@ dialog first; a subsequent Escape exits reading mode. Opening the mode selects
 the current item in the URL so mobile layout changes keep the same document.
 Keep the implementation scoped to Fran's reader views; no content or approval
 state should change when entering or leaving fullscreen reading.
+
+## Continuous research reading · January 2, 2027
+
+The collection remains one DOM document when section anchors change. The index
+scrolls to a section; it does not replace the content. Render source material last.
+Use a 680px prose measure inside a wider visual canvas, 19px default body text,
+22/25px reading options, quiet headings and a small persistent progress bar.
+Captures retain their entire frame and native proportions; width and height
+reserve space before loading. All images can be opened by keyboard or pointer.
+
+Reading position survives reload and full viewport transitions. Text size and
+index changes preserve the visible paragraph. Escape closes an image or index
+before exiting fullscreen. Light and dark reader controls share the document
+surface. On mobile, the progress bar remains a single row.
+
+Source evidence, drafts and approved work retain distinct editorial context.
+Surface findings, implications and decisions first; place method and qualification
+with the source material. Never remove relevant uncertainty or invent approval.

@@ -27,3 +27,96 @@ body.cr-research.fullscreen-reading .cr-bar .back{display:none}
 body.cr-research.fullscreen-reading .cr-split .reader{max-width:860px}
 @media(min-width:761px) and (max-width:1100px){body.cr-research .cr-bar #collection-link{display:none}}
 @media(max-width:760px){body.cr-research .cr-bar #fullscreen-toggle .fullscreen-label{display:none}body.cr-research.fullscreen-reading .cr-bar #fullscreen-toggle .fullscreen-label{display:inline}body.cr-research .cr-bar #fullscreen-toggle{min-width:44px;justify-content:center;padding:6px}body.cr-research.fullscreen-reading .cr-bar #collection-link{display:none}body.cr-research.fullscreen-reading .cr-bar{padding-inline:10px}body.cr-research.fullscreen-reading .cr-split .reader{padding-inline:max(23px,env(safe-area-inset-left)) max(23px,env(safe-area-inset-right))}}
+
+/* Research is a continuous editorial presentation, with a wider visual canvas. */
+body.cr-research{--read-size:19px;--doc-link:#343432}
+body.cr-research #workspace.cr-split{grid-template-columns:290px minmax(0,1fr)}
+body.cr-research .cr-sidehead{padding:22px 18px 12px;align-items:baseline}
+body.cr-research .cr-sidehead h1{font-size:22px;letter-spacing:-.7px}
+body.cr-research .cr-sidehead>span{font-size:11px}
+body.cr-research .cr-fields{padding:8px 16px 16px;gap:8px}
+body.cr-research .cr-fields input,body.cr-research .cr-fields select{font-size:13px}
+body.cr-research .cr-fields label,body.cr-research .cr-fields select{height:40px;min-height:40px}
+body.cr-research .cr-index .piece{padding:13px 11px;gap:9px;border-radius:7px}
+body.cr-research .cr-index .piece b{font-size:14px;line-height:1.35}
+body.cr-research .cr-index .piece small{font-size:11px}
+body.cr-research .cr-index .piece p{font-size:12px;line-height:1.4;margin-top:4px}
+body.cr-research .book-icon{display:none}
+body.cr-research .side-chapters{padding:4px 6px 9px 10px}
+body.cr-research .side-chapters a{font-size:12px;padding:8px 6px;grid-template-columns:10px 1fr;gap:5px}
+body.cr-research .side-chapters small{display:none}
+body.cr-research .cr-footnote{font-size:11px;line-height:1.4;padding:12px 16px}
+body.cr-research .cr-bar{min-height:56px;padding:5px 24px;gap:12px}
+body.cr-research .cr-bar button,body.cr-research .cr-bar a{font-size:12px}
+body.cr-research .cr-bar .actions{gap:18px}
+body.cr-research .cr-bar #fullscreen-toggle{font-size:12px;border:0;padding:6px;min-height:40px}
+body.cr-research .cr-bar #collection-link{font-size:12px;color:var(--dim)}
+body.cr-research .cr-split .reader,body.cr-research.fullscreen-reading .cr-split .reader{max-width:1080px;width:100%;padding:38px 40px 70px;margin:auto}
+body.cr-research .research-opening,body.cr-research .chapter-heading,body.cr-research .research-chapter>.source-download,body.cr-research .research-finish{max-width:680px;margin-inline:auto}
+body.cr-research .research-opening .eyebrow{font-size:11px;letter-spacing:.04em;margin-bottom:18px;text-transform:uppercase;line-height:1.5}
+.research-opening .eyebrow span{padding:0 8px;color:#b2b1ae}
+body.cr-research .reader h1{font-size:clamp(30px,3.2vw,43px);line-height:1.1;font-weight:650;letter-spacing:-1.5px;margin:0 0 22px;max-width:660px}
+body.cr-research .reader .dek{font-size:20px;line-height:1.55;color:var(--dim);letter-spacing:-.2px;margin:0 0 30px}
+.research-findings{display:grid;gap:0;border-top:1px solid var(--line)}
+.research-findings>div{display:grid;grid-template-columns:30px 1fr;gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}
+.research-findings>div>span{font-size:11px;color:#b74418;padding-top:4px;font-variant-numeric:tabular-nums}
+.research-findings p{font-size:17px;line-height:1.6}
+.research-question{font-size:17px;line-height:1.65;margin:25px 0 30px;border-left:2px solid #e95622;padding-left:18px}
+.inline-index{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:12px 0 0}
+.inline-index a{display:grid;grid-template-columns:20px 1fr 14px;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.4;align-items:baseline}
+.inline-index a>span{font-size:10px;color:var(--dim)}
+.inline-index a:hover{color:#b74418}
+.research-chapter{margin-top:64px;padding-top:30px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.chapter-heading{margin-bottom:28px}
+.chapter-heading .eyebrow{font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px;color:var(--dim)}
+body.cr-research .chapter-heading h2{font-size:30px;letter-spacing:-.9px;line-height:1.16;margin:0 0 12px;font-weight:600}
+.chapter-heading>p:last-child{font-size:16px;line-height:1.6;color:var(--dim)}
+body.cr-research .prose{font-size:var(--read-size);line-height:1.72;letter-spacing:-.1px}
+body.cr-research .prose>*{max-width:680px;margin-left:auto;margin-right:auto}
+body.cr-research .prose>p,body.cr-research .prose>p:first-child{font-size:inherit;line-height:inherit;color:inherit;border:0;padding:0;margin-bottom:22px}
+body.cr-research .prose h2{font-size:25px;letter-spacing:-.6px;line-height:1.25;margin-top:40px;margin-bottom:18px;scroll-margin-top:20px}
+body.cr-research .prose h3{font-size:21px;letter-spacing:-.4px;line-height:1.3;margin-top:28px;margin-bottom:14px;scroll-margin-top:20px}
+body.cr-research .prose li{margin-bottom:10px}
+body.cr-research .prose strong{font-weight:600}
+body.cr-research .prose a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:#bcbab5}
+body.cr-research .prose a:hover{color:#b74418}
+body.cr-research .prose .evidence-board,body.cr-research .prose>figure{max-width:100%;margin:30px 0 36px}
+.evidence-board{display:grid;gap:24px}
+.evidence-board.pair{grid-template-columns:1fr 1fr}
+body.cr-research .prose .evidence-board figure{margin:0;min-width:0}
+body.cr-research .prose figure img{display:block;width:100%;height:auto;max-width:100%;margin:0;border:1px solid var(--line);border-radius:4px;background:#f4f4f2}
+body.cr-research .prose figcaption{font-size:13px;line-height:1.55;color:var(--dim);margin:11px 0 0;max-width:760px}
+body.cr-research .prose figcaption b{color:var(--ink);font-weight:550}
+body.cr-research .prose .evidence-note{font-size:13px;color:var(--dim);margin-top:-12px}
+body.cr-research .comparison-item{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0;margin:0;background:transparent}
+body.cr-research .comparison-item h3{font-size:21px;margin:0 0 12px}
+body.cr-research .comparison-item dt{font-size:12px;margin:16px 0 5px}
+body.cr-research .comparison-item dd{font-size:17px;line-height:1.65}
+body.cr-research .facts-list .fact-row dt{font-size:17px}
+body.cr-research .facts-list .fact-row dd{font-size:17px}
+.research-sources .prose{font-size:15px!important;line-height:1.7}
+.research-chapter>.source-download{display:block;font-size:12px;margin-top:24px;color:var(--dim);min-height:40px;padding:10px 0}
+.research-finish{padding-top:44px;margin-top:44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;font-size:13px;color:var(--dim)}
+body.cr-research .cr-dock{position:relative;padding:9px 24px;min-height:38px;gap:20px;background:var(--doc-surface);border-top:1px solid var(--line)}
+.reading-track{display:flex;gap:20px;flex:1;min-width:0;color:var(--dim);font-size:11px}
+#reading-section{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#reading-progress{margin-left:auto;font-variant-numeric:tabular-nums}
+#mark-read{font-size:11px;white-space:nowrap;padding:5px 0}
+#progress-line{position:absolute;top:-1px;left:0;height:2px;width:0;background:#e95622;pointer-events:none}
+body.cr-research.fullscreen-reading #workspace.cr-split,body.cr-research.focus-mode #workspace.cr-split{grid-template-columns:1fr}
+body.cr-research.fullscreen-reading .cr-dock{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+@media(max-width:1100px){body.cr-research #workspace.cr-split{grid-template-columns:260px minmax(0,1fr)}body.cr-research .cr-split .reader{padding-inline:28px}.evidence-board.pair{grid-template-columns:1fr}}
+@media(max-width:760px){body.cr-research #workspace.cr-split{grid-template-columns:1fr}body.cr-research .cr-split .reader,body.cr-research.fullscreen-reading .cr-split .reader{padding:26px 22px 44px}body.cr-research .reader h1{font-size:32px;letter-spacing:-1px}body.cr-research .reader .dek{font-size:18px;line-height:1.55}.research-findings p,.research-question{font-size:16px}.inline-index{grid-template-columns:1fr}.research-chapter{margin-top:44px;padding-top:25px}body.cr-research .chapter-heading h2{font-size:27px}body.cr-research .prose h2{font-size:24px}body.cr-research .prose h3{font-size:21px}.evidence-board.pair{grid-template-columns:1fr}.evidence-board{gap:24px}body.cr-research .cr-dock{min-height:36px;padding:8px 16px;gap:15px}body.cr-research .cr-bar{padding-inline:14px;min-height:50px}body.cr-research .cr-bar .actions{gap:14px}body.cr-research .cr-bar .back{font-size:11px}body.cr-research .cr-bar .actions button{font-size:12px}.reading-track{gap:10px}body.cr-research .cr-index .piece{min-height:65px}.research-finish{font-size:12px}body.cr-research .research-chapter>.source-download{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.research-chapter{break-before:page}.evidence-board figure{break-inside:avoid}.inline-index{display:none}}
+.research-hero{margin:0 0 30px;width:100%}.research-hero img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;cursor:zoom-in}.research-hero figcaption{font-size:12px;line-height:1.5;color:var(--dim);margin:10px 0 0}.source-table{overflow:auto;margin:20px auto 30px!important;font-size:13px;line-height:1.6}.source-table table{border-collapse:collapse;width:100%;min-width:480px}.source-table th,.source-table td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}.source-table th{font-size:12px;font-weight:600}.source-table th:first-child,.source-table td:first-child{padding-left:0}.source-table p{margin:0}.prose>.evidence-note{font-size:13px!important;line-height:1.6!important;color:var(--dim)!important}.cr-research .chapter-picker a{font-size:15px}
+
+/* Keep the reader controls quiet and usable at every text size. */
+body.cr-research .cr-dock{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;min-height:40px;height:40px;padding:0 24px;gap:18px}
+body.cr-research.fullscreen-reading .cr-dock{padding:0 24px;padding-bottom:env(safe-area-inset-bottom);height:calc(40px + env(safe-area-inset-bottom))}
+body.cr-research .cr-dock .reading-track{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.cr-research #reading-section{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.cr-research #mark-read{flex:none;min-height:40px;white-space:nowrap;padding:0 6px}
+html[data-theme=dark] body.cr-research .cr-bar,html[data-theme=dark] body.cr-research .cr-dock{background:#212220;color:#ecebea;border-color:#464644;--ink:#ecebea;--dim:#bdbbb6;--line:#464644;--paper:#2b2d29}
+html[data-theme=dark] body.cr-research .cr-bar button{color:inherit}
+@media(max-width:760px){body.cr-research .cr-dock,body.cr-research.fullscreen-reading .cr-dock{padding-inline:16px;gap:10px}body.cr-research .cr-bar button,body.cr-research .cr-bar #fullscreen-toggle{min-height:44px}body.cr-research .cr-bar .actions{gap:14px}}

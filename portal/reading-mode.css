@@ -1,0 +1,23 @@
+body:is(.cr-work,.cr-meet) .cr-bar button[data-reading-toggle]{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;font-size:13px;border:1px solid var(--line);padding:6px 11px;white-space:nowrap;flex:none}
+body:is(.cr-work,.cr-meet) [data-reading-toggle] svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+body:is(.cr-work,.cr-meet) [data-reading-toggle][aria-pressed=true]{background:var(--paper);color:var(--ink)}
+body:is(.cr-work,.cr-meet).fullscreen-reading{--header:0px;--bottom:0px;--room:100dvh;padding:0;overflow:hidden}
+body:is(.cr-work,.cr-meet).fullscreen-reading #cr-nav{display:none}
+body:is(.cr-work,.cr-meet).fullscreen-reading :is(#workspace,#panes).cr-split{grid-template-columns:minmax(0,1fr);height:100dvh}
+body:is(.cr-work,.cr-meet).fullscreen-reading .cr-split .cr-index{display:none}
+body:is(.cr-work,.cr-meet).fullscreen-reading :is(#workspace,#panes).cr-split :is(.cr-reader,#detail){display:flex}
+body:is(.cr-work,.cr-meet).fullscreen-reading .cr-bar{padding-top:calc(5px + env(safe-area-inset-top));padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+body:is(.cr-work,.cr-meet).fullscreen-reading .cr-bar .back{display:none}
+body:is(.cr-work,.cr-meet).fullscreen-reading .cr-bar .actions{margin-left:auto}
+body:is(.cr-work,.cr-meet).fullscreen-reading .cr-dock{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+body:is(.cr-work,.cr-meet).fullscreen-reading .cr-split :is(.reader,.meeting-doc){max-width:860px}
+@media(max-width:760px){
+ body:is(.cr-work,.cr-meet) .cr-bar button[data-reading-toggle]{padding:6px}
+ body:is(.cr-work,.cr-meet) [data-reading-toggle] .fullscreen-label{display:none}
+ body:is(.cr-work,.cr-meet).fullscreen-reading [data-reading-toggle] .fullscreen-label{display:inline}
+ body:is(.cr-work,.cr-meet).fullscreen-reading .cr-bar{padding-inline:10px}
+ body:is(.cr-work,.cr-meet).fullscreen-reading .cr-split :is(.reader,.meeting-doc){padding-inline:max(23px,env(safe-area-inset-left)) max(23px,env(safe-area-inset-right))}
+ body.cr-work .cr-bar{flex-wrap:wrap;gap:2px}
+ body.cr-work .cr-bar .actions{margin-left:auto;gap:0}
+ body.cr-work .cr-bar .actions>button:not([data-reading-toggle]){padding-inline:7px}
+}

@@ -177,7 +177,7 @@ function reader(p){
  return `<section class="cr-reader">
  <div class="cr-bar"><a class="text back" href="${e(back)}">${icon('prev')} Piezas</a>
  <span class="count">${at+1} de ${selected.length}</span>
- <div class="actions">${cmd('note','Comentar')}${!['archive','published'].includes(kind(p))?cmd('edit','Editar'):''}${at>=0&&selected.length>1?buttons('prevPiece','nextPiece'):''}</div></div>
+ <div class="actions">${cmd('note','Comentar')}${!['archive','published'].includes(kind(p))?cmd('edit','Editar'):''}${at>=0&&selected.length>1?buttons('prevPiece','nextPiece'):''}${window.CRReadingMode.button()}</div></div>
  <div id="reading" tabindex="0"><div class="reader"><article>
  <div class="meta">${icon(chan(p)[0])} ${e(sub(p))} · v${p.version||1}</div>
  <h1>${e(p.title)}</h1>
@@ -222,7 +222,9 @@ function paint(){
  if(item&&before?.id!==item.id&&!selected.some(x=>x.id===item.id)&&before){query=format=stage='';channel='all';previous='#contenido'}
  document.querySelectorAll('[data-nav]').forEach(el=>{if(el.dataset.nav===(libraryMode?'content':'home'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})
  root.className=libraryMode?'cr-split'+(page==='pieza'&&item?' reading':''):'cr-overview'
+ if(page!=='pieza')window.CRReadingMode.exit()
  root.innerHTML=libraryMode?engine():home()
+ if(!item)window.CRReadingMode.exit()
  if(libraryMode){
   const field=root.querySelector('input[type=search]')
   field.id='cr-piece-search'
@@ -326,6 +328,12 @@ function edit(mode){
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest('button')
  if(!b||busy)return
+ if(b.hasAttribute('data-reading-toggle')&&item){
+  if(b.getAttribute('aria-pressed')==='true'){
+   history.replaceState(null,'',anchor(item));route=location.hash;root.classList.add('reading')
+  }
+  return
+ }
  if(b.hasAttribute('data-slide'))return moveSlide(Number(b.dataset.slide))
  if(b.hasAttribute('data-filter')){
   location.hash='#contenido/'+(channel||'all')+(b.dataset.filter?'/'+b.dataset.filter:'');return

@@ -50,3 +50,13 @@ remain available. Salir or Escape returns to the split layout at the same paragr
 The mode stays active across chapters and exits when returning to the library list.
 It does not change the browser or system fullscreen setting. Keep comfortable line
 lengths and keyboard/mobile access; do not stretch prose across a large display.
+
+Content Engine and Meetings use the same control and viewport behavior through
+`portal/reading-mode.js` and `portal/reading-mode.css`, included in the shared
+navigation bundle. Their edit, comment, review and next/previous actions remain
+available. The mode survives navigation between items, exits on return to the
+list, and preserves the visible text line when toggled. Escape closes an open
+dialog first; a subsequent Escape exits reading mode. Opening the mode selects
+the current item in the URL so mobile layout changes keep the same document.
+Keep the implementation scoped to Fran's reader views; no content or approval
+state should change when entering or leaving fullscreen reading.

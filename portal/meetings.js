@@ -56,7 +56,8 @@
       <strong>${esc(pieces?o.title:o.who)}</strong><small>${esc(pieces?sources(o).map(m=>m.who).filter((v,i,a)=>a.indexOf(v)===i).join(' · '):[o.project,o.title].filter(Boolean).join(' · '))}</small>${pieces?'':`<small>${esc(o.call)} · ${related(o).length} pieza${related(o).length===1?'':'s'}</small>`}</button>`).join('')||'<p class="empty">Sin resultados.</p>'
     const obj=rows.find(o=>o.id===current),index=rows.indexOf(obj)
     const prev=rows[index-1],next=rows[index+1]
-    $('#detail').innerHTML=obj?`<div class="cr-bar"><button class="back" data-action="back">‹ Lista</button><span class="count">${index+1} de ${rows.length}</span><div class="actions"><button data-action="edit">${pieces?'Abrir pieza':'Editar'}</button><button aria-label="Anterior" ${prev?'data-jump="'+prev.id+'"':'disabled'}>‹</button><button aria-label="Siguiente" ${next?'data-jump="'+next.id+'"':'disabled'}>›</button></div></div>
+    if(!obj)window.CRReadingMode.exit()
+    $('#detail').innerHTML=obj?`<div class="cr-bar"><button class="back" data-action="back">‹ Lista</button><span class="count">${index+1} de ${rows.length}</span><div class="actions"><button data-action="edit">${pieces?'Abrir pieza':'Editar'}</button><button aria-label="Anterior" ${prev?'data-jump="'+prev.id+'"':'disabled'}>‹</button><button aria-label="Siguiente" ${next?'data-jump="'+next.id+'"':'disabled'}>›</button>${window.CRReadingMode.button()}</div></div>
     <div class="cr-scroll"><div class="meeting-doc">${details(obj)}</div></div>
     <div class="cr-dock"><div><small>${pieces?'Contenido':obj.use}</small></div><div class="actions">${pieces?'<button class="main" data-action="edit">Abrir en Content Engine</button>':`${obj.salesId?`<a class="profile-link" href="/portal/fran?view=sales&person=${esc(obj.salesId)}#sales">Ver contacto ↗</a>`:''}${obj.state==='TBD'?'<button class="main" data-action="summary">Completar resumen</button>':'<button class="main" data-action="piece">+ Crear pieza</button>'}`}</div></div>`:'<p class="empty">Sin resultados.</p>'
     if(detailOpen&&!pieces&&current)history.replaceState(null,'','#'+current)
@@ -75,6 +76,7 @@
     results()
   }
   function go(tab,id='',f=''){
+    if(!id)window.CRReadingMode.exit()
     pieces=tab==='p';current=id;filter=f;query='';detailOpen=!!id
     if(data().find(o=>o.id===id && (o.stage||o.state)==='Archivada'))filter='Archivada'
     render();window.scrollTo(0,0)
@@ -156,6 +158,11 @@
   root.onclick=e=>{
     const d=e.target.closest('button')?.dataset
     if(!d)return
+    if('readingToggle' in d){
+      detailOpen=true;$('#panes').classList.add('reading')
+      if(!pieces&&current)history.replaceState(null,'','#'+current)
+      return
+    }
     if(d.tab)return go(d.tab,'',d.filter)
     if(d.go?.startsWith('p/'))return location.href='/portal/fran#pieza/'+d.go.slice(2)
     if(d.go)return go(...d.go.split('/'))
@@ -168,7 +175,7 @@
       if(matchMedia('(max-width:760px)').matches)window.scrollTo(0,0)
       return
     }
-    if(d.action==='back'){detailOpen=false;results();$('#list [aria-current=true]')?.scrollIntoView({block:'center'})}
+    if(d.action==='back'){window.CRReadingMode.exit();detailOpen=false;results();$('#list [aria-current=true]')?.scrollIntoView({block:'center'})}
     if(d.action==='add')return pieces?location.href='/portal/fran?new=1#contenido':edit()
     if(d.action==='edit')return pieces?location.href='/portal/fran#pieza/'+current:edit(data().find(o=>o.id===current))
     if(d.action==='piece')return location.href='/portal/fran?meeting='+current+'#contenido'

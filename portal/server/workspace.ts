@@ -1,4 +1,4 @@
-import { WORKSPACE_CSS, WORKSPACE_JS, NAVIGATION_CSS, NAVIGATION_JS } from '../workspace.generated'
+import { WORKSPACE_CSS, WORKSPACE_JS, NAVIGATION_CSS, NAVIGATION_JS, READING_MODE_CSS, READING_MODE_JS } from '../workspace.generated'
 import { portalHtml } from './page'
 
 const sections=[
@@ -9,10 +9,10 @@ const sections=[
  ['sales','Sales','/portal/fran?view=sales#sales','M2 19v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1 M12.5 7a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0 M16 4a3 3 0 0 1 0 6m2 4q4 1 4 5']
 ]
 export function navigation(active:string){
- return `<style>${NAVIGATION_CSS}</style><header id="cr-nav"><div class="cr-wrap">
+ return `<style>${NAVIGATION_CSS}${READING_MODE_CSS}</style><header id="cr-nav"><div class="cr-wrap">
  <a class="cr-brand" href="/portal/fran">CRUDA<span>/</span><strong>Fran</strong></a>
  <nav aria-label="Secciones de Fran">${sections.map(([id,label,href,path])=>`<a href="${href}" data-nav="${id}" ${id===active?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${label}</a>`).join('')}</nav>
- <div class="cr-user"><button id="cr-search" aria-label="Buscar en el portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Buscar</span><kbd>⌘ K</kbd></button><img src="/fran-herrera.webp" width="36" height="36" alt="Fran Herrera"></div></div></header><script>${NAVIGATION_JS}</script>`
+ <div class="cr-user"><button id="cr-search" aria-label="Buscar en el portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Buscar</span><kbd>⌘ K</kbd></button><img src="/fran-herrera.webp" width="36" height="36" alt="Fran Herrera"></div></div></header><script>${NAVIGATION_JS}</script><script>${READING_MODE_JS}</script>`
 }
 export function workHome(){
  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="/icon.svg"><title>CRUDA / Fran</title><style>${WORKSPACE_CSS}</style></head>
